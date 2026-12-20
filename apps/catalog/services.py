@@ -5,10 +5,11 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
 
-from domain.finance.fixed import FixedOffer, SignedDeposit, compare
+from domain.finance.fixed import FixedOffer, SignedDeposit
+from domain.finance.scenario import scenario
 
 from .adapters import ADAPTERS, Candidate, LocalFixed
-from .models import Contract, Decision, MaturityEvent, Observation, Product, Source, Version
+from .models import Contract, Decision, MaturityEvent, Observation, Product, Profile, Source, Version
 
 
 def check_source(source, now, *, display=False):
@@ -84,8 +85,7 @@ def review(editor, observation, accepted, reason):
     return decision
 
 
-def calculate(contract, product):
-    now = timezone.now()
+def current_version(product, now):
     today = timezone.localdate(now)
     # Будущая редакция не должна скрыть спорную текущую или попасть в расчёт раньше срока.
     doc = product.observation_set.filter(
@@ -103,20 +103,49 @@ def calculate(contract, product):
         date.fromisoformat(doc.terms["until"])
     ):
         raise ValidationError("Версия расходится с подтверждённым документом.")
-    if not contract.active:
-        raise ValidationError("Договор закрыт.")
-    signed = SignedDeposit(contract.opened, contract.maturity, contract.principal_kop,
-                           contract.rate_bp, contract.early_rate_bp)
+    return version
+
+
+def evaluate(contract, version, profile, today):
+    if not contract.active or contract.opened > today:
+        raise ValidationError("Договор не действует.")
+    if profile and profile.liquid:
+        raise ValidationError("Выбран свободный доступ к деньгам. Срочный вклад не подходит.")
+    target = profile.target if profile else None
+    if target and target <= today:
+        raise ValidationError("Обновите дату цели в профиле.")
+    signed = None
+    if contract.kind == "fixed":
+        if contract.opened == today:
+            raise ValidationError("Вклад открыт сегодня. Переразмещение можно сравнить со следующего дня.")
+        if not contract.maturity:
+            raise ValidationError("Неизвестен срок вклада.")
+        if target and target < contract.maturity:
+            raise ValidationError("Цель наступает до погашения действующего вклада.")
+        horizon = contract.maturity
+        signed = SignedDeposit(contract.opened, horizon, contract.principal_kop,
+                               contract.rate_bp, contract.early_rate_bp)
+    elif contract.kind == "daily" and target:
+        horizon = target
+    else:
+        raise ValidationError("Укажите дату цели для счёта в профиле.")
     offer = FixedOffer(today + timedelta(days=version.days), version.rate_bp)
     try:
-        return version, compare(signed, offer, today)
+        return scenario(contract.principal_kop, contract.rate_bp, signed, offer, today, horizon)
     except ValueError as exc:
         raise ValidationError(str(exc)) from exc
+
+
+def calculate(contract, product):
+    now = timezone.now()
+    version = current_version(product, now)
+    profile = Profile.objects.filter(owner_id=contract.owner_id).first()
+    return version, evaluate(contract, version, profile, timezone.localdate(now)).result
 
 
 @transaction.atomic
 def remind(contract_id, today):
     contract = Contract.objects.select_for_update().get(pk=contract_id)
-    if not contract.active or not 1 <= (contract.maturity - today).days <= 14:
+    if not contract.active or not contract.maturity or not 1 <= (contract.maturity - today).days <= 14:
         return False
     return MaturityEvent.objects.get_or_create(contract=contract, maturity=contract.maturity)[1]

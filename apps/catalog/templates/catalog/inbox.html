@@ -1,0 +1,17 @@
+{% extends "catalog/base.html" %}
+{% load units %}
+{% block title %}Уведомления{% endblock %}
+{% block content %}
+<h1>Уведомления</h1>
+<p>Изменения условий {% if profile.monitor %}отслеживаются{% else %}не отслеживаются{% endif %}. Напоминания {% if profile.reminders %}включены{% else %}выключены{% endif %}. <a href="{% url 'profile' %}">Настроить</a></p>
+{% for n in notices %}
+<article>
+<small>{% if not n.read %}Новое · {% endif %}{{ n.created_at|date:"d.m.Y H:i" }} · {{ n.contract.get_kind_display }} № {{ n.contract_id }}</small>
+{% if n.kind == 'due' %}<h2>Вклад заканчивается {{ n.horizon|date:"d.m.Y" }}</h2>
+{% else %}<h2>{{ n.get_kind_display }} · {{ n.version.decision.observation.product }}</h2>
+{% if n.kind == 'rate' %}<p>Ставка нового вклада изменилась с {{ n.previous_bp|units|floatformat:"-2" }}% до {{ n.version.rate_bp|units|floatformat:"-2" }}%. Условия вашего договора сохранены.</p>
+{% else %}<p>На момент проверки доход при переходе к {{ n.horizon|date:"d.m.Y" }} был выше на <strong>{{ n.delta_kop|units|floatformat:"2g" }} ₽</strong> после пересчёта процентов.</p>{% endif %}<small>Учебная версия № {{ n.version_id }}</small>{% endif %}
+<div class="pair"><a href="{% url 'compare' n.contract_id %}">Проверить текущие условия</a>
+{% if not n.read %}<form method="post" action="{% url 'mark_read' n.pk %}">{% csrf_token %}<button class="link">Отметить прочитанным</button></form>{% endif %}</div>
+</article>{% empty %}<p>Пока событий нет. Сообщения появятся здесь после фоновой проверки при включённых настройках.</p>{% endfor %}
+{% endblock %}

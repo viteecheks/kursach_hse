@@ -1,22 +1,30 @@
-<!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сравнение вкладов</title>
-<style>
-body{background:#f2f6f5;color:#173433;font:1rem/1.55 system-ui;margin:6vh auto;max-width:820px;padding:0 5vw}
-article{background:white;border:1px solid #dae6e2;padding:1.5rem;border-radius:18px;margin-bottom:1rem}
-dl{display:flex;flex-wrap:wrap;gap:2rem}dd{margin:0;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
-small,dt{color:#466860}h1,h2{line-height:1.2}a{color:#126651}
-</style>
-<main><small>УЧЕБНЫЙ СТЕНД · ДО НАЛОГОВ</small><h1>Сравнение вкладов</h1>
-{% for row in rows %}
-<article><small>Договор № {{ row.contract.pk }} · доход к {{ row.contract.maturity|date:"d.m.Y" }}</small>
-<h2>{{ row.product }}</h2>
-{% if row.error %}<p>Расчёт недоступен. {{ row.error }}</p>{% else %}
-<p>Версия № {{ row.version.pk }} · {{ row.version.days }} дней · ставка {{ row.version.rate_bp }} б.п. годовых</p>
-<dl><div><dt>Сохранить договор</dt><dd>{{ row.keep|floatformat:"2g" }} ₽</dd></div>
-<div><dt>Перейти сегодня</dt><dd>{{ row.switch|floatformat:"2g" }} ₽</dd></div>
-<div><dt>Разница при переходе</dt><dd>{{ row.delta|floatformat:"2g" }} ₽</dd></div></dl>
-<small>Вся выплата переносится в день закрытия. Проценты выплачиваются в конце срока. Без комиссий и бонусов.</small>
+{% extends "catalog/base.html" %}
+{% load units %}
+{% block title %}Сравнение дохода{% endblock %}
+{% block content %}
+<h1>Сравнение дохода</h1>
+<p>{{ today|date:"j E Y" }}{% if profile %} · {{ profile.get_goal_display }}{% if profile.target %} к {{ profile.target|date:"d.m.Y" }}{% endif %}{% endif %}</p>
+{% for row in rows %}{% with c=row.contract r=row.result v=row.version %}
+<article>
+<h2>{{ c.get_kind_display }} № {{ c.pk }} · {{ c.rate_bp|units|floatformat:"-2" }}% годовых</h2>
+<p>{{ c.principal_kop|units|floatformat:"2g" }} ₽{% if c.maturity %} до {{ c.maturity|date:"d.m.Y" }}{% endif %} · {{ row.product }} для сравнения</p>
+{% if row.error %}<p>Расчёт недоступен. {{ row.error }}</p>
+{% else %}
+<div class="result"><h3>При переходе сегодня доход к {{ r.horizon|date:"d.m.Y" }}
+{% if r.delta_kop == 0 %}не изменится{% else %}{% if r.delta_kop < 0 %}ниже{% else %}выше{% endif %} на {{ r.delta_kop|magnitude|units|floatformat:"2g" }} ₽{% endif %}</h3>
+<p>Новый вклад под {{ v.rate_bp|units|floatformat:"-2" }}% на {{ v.days }} дн.
+{% if c.maturity %}Потеря процентов при закрытии уже учтена и составляет {{ row.case.lost_kop|units|floatformat:"2g" }} ₽.{% else %}Сравниваем будущий доход с завтрашнего дня при постоянном остатке и неизменной ставке.{% endif %}</p>
+{% if row.case.idle_days %}<p>После окончания нового вклада оставшиеся {{ row.case.idle_days }} дн. считаем под 0%.</p>{% endif %}</div>
+<dl><dt>Доход без перехода</dt><dd>{{ r.keep_interest_kop|units|floatformat:"2g" }} ₽</dd>
+<dt>Доход с переходом</dt><dd>{{ r.switch_interest_kop|units|floatformat:"2g" }} ₽</dd>
+<dt>Разница дохода</dt><dd>{{ r.delta_kop|units|floatformat:"2g" }} ₽</dd>
+<dt>Итого без перехода</dt><dd>{{ row.keep_total|units|floatformat:"2g" }} ₽</dd>
+<dt>Итого с переходом</dt><dd>{{ row.switch_total|units|floatformat:"2g" }} ₽</dd></dl>
+<details><summary>Как рассчитан переход</summary>
+{% if c.maturity %}<p>С {{ c.opened|date:"d.m.Y" }} до сегодня проценты пересчитаны под {{ c.early_rate_bp|units|floatformat:"-2" }}%. При закрытии начислят {{ r.early_interest_kop|units|floatformat:"2g" }} ₽. Вся сумма с процентами переходит на новый вклад.</p>{% endif %}
+<p>На новом вкладе начислят {{ r.new_interest_kop|units|floatformat:"2g" }} ₽. В году 365 расчётных дней, округление при выплате. Перевод в тот же день.</p></details>
+<small>{{ v.decision.observation.source }} · версия № {{ v.pk }} · проверено {{ v.decision.decided_at|date:"d.m.Y H:i" }}</small>
 {% endif %}</article>
-{% empty %}<p>Для сравнения нужны действующий учебный договор и продукт.</p>{% endfor %}
-{% if user.is_staff %}<a href="{% url 'admin:catalog_observation_changelist' %}">Редакции тарифов</a>{% endif %}</main></html>
+{% endwith %}{% empty %}<p>Для сравнения нужны действующий учебный договор и продукт. <a href="{% url 'add' %}">Добавить сбережение</a></p>{% endfor %}
+<a href="{% url 'profile' %}">Настроить цель и уведомления</a>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "catalog/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if saving %}
+<p>Введите вымышленные условия. Для вклада проценты выплачиваются в конце срока. Если досрочная ставка неизвестна, оставьте поле пустым. В этом случае переход не рассчитывается.</p>
+{% else %}<p>Все уведомления остаются в кабинете. Каждую проверку можно отключить, сняв отметку и сохранив настройки.</p>{% endif %}
+<form class="editor" method="post" autocomplete="off">{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}
+<div>
+{% if field.field.widget.input_type == "checkbox" %}
+<label class="check">{{ field }} {{ field.label }}</label>
+{% else %}
+{{ field.label_tag }} {{ field }}
+{% endif %}
+{% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+{{ field.errors }}
+</div>
+{% endfor %}
+<button>{{ button }}</button></form>
+{% if saving %}
+<script>
+const kind=document.querySelector('#id_kind');
+function toggle(){
+ for (const id of ['id_early','id_maturity']){
+  const input=document.getElementById(id);
+  input.disabled=kind.value==='daily';
+  input.closest('div').hidden=input.disabled;
+ }
+}
+kind.addEventListener('change',toggle);toggle();
+</script>
+{% endif %}
+{% endblock %}
