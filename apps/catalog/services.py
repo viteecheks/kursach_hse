@@ -8,19 +8,21 @@ from django.utils import timezone
 from domain.finance.fixed import FixedOffer, SignedDeposit
 from domain.finance.scenario import scenario
 
-from .adapters import ADAPTERS, Candidate, LocalFixed
+from .adapters import ADAPTERS, AI01, Candidate, LocalFixed
 from .models import Contract, Decision, MaturityEvent, Observation, Product, Profile, Source, Version
+from .permissions import DOCUMENT, MANUAL, STORAGE, Op, SourceDenied, require
 
 
-def check_source(source, now, *, display=False):
-    if not source.basis.strip() or source.expires_at <= now:
-        raise ValidationError("Основание источника отсутствует или истекло.")
-    if not source.allow_import or (display and not source.allow_display):
-        raise ValidationError("Источник не разрешён для этого действия.")
+def observation_rights(observation, now, *actions):
+    operations = [*STORAGE, *actions]
+    if observation.evidence.get("reply"):
+        operations.append(Op.RESULT)
+    require(observation.source, now, operations, observation.observed_at)
 
 
-def validate(observation, now):
-    check_source(observation.source, now, display=True)
+def validate(observation, now, *, publishing=False):
+    operation = Op.PUBLISH if publishing else Op.COMPARE
+    observation_rights(observation, now, Op.LOCAL, Op.DISPLAY, operation)
     adapter = ADAPTERS.get(observation.terms.get("adapter"))
     if adapter is None:
         raise ValidationError("Неизвестная версия адаптера.")
@@ -31,6 +33,8 @@ def validate(observation, now):
         raise ValidationError("Поля или подтверждения не совпадают с документом.")
     if not timedelta(0) <= now - observation.observed_at < timedelta(hours=36):
         raise ValidationError("Требуется свежая проверка источника.")
+    if parsed.evidence.get("issues"):
+        raise ValidationError(parsed.evidence["issues"])
     terms = parsed.terms
     if terms["rules"] != "RUB_FIXED_ACT365_END" or terms["note"] != "Без бонусов и комиссий":
         raise ValidationError("Не поддерживается правило или сноска о бонусах и комиссиях.")
@@ -43,19 +47,44 @@ def observe(product, source, raw, adapter_id=LocalFixed.key):
     product = Product.objects.select_for_update().get(pk=product.pk)
     source = Source.objects.select_for_update().get(pk=source.pk)
     now = timezone.now()
-    check_source(source, now)
+    operations = DOCUMENT if adapter_id == AI01.key else MANUAL
+    require(source, now, operations)
     adapter = ADAPTERS[adapter_id]
     raw = adapter.fetch(adapter.discover(raw))
+    if adapter_id == AI01.key:
+        from .ai01.documents import decode
+        if decode(raw).get("reply") is not None:
+            operations = (*operations, Op.IMPORT_RESULT, Op.RESULT)
+            require(source, now, operations)
     parsed = adapter.normalize(raw)
     adapter.validate(parsed, raw)
     if parsed.terms["product"] != str(product):
         raise ValidationError("Документ относится к другому продукту.")
     digest = sha256(raw.encode()).hexdigest()
-    last = product.observation_set.order_by("-pk").first()
+    last = product.observation_set.only(
+        "source_id", "digest", "terms", "observed_at",
+    ).order_by("-pk").first()
+    if adapter_id == AI01.key:
+        # Не позволяем снять конфликт, убрав ранее представленный ответ из загрузки.
+        prior = product.observation_set.filter(
+            source=source, terms__adapter=AI01.key,
+            evidence__document_sha256=parsed.evidence["document_sha256"],
+        ).exclude(evidence__reply=None).only("observed_at").order_by("-pk").first()
+        if prior:
+            require(source, now, (*STORAGE, Op.RESULT, Op.EDITOR), prior.observed_at)
+        if prior and prior.evidence["reply"] != parsed.evidence["reply"]:
+            raise ValidationError("Для этих строк уже сохранён другой результат. "
+                                  "Проверьте его или загрузите исправленный документ.")
     if (last and last.source_id == source.pk and last.digest == digest
             and last.terms["adapter"] == adapter_id
             and now - last.observed_at < timedelta(hours=36)):
-        return last
+        try:
+            require(source, timezone.now(), operations, last.observed_at)
+        except SourceDenied:
+            pass  # Свежая загрузка не должна открывать старую редакцию.
+        else:
+            return last
+    require(source, timezone.now(), operations, now)
     return Observation.objects.create(product=product, source=source, raw=raw,
                                       observed_at=now, digest=digest,
                                       terms=parsed.terms, evidence=parsed.evidence)
@@ -73,9 +102,10 @@ def review(editor, observation, accepted, reason):
         raise ValidationError("Появилась новая редакция. Обновите страницу.")
     if hasattr(current, "decision"):
         raise ValidationError("Решение уже принято.")
+    current.source = Source.objects.select_for_update().get(pk=current.source_id)
+    observation_rights(current, timezone.now(), Op.EDITOR)
     if accepted:
-        current.source = Source.objects.select_for_update().get(pk=current.source_id)
-        validate(current, timezone.now())
+        validate(current, timezone.now(), publishing=True)
     decision = Decision.objects.create(observation=current, editor=editor,
                                        accepted=accepted, reason=reason)
     if accepted:

@@ -56,6 +56,6 @@ label{font-weight:600}input:not([type=checkbox]),select{display:block;width:100%
 <main id="content">
 {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
 {% block content %}{% endblock %}</main>
-<footer>Только вымышленные данные. Расчёты до налога, без комиссий. Сервис не переводит деньги и не даёт персональных рекомендаций.
+<footer>Учебный расчёт по вашим параметрам. Используйте вымышленные данные. Сервис не открывает вклады и не переводит деньги.
 {% if user.is_staff %}<p><a href="{% url 'admin:catalog_observation_changelist' %}">Редакции тарифов</a></p>{% endif %}</footer>
 </body></html>

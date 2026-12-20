@@ -1,5 +1,6 @@
 {% extends "admin/change_form.html" %}
 {% block after_field_sets %}
+{% if ai %}{% include "catalog/analysis.html" %}{% endif %}
 <h2>Изменения относительно предыдущего наблюдения</h2>
 <table><tr><th>Поле</th><th>Было</th><th>Стало</th></tr>
 {% for key,before,after in changes %}<tr><td>{{ key }}</td><td>{{ before }}</td><td>{{ after }}</td></tr>{% endfor %}</table>
@@ -7,7 +8,12 @@
 {% if pending and perms.catalog.review_tariff %}
 <input type="hidden" name="digest" value="{{ original.digest }}">
 <label>Обоснование <input required name="reason"></label>
-<button name="action" value="approve">Подтвердить</button>
+{% if not ai.issues %}<button name="action" value="approve">Подтвердить</button>{% endif %}
 <button name="action" value="reject">Отклонить</button>
 {% endif %}
+<h2>История решений по продукту</h2>
+{% for d in decisions %}
+<p><a href="{% url 'admin:catalog_observation_change' d.observation_id %}">Редакция № {{ d.observation_id }}</a>
+· {{ d.decided_at|date:"d.m.Y H:i:s" }} · {{ d.editor }} · {% if d.accepted %}Подтверждено{% else %}Отклонено{% endif %} · {{ d.reason }}</p>
+{% empty %}<p>Решений пока нет.</p>{% endfor %}
 {% endblock %}

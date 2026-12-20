@@ -8,11 +8,11 @@
 <article>
 <h2>{{ c.get_kind_display }} № {{ c.pk }} · {{ c.rate_bp|units|floatformat:"-2" }}% годовых</h2>
 <p>{{ c.principal_kop|units|floatformat:"2g" }} ₽{% if c.maturity %} до {{ c.maturity|date:"d.m.Y" }}{% endif %} · {{ row.product }} для сравнения</p>
-{% if row.error %}<p>Расчёт недоступен. {{ row.error }}</p>
+{% if row.error %}<p>Расчёт недоступен. {{ row.error }}{% if c.kind == "fixed" and c.early_rate_bp == None %} Уточните досрочную ставку в условиях примера и внесите договор с известной ставкой.{% endif %}</p>
 {% else %}
-<div class="result"><h3>При переходе сегодня доход к {{ r.horizon|date:"d.m.Y" }}
+<div class="result"><h3>Если сменить продукт {{ today|date:"d.m.Y" }}, расчётный доход к {{ r.horizon|date:"d.m.Y" }}
 {% if r.delta_kop == 0 %}не изменится{% else %}{% if r.delta_kop < 0 %}ниже{% else %}выше{% endif %} на {{ r.delta_kop|magnitude|units|floatformat:"2g" }} ₽{% endif %}</h3>
-<p>Новый вклад под {{ v.rate_bp|units|floatformat:"-2" }}% на {{ v.days }} дн.
+<p>До налога, без комиссий. Новый вклад под {{ v.rate_bp|units|floatformat:"-2" }}% на {{ v.days }} дн.
 {% if c.maturity %}Потеря процентов при закрытии уже учтена и составляет {{ row.case.lost_kop|units|floatformat:"2g" }} ₽.{% else %}Сравниваем будущий доход с завтрашнего дня при постоянном остатке и неизменной ставке.{% endif %}</p>
 {% if row.case.idle_days %}<p>После окончания нового вклада оставшиеся {{ row.case.idle_days }} дн. считаем под 0%.</p>{% endif %}</div>
 <dl><dt>Доход без перехода</dt><dd>{{ r.keep_interest_kop|units|floatformat:"2g" }} ₽</dd>
@@ -21,8 +21,8 @@
 <dt>Итого без перехода</dt><dd>{{ row.keep_total|units|floatformat:"2g" }} ₽</dd>
 <dt>Итого с переходом</dt><dd>{{ row.switch_total|units|floatformat:"2g" }} ₽</dd></dl>
 <details><summary>Как рассчитан переход</summary>
-{% if c.maturity %}<p>С {{ c.opened|date:"d.m.Y" }} до сегодня проценты пересчитаны под {{ c.early_rate_bp|units|floatformat:"-2" }}%. При закрытии начислят {{ r.early_interest_kop|units|floatformat:"2g" }} ₽. Вся сумма с процентами переходит на новый вклад.</p>{% endif %}
-<p>На новом вкладе начислят {{ r.new_interest_kop|units|floatformat:"2g" }} ₽. В году 365 расчётных дней, округление при выплате. Перевод в тот же день.</p></details>
+{% if c.maturity %}<p>С {{ c.opened|date:"d.m.Y" }} до сегодня проценты пересчитаны под {{ c.early_rate_bp|units|floatformat:"-2" }}%. Расчётная выплата процентов при закрытии — {{ r.early_interest_kop|units|floatformat:"2g" }} ₽. Предполагаем, что вы разместите всю сумму с процентами на новом вкладе в тот же день.</p>{% endif %}
+<p>Расчётный доход на новом вкладе — {{ r.new_interest_kop|units|floatformat:"2g" }} ₽. В году 365 расчётных дней, округление при выплате.</p></details>
 <small>{{ v.decision.observation.source }} · версия № {{ v.pk }} · проверено {{ v.decision.decided_at|date:"d.m.Y H:i" }}</small>
 {% endif %}</article>
 {% endwith %}{% empty %}<p>Для сравнения нужны действующий учебный договор и продукт. <a href="{% url 'add' %}">Добавить сбережение</a></p>{% endfor %}

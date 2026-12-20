@@ -1,17 +1,22 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from .access import visible_notices
 from .forms import ProfileForm, SavingForm
-from .models import Contract, Notice, Product, Profile
-from .services import current_version, evaluate
+from .models import Contract, Product, Profile
+from .services import SourceDenied, current_version, evaluate
 
 
 def page(request, name, **context):
-    unread = Notice.objects.filter(contract__owner=request.user, read=False).count()
+    if "notices" in context:
+        unread = sum(not n.read for n in context["notices"])
+    else:
+        unread = visible_notices(request.user, timezone.now()).filter(read=False).count()
     return render(request, f"catalog/{name}.html", {"unread": unread, **context})
 
 
@@ -34,6 +39,9 @@ def index(request, pk=None):
             try:
                 version = current_version(product, now)
                 case = evaluate(contract, version, profile, today)
+            except SourceDenied:
+                row.update(product="Предложение недоступно",
+                           error="Разрешение источника отсутствует или истекло.")
             except ValidationError as exc:
                 row["error"] = " ".join(exc.messages)
             else:
@@ -67,22 +75,22 @@ def add(request):
     if request.method == "POST" and form.is_valid():
         form.create(request.user)
         return redirect("savings")
-    return page(request, "edit", form=form, title="Добавить сбережение", button="Добавить",
+    return page(request, "edit", form=form, title="Добавить сбережение", button="Сохранить учебный пример",
                 saving=True)
 
 
 @login_required
 def inbox(request):
-    notices = Notice.objects.filter(contract__owner=request.user).select_related(
+    notices = visible_notices(request.user, timezone.now()).select_related(
         "contract", "version__decision__observation__product"
     ).order_by("-pk")
-    return page(request, "inbox", notices=notices, profile=getattr(request.user, "profile", None))
+    return page(request, "inbox", notices=list(notices), today=timezone.localdate(),
+                profile=getattr(request.user, "profile", None))
 
 
 @login_required
 @require_POST
 def mark_read(request, pk):
-    notice = get_object_or_404(Notice, contract__owner=request.user, pk=pk)
-    notice.read = True
-    notice.save(update_fields=["read"])
+    if not visible_notices(request.user, timezone.now()).filter(pk=pk).update(read=True):
+        raise Http404
     return redirect("inbox")

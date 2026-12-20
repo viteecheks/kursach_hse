@@ -11,6 +11,7 @@ from django.db import connection
 from django.test import TransactionTestCase
 from django.utils import timezone
 
+from .rights import Op, set_right, expire_now
 from apps.catalog.models import Contract, Notice, Observation, Profile, Watch
 from apps.catalog.monitor import scan
 from apps.catalog.services import calculate, observe, review
@@ -73,8 +74,7 @@ class SavingsTests(TransactionTestCase):
         self.c.maturity = self.today + timedelta(days=14)
         self.c.save()
         Profile.objects.create(owner=self.owner, reminders=True)
-        self.doc.source.allow_display = False
-        self.doc.source.save()
+        set_right(self.editor, self.doc.source, Op.DISPLAY)
         self.assertEqual(scan(), 1)
         self.assertEqual(scan(), 0)
         self.assertEqual(Notice.objects.get().kind, "due")
@@ -99,8 +99,7 @@ class SavingsTests(TransactionTestCase):
         doc = observe(self.doc.product, self.doc.source, self.doc.raw.replace("1800", "3900"))
         self.assertEqual(scan(), 0)
         review(self.editor, doc, True, "Да")
-        self.doc.source.expires_at = timezone.now()
-        self.doc.source.save()
+        expire_now(self.doc.source)
         self.assertEqual(scan(), 0)
         self.assertContains(self.client.get("/"), "истекло")
 

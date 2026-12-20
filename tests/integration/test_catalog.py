@@ -16,6 +16,7 @@ from django.test import TransactionTestCase
 from django.urls import reverse
 from django.utils import timezone
 
+from .rights import Op, set_right, expire_now
 from apps.catalog.models import Contract, Decision, Observation, Product, Version
 from apps.catalog.services import calculate, observe, remind, review
 
@@ -23,6 +24,7 @@ from apps.catalog.services import calculate, observe, remind, review
 class CatalogTests(TransactionTestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user("editor", is_staff=True)
+        self.manager = get_user_model().objects.create_superuser("manager")
         self.user.user_permissions.add(*Permission.objects.filter(
             content_type__app_label="catalog",
             codename__in=["view_observation", "add_observation", "review_tariff"],
@@ -90,15 +92,12 @@ class CatalogTests(TransactionTestCase):
             review(stranger, self.doc, True, "x")
         self.client.force_login(stranger)
         self.assertEqual(self.client.get(self.url).status_code, 403)
-        self.source.allow_display = False
-        self.source.save()
+        set_right(self.manager, self.source, Op.DISPLAY)
         with self.assertRaises(ValidationError):
             self.approve()
-        self.source.allow_display = True
-        self.source.save()
+        set_right(self.manager, self.source, Op.DISPLAY, True, prior=True)
         self.approve()
-        self.source.expires_at = timezone.now()
-        self.source.save()
+        expire_now(self.source)
         with self.assertRaises(ValidationError):
             calculate(self.contract, self.product)
         with self.assertRaises(ValidationError):
@@ -181,8 +180,7 @@ print(calculate(c, c.product)[1].delta_kop, remind(c.pk, c.maturity - timedelta(
         expired = expired.replace(f"effective={self.today}", f"effective={self.today - timedelta(days=1)}")
         with self.assertRaisesRegex(ValidationError, "истёк"):
             self.approve(observe(self.product, self.source, expired))
-        self.source.allow_import = False
-        self.source.save()
+        set_right(self.manager, self.source, Op.MANUAL)
         with self.assertRaises(ValidationError):
             observe(self.product, self.source, self.doc.raw)
 

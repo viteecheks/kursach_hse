@@ -3,15 +3,19 @@
 {% block title %}Уведомления{% endblock %}
 {% block content %}
 <h1>Уведомления</h1>
-<p>Изменения условий {% if profile.monitor %}отслеживаются{% else %}не отслеживаются{% endif %}. Напоминания {% if profile.reminders %}включены{% else %}выключены{% endif %}. <a href="{% url 'profile' %}">Настроить</a></p>
+<p>Проверки изменений в кабинете {% if profile.monitor %}включены{% else %}выключены{% endif %}. Напоминания {% if profile.reminders %}включены{% else %}выключены{% endif %}. <a href="{% url 'profile' %}">Настроить</a></p>
+<p>Настройки не подтверждают, что проверка уже прошла. Сообщения доступны только здесь.</p>
 {% for n in notices %}
 <article>
 <small>{% if not n.read %}Новое · {% endif %}{{ n.created_at|date:"d.m.Y H:i" }} · {{ n.contract.get_kind_display }} № {{ n.contract_id }}</small>
-{% if n.kind == 'due' %}<h2>Вклад заканчивается {{ n.horizon|date:"d.m.Y" }}</h2>
+{% if n.kind == 'due' %}{% if n.horizon > today %}<h2>Вклад заканчивается {{ n.horizon|date:"d.m.Y" }}</h2><p>Срок указан по данным учебного договора.</p>
+{% else %}<h2>Указанный срок закончился {{ n.horizon|date:"d.m.Y" }}</h2><p>Продление в примере не подтверждено.</p>{% endif %}
 {% else %}<h2>{{ n.get_kind_display }} · {{ n.version.decision.observation.product }}</h2>
 {% if n.kind == 'rate' %}<p>Ставка нового вклада изменилась с {{ n.previous_bp|units|floatformat:"-2" }}% до {{ n.version.rate_bp|units|floatformat:"-2" }}%. Условия вашего договора сохранены.</p>
-{% else %}<p>На момент проверки доход при переходе к {{ n.horizon|date:"d.m.Y" }} был выше на <strong>{{ n.delta_kop|units|floatformat:"2g" }} ₽</strong> после пересчёта процентов.</p>{% endif %}<small>Учебная версия № {{ n.version_id }}</small>{% endif %}
-<div class="pair"><a href="{% url 'compare' n.contract_id %}">Проверить текущие условия</a>
+{% else %}<p>На момент проверки доход при переходе к {{ n.horizon|date:"d.m.Y" }} был выше на <strong>{{ n.delta_kop|units|floatformat:"2g" }} ₽</strong> после пересчёта процентов, до налога и без комиссий.</p>{% endif %}<small>Архив · Учебная версия № {{ n.version_id }}</small>{% endif %}
+<div class="pair">{% if not n.contract.active or n.contract.maturity and n.contract.maturity <= today or n.kind == 'due' and n.horizon <= today %}
+<a href="{% url 'add' %}">Добавить новый учебный договор</a>
+{% else %}<a href="{% url 'compare' n.contract_id %}">Пересчитать сейчас</a>{% endif %}
 {% if not n.read %}<form method="post" action="{% url 'mark_read' n.pk %}">{% csrf_token %}<button class="link">Отметить прочитанным</button></form>{% endif %}</div>
 </article>{% empty %}<p>Пока событий нет. Сообщения появятся здесь после фоновой проверки при включённых настройках.</p>{% endfor %}
 {% endblock %}

@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from apps.catalog.models import Contract, Product, Source
 from apps.catalog.services import observe
+from apps.catalog.permissions import grant_demo
 
 
 class Command(BaseCommand):
@@ -19,13 +20,9 @@ class Command(BaseCommand):
     def handle(self, username, **options):
         owner = get_user_model().objects.get(username=username)
         today = timezone.localdate()
-        source, _ = Source.objects.get_or_create(
-            name="Локальная синтетика", defaults=dict(
-                basis="Собственный учебный текст, только локальный стенд",
-                allow_import=True, allow_display=True,
-                expires_at=timezone.now() + timedelta(days=30),
-            ),
-        )
+        source, created = Source.objects.get_or_create(name="Локальная синтетика")
+        if created:
+            grant_demo(source, timezone.now() + timedelta(days=30))
         product, _ = Product.objects.get_or_create(bank="Банк Пример", name="Фиксированный")
         Contract.objects.get_or_create(
             owner=owner, product=product, opened=today - timedelta(days=90),
