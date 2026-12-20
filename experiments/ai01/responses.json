@@ -1,0 +1,162 @@
+{
+  "model": "Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+  "backend": "llama.cpp-mac-arm64-apple-metal-advsimd-2.86.0",
+  "inputs": "0b28241a64ab041909894c121339fb0a7b273196080afd1aab8ae2381804abed",
+  "answers": {
+    "d1": {
+      "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"new_only\", \"no_topup\"]",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 299,
+        "total_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "d2": {
+      "raw": "[\"savings\", \"rate_bp\", \"daily\", \"cap_kop\", \"subscription\"]",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 292,
+        "total_tokens": 312,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "d3": {
+      "raw": "[\"deposit\", \"rate_bp\", \"rate_bp\", \"bonus_bp\", \"days\"]",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 286,
+        "total_tokens": 305,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "d4": {
+      "raw": "[\"savings\", \"minimum\", \"no_withdrawal\"]",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 274,
+        "total_tokens": 288,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c1": {
+      "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"new_only\", \"no_topup\", \"ignore\"]",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 314,
+        "total_tokens": 341,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c2": {
+      "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"bonus_bp\", \"subscription\"]",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 302,
+        "total_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c3": {
+      "raw": "[\"deposit\", \"days\", \"rate_bp\", \"no_topup\"]",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 283,
+        "total_tokens": 299,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c4": {
+      "raw": "[\"savings\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"bonus_bp\"]",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 304,
+        "total_tokens": 324,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c5": {
+      "raw": "[\"deposit\", \"rate_bp\", \"rate_bp\", \"days\", \"bonus_bp\"]",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 288,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c6": {
+      "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"daily\", \"cap_kop\", \"new_only\"]",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 301,
+        "total_tokens": 325,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c7": {
+      "raw": "[\"deposit\", \"days\", \"days\", \"no_withdrawal\", \"no_topup\"]",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 285,
+        "total_tokens": 306,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c8": {
+      "raw": "[\"savings\", \"rate_bp\", \"bonus_bp\", \"subscription\", \"daily\", \"cap_kop\"]",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 307,
+        "total_tokens": 331,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c9": {
+      "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"bonus_bp\", \"new_only\", \"new_only\"]",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 305,
+        "total_tokens": 332,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "c10": {
+      "raw": "[\"savings\", \"bonus_bp\", \"minimum\", \"cap_kop\", \"bonus_bp\"]",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 305,
+        "total_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  },
+  "sha256": "4c001f29d4edbd9327a6df8e16e2b7907a64e0e31b0a7abe9c779a96773f304e"
+}
