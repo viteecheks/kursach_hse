@@ -1,0 +1,309 @@
+{
+ "schema": "tariff-review/1.0",
+ "document": "Q13-2",
+ "sha256": "12b87e65d54758185308678cbb89f4a8127e639468a7868fca5538bc28ad7b90",
+ "provider": "apple-vision-accurate-ru-en",
+ "method": "combined",
+ "synthetic": true,
+ "publishable": false,
+ "requires_editor": true,
+ "fields": {
+  "product": {
+   "evidence": [
+    {
+     "line": 1,
+     "page": 1,
+     "row": 1,
+     "box": [
+      30,
+      128,
+      340,
+      178
+     ],
+     "value": "deposit",
+     "quote": "Вклад",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    "deposit"
+   ],
+   "status": "found"
+  },
+  "rate_bp": {
+   "evidence": [
+    {
+     "line": 2,
+     "page": 1,
+     "row": 2,
+     "box": [
+      30,
+      182,
+      340,
+      232
+     ],
+     "value": 747,
+     "quote": "Ставка 7,47%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    },
+    {
+     "line": 6,
+     "page": 2,
+     "row": 2,
+     "box": [
+      30,
+      182,
+      340,
+      232
+     ],
+     "value": 747,
+     "quote": "* Ставка 7,47%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    747
+   ],
+   "status": "found"
+  },
+  "days": {
+   "evidence": [
+    {
+     "line": 3,
+     "page": 1,
+     "row": 3,
+     "box": [
+      30,
+      236,
+      340,
+      286
+     ],
+     "value": 150,
+     "quote": "Срок 150 дней",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    150
+   ],
+   "status": "found"
+  },
+  "cap_kop": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "bonus_bp": {
+   "evidence": [
+    {
+     "line": 4,
+     "page": 1,
+     "row": 4,
+     "box": [
+      30,
+      290,
+      340,
+      340
+     ],
+     "value": 100,
+     "quote": "Надбавка 1,00 п.п.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    100
+   ],
+   "status": "found"
+  },
+  "balance": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "new_only": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "subscription": {
+   "evidence": [
+    {
+     "line": 5,
+     "page": 2,
+     "row": 1,
+     "box": [
+      30,
+      128,
+      340,
+      178
+     ],
+     "value": true,
+     "quote": "* При подписке",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    true
+   ],
+   "status": "found"
+  },
+  "no_topup": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_withdrawal": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  }
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    30,
+    128,
+    340,
+    178
+   ],
+   "layer": "Вклад",
+   "line": 1,
+   "page_text": "Вклад",
+   "strip_text": "Вклад"
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    30,
+    182,
+    340,
+    232
+   ],
+   "layer": "Ставка 7,47%",
+   "line": 2,
+   "page_text": "Ставка 7,47%",
+   "strip_text": "Ставка 7,47%"
+  },
+  {
+   "page": 1,
+   "row": 3,
+   "box": [
+    30,
+    236,
+    340,
+    286
+   ],
+   "layer": "Срок 150 дней",
+   "line": 3,
+   "page_text": "Срок 150 дней",
+   "strip_text": "Срок 150 дней"
+  },
+  {
+   "page": 1,
+   "row": 4,
+   "box": [
+    30,
+    290,
+    340,
+    340
+   ],
+   "layer": "",
+   "line": 4,
+   "page_text": "Надбавка 1,00 п.п.",
+   "strip_text": "Надбавка 1,00 п.п."
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    30,
+    128,
+    340,
+    178
+   ],
+   "layer": "",
+   "line": 5,
+   "page_text": "* При подписке",
+   "strip_text": "* При подписке"
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    30,
+    182,
+    340,
+    232
+   ],
+   "layer": "",
+   "line": 6,
+   "page_text": "* Ставка 7,47%",
+   "strip_text": "* Ставка 7,47%"
+  },
+  {
+   "page": 2,
+   "row": 3,
+   "box": [
+    30,
+    236,
+    340,
+    286
+   ],
+   "layer": "",
+   "line": 7,
+   "page_text": "* До 25% с учётом акций",
+   "strip_text": "* До 25% с учётом акций"
+  }
+ ],
+ "issues": []
+}

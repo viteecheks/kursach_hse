@@ -1,0 +1,294 @@
+{
+ "schema": "tariff-review/1.0",
+ "document": "Q15-2",
+ "sha256": "f63d177a08c773e3c80fcf1782daa0aca43e40ad2ab271fc49c73a116a8ac03c",
+ "provider": "apple-vision-accurate-ru-en",
+ "method": "combined",
+ "synthetic": true,
+ "publishable": false,
+ "requires_editor": true,
+ "fields": {
+  "product": {
+   "evidence": [
+    {
+     "line": 1,
+     "page": 1,
+     "row": 1,
+     "box": [
+      30,
+      128,
+      340,
+      178
+     ],
+     "value": "deposit",
+     "quote": "Вклад",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    "deposit"
+   ],
+   "status": "found"
+  },
+  "rate_bp": {
+   "evidence": [
+    {
+     "line": 2,
+     "page": 1,
+     "row": 2,
+     "box": [
+      30,
+      182,
+      340,
+      232
+     ],
+     "value": 769,
+     "quote": "Ставка 7,69%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    },
+    {
+     "line": 6,
+     "page": 2,
+     "row": 2,
+     "box": [
+      30,
+      182,
+      340,
+      232
+     ],
+     "value": 769,
+     "quote": "* Ставка 7,69%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    769
+   ],
+   "status": "found"
+  },
+  "days": {
+   "evidence": [
+    {
+     "line": 3,
+     "page": 1,
+     "row": 3,
+     "box": [
+      30,
+      236,
+      340,
+      286
+     ],
+     "value": 210,
+     "quote": "Срок 210 дней",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    210
+   ],
+   "status": "found"
+  },
+  "cap_kop": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "unreadable"
+  },
+  "bonus_bp": {
+   "evidence": [
+    {
+     "line": 4,
+     "page": 1,
+     "row": 4,
+     "box": [
+      30,
+      290,
+      340,
+      340
+     ],
+     "value": 50,
+     "quote": "Надбавка 0,50 п. п.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    50
+   ],
+   "status": "found"
+  },
+  "balance": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "unreadable"
+  },
+  "new_only": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "unreadable"
+  },
+  "subscription": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "unreadable"
+  },
+  "no_topup": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "unreadable"
+  },
+  "no_withdrawal": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "unreadable"
+  }
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    30,
+    128,
+    340,
+    178
+   ],
+   "layer": "Вклад",
+   "line": 1,
+   "page_text": "Вклад",
+   "strip_text": "Вклад"
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    30,
+    182,
+    340,
+    232
+   ],
+   "layer": "Ставка 7,69%",
+   "line": 2,
+   "page_text": "Ставка 7,69%",
+   "strip_text": "Ставка 7,69%"
+  },
+  {
+   "page": 1,
+   "row": 3,
+   "box": [
+    30,
+    236,
+    340,
+    286
+   ],
+   "layer": "Срок 210 дней",
+   "line": 3,
+   "page_text": "Срок 210 дней",
+   "strip_text": "Срок 210 дней"
+  },
+  {
+   "page": 1,
+   "row": 4,
+   "box": [
+    30,
+    290,
+    340,
+    340
+   ],
+   "layer": "Надбавка 0,50 п. п.",
+   "line": 4,
+   "page_text": "Надбавка 0,50 п. п.",
+   "strip_text": "Надбавка 0,50 п. п."
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    30,
+    128,
+    340,
+    178
+   ],
+   "layer": "",
+   "line": 5,
+   "page_text": "",
+   "strip_text": ""
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    30,
+    182,
+    340,
+    232
+   ],
+   "layer": "",
+   "line": 6,
+   "page_text": "* Ставка 7,69%",
+   "strip_text": "* Ставка 7,69%"
+  },
+  {
+   "page": 2,
+   "row": 3,
+   "box": [
+    30,
+    236,
+    340,
+    286
+   ],
+   "layer": "",
+   "line": 7,
+   "page_text": "* До 25% с учётом акций",
+   "strip_text": "* До 25% с учётом акций"
+  }
+ ],
+ "issues": [
+  {
+   "line": 5,
+   "reason": "unreadable_cell"
+  }
+ ]
+}

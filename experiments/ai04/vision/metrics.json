@@ -1,0 +1,4456 @@
+{
+ "dev": {
+  "layer": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     10,
+     12
+    ],
+    "extra_review_intact_docs": [
+     8,
+     8
+    ],
+    "all": [
+     132,
+     180
+    ],
+    "present": [
+     45,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "bonus": [
+     6,
+     18
+    ],
+    "exact_docs": [
+     1,
+     18
+    ],
+    "conflict_docs": [
+     1,
+     6
+    ],
+    "conflict_recall": [
+     1,
+     6
+    ],
+    "conflict_exact": [
+     1,
+     6
+    ],
+    "quotes": [
+     51,
+     54
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q11-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-1",
+     "field": "rate_bp",
+     "expected": [
+      700
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-1",
+     "field": "days",
+     "expected": [
+      90
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-2",
+     "field": "rate_bp",
+     "expected": [
+      725
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-2",
+     "field": "days",
+     "expected": [
+      90
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-3",
+     "field": "rate_bp",
+     "expected": [
+      725
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-3",
+     "field": "days",
+     "expected": [
+      90
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q11-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q12-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q12-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q12-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q12-3",
+     "field": "rate_bp",
+     "expected": [
+      736,
+      811
+     ],
+     "got": [
+      736
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q12-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q12-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q13-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q13-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q13-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q13-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q13-3",
+     "field": "days",
+     "expected": [
+      150,
+      180
+     ],
+     "got": [
+      150
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q13-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q13-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-1",
+     "field": "rate_bp",
+     "expected": [
+      733
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-1",
+     "field": "cap_kop",
+     "expected": [
+      15000000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-2",
+     "field": "rate_bp",
+     "expected": [
+      758
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-2",
+     "field": "cap_kop",
+     "expected": [
+      15000000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-3",
+     "field": "rate_bp",
+     "expected": [
+      758
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-3",
+     "field": "cap_kop",
+     "expected": [
+      15000000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q14-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q15-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q15-3",
+     "field": "rate_bp",
+     "expected": [
+      769,
+      844
+     ],
+     "got": [
+      769
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q15-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q16-1",
+     "field": "rate_bp",
+     "expected": [
+      755
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q16-2",
+     "field": "rate_bp",
+     "expected": [
+      780
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q16-3",
+     "field": "rate_bp",
+     "expected": [
+      780
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    }
+   ]
+  },
+  "page_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     2,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     8
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     111,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  },
+  "strip_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     2,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     8
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     111,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  },
+  "combined": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     4,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     8
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     111,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  }
+ },
+ "check": {
+  "layer": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     21,
+     24
+    ],
+    "extra_review_intact_docs": [
+     17,
+     17
+    ],
+    "all": [
+     261,
+     360
+    ],
+    "present": [
+     87,
+     186
+    ],
+    "false_conflict_fields": [
+     0,
+     348
+    ],
+    "bonus": [
+     11,
+     36
+    ],
+    "exact_docs": [
+     2,
+     36
+    ],
+    "conflict_docs": [
+     1,
+     12
+    ],
+    "conflict_recall": [
+     1,
+     12
+    ],
+    "conflict_exact": [
+     1,
+     12
+    ],
+    "quotes": [
+     98,
+     102
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q21-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "rate_bp",
+     "expected": [
+      800
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "rate_bp",
+     "expected": [
+      825
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "rate_bp",
+     "expected": [
+      825
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "rate_bp",
+     "expected": [
+      836,
+      911
+     ],
+     "got": [
+      836
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "days",
+     "expected": [
+      160,
+      190
+     ],
+     "got": [
+      160
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "rate_bp",
+     "expected": [
+      833
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "rate_bp",
+     "expected": [
+      858
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "rate_bp",
+     "expected": [
+      858
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q25-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q25-3",
+     "field": "rate_bp",
+     "expected": [
+      869,
+      944
+     ],
+     "got": [
+      869
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q25-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-1",
+     "field": "rate_bp",
+     "expected": [
+      855
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q26-2",
+     "field": "rate_bp",
+     "expected": [
+      880
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-2",
+     "field": "cap_kop",
+     "expected": [
+      17100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "rate_bp",
+     "expected": [
+      880
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "cap_kop",
+     "expected": [
+      17100000,
+      17600000
+     ],
+     "got": [
+      17600000
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "rate_bp",
+     "expected": [
+      900
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "rate_bp",
+     "expected": [
+      925
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "rate_bp",
+     "expected": [
+      925
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "rate_bp",
+     "expected": [
+      936,
+      1011
+     ],
+     "got": [
+      936
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "days",
+     "expected": [
+      170,
+      200
+     ],
+     "got": [
+      170
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "rate_bp",
+     "expected": [
+      933
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "rate_bp",
+     "expected": [
+      958
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "rate_bp",
+     "expected": [
+      958
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q35-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q35-3",
+     "field": "rate_bp",
+     "expected": [
+      969,
+      1044
+     ],
+     "got": [
+      969
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q35-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q36-1",
+     "field": "rate_bp",
+     "expected": [
+      955
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q36-2",
+     "field": "rate_bp",
+     "expected": [
+      980
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q36-3",
+     "field": "rate_bp",
+     "expected": [
+      980
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    }
+   ]
+  },
+  "page_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     5,
+     24
+    ],
+    "extra_review_intact_docs": [
+     1,
+     17
+    ],
+    "all": [
+     359,
+     360
+    ],
+    "present": [
+     185,
+     186
+    ],
+    "false_conflict_fields": [
+     0,
+     348
+    ],
+    "quotes": [
+     220,
+     220
+    ],
+    "bonus": [
+     35,
+     36
+    ],
+    "exact_docs": [
+     35,
+     36
+    ],
+    "conflict_docs": [
+     11,
+     12
+    ],
+    "conflict_recall": [
+     11,
+     12
+    ],
+    "conflict_exact": [
+     11,
+     12
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q31-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [
+      50
+     ],
+     "status": "unreadable"
+    }
+   ]
+  },
+  "strip_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     4,
+     24
+    ],
+    "extra_review_intact_docs": [
+     0,
+     17
+    ],
+    "all": [
+     360,
+     360
+    ],
+    "present": [
+     186,
+     186
+    ],
+    "false_conflict_fields": [
+     0,
+     348
+    ],
+    "quotes": [
+     221,
+     222
+    ],
+    "bonus": [
+     36,
+     36
+    ],
+    "exact_docs": [
+     36,
+     36
+    ],
+    "conflict_docs": [
+     12,
+     12
+    ],
+    "conflict_recall": [
+     12,
+     12
+    ],
+    "conflict_exact": [
+     12,
+     12
+    ]
+   },
+   "errors": []
+  },
+  "combined": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     8,
+     24
+    ],
+    "extra_review_intact_docs": [
+     1,
+     17
+    ],
+    "all": [
+     360,
+     360
+    ],
+    "present": [
+     186,
+     186
+    ],
+    "false_conflict_fields": [
+     0,
+     348
+    ],
+    "quotes": [
+     221,
+     222
+    ],
+    "bonus": [
+     36,
+     36
+    ],
+    "exact_docs": [
+     36,
+     36
+    ],
+    "conflict_docs": [
+     12,
+     12
+    ],
+    "conflict_recall": [
+     12,
+     12
+    ],
+    "conflict_exact": [
+     12,
+     12
+    ]
+   },
+   "errors": []
+  }
+ },
+ "program": {
+  "layer": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     11,
+     12
+    ],
+    "extra_review_intact_docs": [
+     9,
+     9
+    ],
+    "all": [
+     129,
+     180
+    ],
+    "present": [
+     42,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "bonus": [
+     5,
+     18
+    ],
+    "exact_docs": [
+     1,
+     18
+    ],
+    "conflict_docs": [
+     0,
+     6
+    ],
+    "conflict_recall": [
+     0,
+     6
+    ],
+    "conflict_exact": [
+     0,
+     6
+    ],
+    "quotes": [
+     47,
+     48
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q21-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "rate_bp",
+     "expected": [
+      800
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "rate_bp",
+     "expected": [
+      825
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "rate_bp",
+     "expected": [
+      825
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "rate_bp",
+     "expected": [
+      836,
+      911
+     ],
+     "got": [
+      836
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "days",
+     "expected": [
+      160,
+      190
+     ],
+     "got": [
+      160
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "rate_bp",
+     "expected": [
+      833
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "rate_bp",
+     "expected": [
+      858
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "rate_bp",
+     "expected": [
+      858
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q25-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q25-3",
+     "field": "rate_bp",
+     "expected": [
+      869,
+      944
+     ],
+     "got": [
+      869
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q25-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-1",
+     "field": "rate_bp",
+     "expected": [
+      855
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q26-2",
+     "field": "rate_bp",
+     "expected": [
+      880
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-2",
+     "field": "cap_kop",
+     "expected": [
+      17100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "rate_bp",
+     "expected": [
+      880
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "cap_kop",
+     "expected": [
+      17100000,
+      17600000
+     ],
+     "got": [
+      17600000
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    }
+   ]
+  },
+  "page_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     2,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     9
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     111,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  },
+  "strip_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     2,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     9
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     110,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  },
+  "combined": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     3,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     9
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     110,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  }
+ },
+ "channel": {
+  "layer": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     10,
+     12
+    ],
+    "extra_review_intact_docs": [
+     8,
+     8
+    ],
+    "all": [
+     132,
+     180
+    ],
+    "present": [
+     45,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "bonus": [
+     6,
+     18
+    ],
+    "exact_docs": [
+     1,
+     18
+    ],
+    "conflict_docs": [
+     1,
+     6
+    ],
+    "conflict_recall": [
+     1,
+     6
+    ],
+    "conflict_exact": [
+     1,
+     6
+    ],
+    "quotes": [
+     51,
+     54
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q31-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "rate_bp",
+     "expected": [
+      900
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "rate_bp",
+     "expected": [
+      925
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "rate_bp",
+     "expected": [
+      925
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "rate_bp",
+     "expected": [
+      936,
+      1011
+     ],
+     "got": [
+      936
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "days",
+     "expected": [
+      170,
+      200
+     ],
+     "got": [
+      170
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "rate_bp",
+     "expected": [
+      933
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "rate_bp",
+     "expected": [
+      958
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "rate_bp",
+     "expected": [
+      958
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q35-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q35-3",
+     "field": "rate_bp",
+     "expected": [
+      969,
+      1044
+     ],
+     "got": [
+      969
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q35-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q36-1",
+     "field": "rate_bp",
+     "expected": [
+      955
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q36-2",
+     "field": "rate_bp",
+     "expected": [
+      980
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q36-3",
+     "field": "rate_bp",
+     "expected": [
+      980
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    }
+   ]
+  },
+  "page_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     3,
+     12
+    ],
+    "extra_review_intact_docs": [
+     1,
+     8
+    ],
+    "all": [
+     179,
+     180
+    ],
+    "present": [
+     92,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     109,
+     109
+    ],
+    "bonus": [
+     17,
+     18
+    ],
+    "exact_docs": [
+     17,
+     18
+    ],
+    "conflict_docs": [
+     5,
+     6
+    ],
+    "conflict_recall": [
+     5,
+     6
+    ],
+    "conflict_exact": [
+     5,
+     6
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q31-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [
+      50
+     ],
+     "status": "unreadable"
+    }
+   ]
+  },
+  "strip_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     2,
+     12
+    ],
+    "extra_review_intact_docs": [
+     0,
+     8
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     111,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  },
+  "combined": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     12
+    ],
+    "extra_review_docs": [
+     5,
+     12
+    ],
+    "extra_review_intact_docs": [
+     1,
+     8
+    ],
+    "all": [
+     180,
+     180
+    ],
+    "present": [
+     93,
+     93
+    ],
+    "false_conflict_fields": [
+     0,
+     174
+    ],
+    "quotes": [
+     111,
+     111
+    ],
+    "bonus": [
+     18,
+     18
+    ],
+    "exact_docs": [
+     18,
+     18
+    ],
+    "conflict_docs": [
+     6,
+     6
+    ],
+    "conflict_recall": [
+     6,
+     6
+    ],
+    "conflict_exact": [
+     6,
+     6
+    ]
+   },
+   "errors": []
+  }
+ },
+ "clean": {
+  "layer": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     21,
+     24
+    ],
+    "extra_review_intact_docs": [
+     17,
+     17
+    ],
+    "all": [
+     179,
+     240
+    ],
+    "present": [
+     63,
+     124
+    ],
+    "false_conflict_fields": [
+     0,
+     240
+    ],
+    "bonus": [
+     8,
+     24
+    ],
+    "exact_docs": [
+     2,
+     24
+    ],
+    "quotes": [
+     66,
+     69
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q21-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "rate_bp",
+     "expected": [
+      800
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "rate_bp",
+     "expected": [
+      825
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "rate_bp",
+     "expected": [
+      833
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "rate_bp",
+     "expected": [
+      858
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q25-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-1",
+     "field": "rate_bp",
+     "expected": [
+      855
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q26-2",
+     "field": "rate_bp",
+     "expected": [
+      880
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-2",
+     "field": "cap_kop",
+     "expected": [
+      17100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "rate_bp",
+     "expected": [
+      900
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "rate_bp",
+     "expected": [
+      925
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-2",
+     "field": "bonus_bp",
+     "expected": [
+      50
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-1",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-2",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-1",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-2",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-2",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "rate_bp",
+     "expected": [
+      933
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "rate_bp",
+     "expected": [
+      958
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "bonus_bp",
+     "expected": [
+      125
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-2",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q35-1",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q36-1",
+     "field": "rate_bp",
+     "expected": [
+      955
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q36-2",
+     "field": "rate_bp",
+     "expected": [
+      980
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    }
+   ]
+  },
+  "page_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     5,
+     24
+    ],
+    "extra_review_intact_docs": [
+     1,
+     17
+    ],
+    "all": [
+     240,
+     240
+    ],
+    "present": [
+     124,
+     124
+    ],
+    "false_conflict_fields": [
+     0,
+     240
+    ],
+    "quotes": [
+     147,
+     147
+    ],
+    "bonus": [
+     24,
+     24
+    ],
+    "exact_docs": [
+     24,
+     24
+    ]
+   },
+   "errors": []
+  },
+  "strip_text": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     4,
+     24
+    ],
+    "extra_review_intact_docs": [
+     0,
+     17
+    ],
+    "all": [
+     240,
+     240
+    ],
+    "present": [
+     124,
+     124
+    ],
+    "false_conflict_fields": [
+     0,
+     240
+    ],
+    "quotes": [
+     147,
+     148
+    ],
+    "bonus": [
+     24,
+     24
+    ],
+    "exact_docs": [
+     24,
+     24
+    ]
+   },
+   "errors": []
+  },
+  "combined": {
+   "counts": {
+    "false_conflict_docs": [
+     0,
+     24
+    ],
+    "extra_review_docs": [
+     8,
+     24
+    ],
+    "extra_review_intact_docs": [
+     1,
+     17
+    ],
+    "all": [
+     240,
+     240
+    ],
+    "present": [
+     124,
+     124
+    ],
+    "false_conflict_fields": [
+     0,
+     240
+    ],
+    "quotes": [
+     147,
+     148
+    ],
+    "bonus": [
+     24,
+     24
+    ],
+    "exact_docs": [
+     24,
+     24
+    ]
+   },
+   "errors": []
+  }
+ },
+ "conflict": {
+  "layer": {
+   "counts": {
+    "conflict_docs": [
+     1,
+     12
+    ],
+    "all": [
+     82,
+     120
+    ],
+    "present": [
+     24,
+     62
+    ],
+    "false_conflict_fields": [
+     0,
+     108
+    ],
+    "bonus": [
+     3,
+     12
+    ],
+    "conflict_recall": [
+     1,
+     12
+    ],
+    "conflict_exact": [
+     1,
+     12
+    ],
+    "exact_docs": [
+     0,
+     12
+    ],
+    "quotes": [
+     32,
+     33
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q21-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "rate_bp",
+     "expected": [
+      825
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "days",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q21-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "rate_bp",
+     "expected": [
+      836,
+      911
+     ],
+     "got": [
+      836
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q22-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "days",
+     "expected": [
+      160,
+      190
+     ],
+     "got": [
+      160
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q23-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "rate_bp",
+     "expected": [
+      858
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "cap_kop",
+     "expected": [
+      15100000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q24-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q25-3",
+     "field": "rate_bp",
+     "expected": [
+      869,
+      944
+     ],
+     "got": [
+      869
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q25-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "rate_bp",
+     "expected": [
+      880
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "cap_kop",
+     "expected": [
+      17100000,
+      17600000
+     ],
+     "got": [
+      17600000
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q26-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "product",
+     "expected": [
+      "deposit"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "rate_bp",
+     "expected": [
+      925
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "days",
+     "expected": [
+      110
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q31-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "rate_bp",
+     "expected": [
+      936,
+      1011
+     ],
+     "got": [
+      936
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "bonus_bp",
+     "expected": [
+      75
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q32-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "days",
+     "expected": [
+      170,
+      200
+     ],
+     "got": [
+      170
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "bonus_bp",
+     "expected": [
+      100
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q33-3",
+     "field": "subscription",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "product",
+     "expected": [
+      "savings"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "rate_bp",
+     "expected": [
+      958
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "cap_kop",
+     "expected": [
+      15200000
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "bonus_bp",
+     "expected": [
+      125,
+      150
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q34-3",
+     "field": "balance",
+     "expected": [
+      "daily"
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q35-3",
+     "field": "rate_bp",
+     "expected": [
+      969,
+      1044
+     ],
+     "got": [
+      969
+     ],
+     "status": "found"
+    },
+    {
+     "doc": "Q35-3",
+     "field": "new_only",
+     "expected": [
+      true
+     ],
+     "got": [],
+     "status": "unreadable"
+    },
+    {
+     "doc": "Q36-3",
+     "field": "rate_bp",
+     "expected": [
+      980
+     ],
+     "got": [
+      9900
+     ],
+     "status": "found"
+    }
+   ]
+  },
+  "page_text": {
+   "counts": {
+    "conflict_docs": [
+     11,
+     12
+    ],
+    "all": [
+     119,
+     120
+    ],
+    "present": [
+     61,
+     62
+    ],
+    "false_conflict_fields": [
+     0,
+     108
+    ],
+    "quotes": [
+     73,
+     73
+    ],
+    "bonus": [
+     11,
+     12
+    ],
+    "conflict_recall": [
+     11,
+     12
+    ],
+    "conflict_exact": [
+     11,
+     12
+    ],
+    "exact_docs": [
+     11,
+     12
+    ]
+   },
+   "errors": [
+    {
+     "doc": "Q31-3",
+     "field": "bonus_bp",
+     "expected": [
+      50,
+      75
+     ],
+     "got": [
+      50
+     ],
+     "status": "unreadable"
+    }
+   ]
+  },
+  "strip_text": {
+   "counts": {
+    "conflict_docs": [
+     12,
+     12
+    ],
+    "all": [
+     120,
+     120
+    ],
+    "present": [
+     62,
+     62
+    ],
+    "false_conflict_fields": [
+     0,
+     108
+    ],
+    "quotes": [
+     74,
+     74
+    ],
+    "bonus": [
+     12,
+     12
+    ],
+    "conflict_recall": [
+     12,
+     12
+    ],
+    "conflict_exact": [
+     12,
+     12
+    ],
+    "exact_docs": [
+     12,
+     12
+    ]
+   },
+   "errors": []
+  },
+  "combined": {
+   "counts": {
+    "conflict_docs": [
+     12,
+     12
+    ],
+    "all": [
+     120,
+     120
+    ],
+    "present": [
+     62,
+     62
+    ],
+    "false_conflict_fields": [
+     0,
+     108
+    ],
+    "quotes": [
+     74,
+     74
+    ],
+    "bonus": [
+     12,
+     12
+    ],
+    "conflict_recall": [
+     12,
+     12
+    ],
+    "conflict_exact": [
+     12,
+     12
+    ],
+    "exact_docs": [
+     12,
+     12
+    ]
+   },
+   "errors": []
+  }
+ }
+}

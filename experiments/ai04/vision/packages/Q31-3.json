@@ -1,0 +1,273 @@
+{
+ "schema": "tariff-review/1.0",
+ "document": "Q31-3",
+ "sha256": "e18d012dfdd00aacb1711782c0efe0190b275aa66a933ebbcfab8e6db4db17c6",
+ "provider": "apple-vision-accurate-ru-en",
+ "method": "combined",
+ "synthetic": true,
+ "publishable": false,
+ "requires_editor": true,
+ "fields": {
+  "product": {
+   "evidence": [
+    {
+     "line": 1,
+     "page": 1,
+     "row": 1,
+     "box": [
+      193,
+      136,
+      503,
+      186
+     ],
+     "value": "deposit",
+     "quote": "Вклад",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    "deposit"
+   ],
+   "status": "found"
+  },
+  "rate_bp": {
+   "evidence": [
+    {
+     "line": 2,
+     "page": 1,
+     "row": 2,
+     "box": [
+      193,
+      190,
+      503,
+      240
+     ],
+     "value": 925,
+     "quote": "Базовая ставка 9,25%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    925
+   ],
+   "status": "found"
+  },
+  "days": {
+   "evidence": [
+    {
+     "line": 3,
+     "page": 2,
+     "row": 1,
+     "box": [
+      193,
+      136,
+      503,
+      186
+     ],
+     "value": 110,
+     "quote": "Срок 110 дней",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    110
+   ],
+   "status": "found"
+  },
+  "cap_kop": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "bonus_bp": {
+   "evidence": [
+    {
+     "line": 4,
+     "page": 2,
+     "row": 2,
+     "box": [
+      193,
+      190,
+      503,
+      240
+     ],
+     "value": 50,
+     "quote": "Бонус 0,50 п.п.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    },
+    {
+     "line": 5,
+     "page": 3,
+     "row": 1,
+     "box": [
+      193,
+      136,
+      503,
+      186
+     ],
+     "value": 75,
+     "quote": "* Бонус 0,75 п.п.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text"
+     ]
+    }
+   ],
+   "reasons": [
+    "unit_needs_check"
+   ],
+   "uncertain_lines": [],
+   "values": [
+    50,
+    75
+   ],
+   "status": "conflict"
+  },
+  "balance": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "new_only": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "subscription": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_topup": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_withdrawal": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  }
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    193,
+    136,
+    503,
+    186
+   ],
+   "layer": "",
+   "line": 1,
+   "page_text": "Вклад",
+   "strip_text": "Вклад"
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    193,
+    190,
+    503,
+    240
+   ],
+   "layer": "",
+   "line": 2,
+   "page_text": "Базовая ставка 9,25%",
+   "strip_text": "Базовая ставка 9,25%"
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    193,
+    136,
+    503,
+    186
+   ],
+   "layer": "",
+   "line": 3,
+   "page_text": "Срок 110 дней",
+   "strip_text": "Срок 110 дней"
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    193,
+    190,
+    503,
+    240
+   ],
+   "layer": "",
+   "line": 4,
+   "page_text": "Бонус 0,50 п.п.",
+   "strip_text": "Бонус 0,50 п.п."
+  },
+  {
+   "page": 3,
+   "row": 1,
+   "box": [
+    193,
+    136,
+    503,
+    186
+   ],
+   "layer": "",
+   "line": 5,
+   "page_text": "* Бонус 0,75 п.л.",
+   "strip_text": "* Бонус 0,75 п.п."
+  },
+  {
+   "page": 3,
+   "row": 2,
+   "box": [
+    193,
+    190,
+    503,
+    240
+   ],
+   "layer": "",
+   "line": 6,
+   "page_text": "* До 25% с учётом акций",
+   "strip_text": "* До 25% с учётом акций"
+  }
+ ],
+ "issues": []
+}

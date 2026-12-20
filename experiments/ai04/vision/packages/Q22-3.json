@@ -1,0 +1,346 @@
+{
+ "schema": "tariff-review/1.0",
+ "document": "Q22-3",
+ "sha256": "de9f1cc8f243b0ec02833dd0c4dd62f6440f708a89a36e8540e3b4692ebecf2c",
+ "provider": "apple-vision-accurate-ru-en",
+ "method": "combined",
+ "synthetic": true,
+ "publishable": false,
+ "requires_editor": true,
+ "fields": {
+  "product": {
+   "evidence": [
+    {
+     "line": 1,
+     "page": 1,
+     "row": 1,
+     "box": [
+      354,
+      141,
+      664,
+      191
+     ],
+     "value": "savings",
+     "quote": "Накопительный счёт",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    "savings"
+   ],
+   "status": "found"
+  },
+  "rate_bp": {
+   "evidence": [
+    {
+     "line": 2,
+     "page": 1,
+     "row": 2,
+     "box": [
+      354,
+      195,
+      664,
+      245
+     ],
+     "value": 836,
+     "quote": "Годовая ставка 8,36%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    },
+    {
+     "line": 7,
+     "page": 2,
+     "row": 3,
+     "box": [
+      32,
+      249,
+      342,
+      299
+     ],
+     "value": 911,
+     "quote": "* Ставка 9,11%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    836,
+    911
+   ],
+   "status": "conflict"
+  },
+  "days": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "cap_kop": {
+   "evidence": [
+    {
+     "line": 3,
+     "page": 1,
+     "row": 3,
+     "box": [
+      354,
+      249,
+      664,
+      299
+     ],
+     "value": 13100000,
+     "quote": "Лимит 131 000 руб.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    13100000
+   ],
+   "status": "found"
+  },
+  "bonus_bp": {
+   "evidence": [
+    {
+     "line": 4,
+     "page": 1,
+     "row": 4,
+     "box": [
+      354,
+      303,
+      664,
+      353
+     ],
+     "value": 75,
+     "quote": "Доплата 0,75 п. п.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    75
+   ],
+   "status": "found"
+  },
+  "balance": {
+   "evidence": [
+    {
+     "line": 5,
+     "page": 2,
+     "row": 1,
+     "box": [
+      32,
+      141,
+      342,
+      191
+     ],
+     "value": "daily",
+     "quote": "На ежедневный остаток",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    "daily"
+   ],
+   "status": "found"
+  },
+  "new_only": {
+   "evidence": [
+    {
+     "line": 6,
+     "page": 2,
+     "row": 2,
+     "box": [
+      32,
+      195,
+      342,
+      245
+     ],
+     "value": true,
+     "quote": "* Только новым клиентам",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    true
+   ],
+   "status": "found"
+  },
+  "subscription": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_topup": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_withdrawal": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  }
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    354,
+    141,
+    664,
+    191
+   ],
+   "layer": "Накопительный счёт",
+   "line": 1,
+   "page_text": "Накопительный счёт",
+   "strip_text": "Накопительный счёт"
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    354,
+    195,
+    664,
+    245
+   ],
+   "layer": "Годовая ставка 8,36%",
+   "line": 2,
+   "page_text": "Годовая ставка 8,36%",
+   "strip_text": "Годовая ставка 8,36%"
+  },
+  {
+   "page": 1,
+   "row": 3,
+   "box": [
+    354,
+    249,
+    664,
+    299
+   ],
+   "layer": "Лимит 131 000 руб.",
+   "line": 3,
+   "page_text": "Лимит 131 000 руб.",
+   "strip_text": "Лимит 131 000 руб."
+  },
+  {
+   "page": 1,
+   "row": 4,
+   "box": [
+    354,
+    303,
+    664,
+    353
+   ],
+   "layer": "",
+   "line": 4,
+   "page_text": "Доплата 0,75 п. п.",
+   "strip_text": "Доплата 0,75 п. п."
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    32,
+    141,
+    342,
+    191
+   ],
+   "layer": "На ежедневный остаток",
+   "line": 5,
+   "page_text": "На ежедневный остаток",
+   "strip_text": "На ежедневный остаток"
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    32,
+    195,
+    342,
+    245
+   ],
+   "layer": "",
+   "line": 6,
+   "page_text": "* Только новым клиентам",
+   "strip_text": "* Только новым клиентам"
+  },
+  {
+   "page": 2,
+   "row": 3,
+   "box": [
+    32,
+    249,
+    342,
+    299
+   ],
+   "layer": "",
+   "line": 7,
+   "page_text": "* Ставка 9,11%",
+   "strip_text": "* Ставка 9,11%"
+  },
+  {
+   "page": 2,
+   "row": 4,
+   "box": [
+    32,
+    303,
+    342,
+    353
+   ],
+   "layer": "",
+   "line": 8,
+   "page_text": "* До 25% с учётом акций",
+   "strip_text": "* До 25% с учётом акций"
+  }
+ ],
+ "issues": []
+}

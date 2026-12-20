@@ -1,0 +1,311 @@
+{
+ "schema": "tariff-review/1.0",
+ "document": "Q25-3",
+ "sha256": "5f8c4d512ce2816c80d021b6af0dcad4a5d89cc0d941ac2627243cae89b22d96",
+ "provider": "apple-vision-accurate-ru-en",
+ "method": "combined",
+ "synthetic": true,
+ "publishable": false,
+ "requires_editor": true,
+ "fields": {
+  "product": {
+   "evidence": [
+    {
+     "line": 1,
+     "page": 1,
+     "row": 1,
+     "box": [
+      354,
+      141,
+      664,
+      191
+     ],
+     "value": "deposit",
+     "quote": "Вклад",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    "deposit"
+   ],
+   "status": "found"
+  },
+  "rate_bp": {
+   "evidence": [
+    {
+     "line": 2,
+     "page": 1,
+     "row": 2,
+     "box": [
+      354,
+      195,
+      664,
+      245
+     ],
+     "value": 869,
+     "quote": "Годовая ставка 8,69%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    },
+    {
+     "line": 6,
+     "page": 2,
+     "row": 2,
+     "box": [
+      32,
+      195,
+      342,
+      245
+     ],
+     "value": 944,
+     "quote": "* Ставка 9,44%",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    869,
+    944
+   ],
+   "status": "conflict"
+  },
+  "days": {
+   "evidence": [
+    {
+     "line": 3,
+     "page": 1,
+     "row": 3,
+     "box": [
+      354,
+      249,
+      664,
+      299
+     ],
+     "value": 220,
+     "quote": "Срок 220 дней",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    220
+   ],
+   "status": "found"
+  },
+  "cap_kop": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "bonus_bp": {
+   "evidence": [
+    {
+     "line": 4,
+     "page": 1,
+     "row": 4,
+     "box": [
+      354,
+      303,
+      664,
+      353
+     ],
+     "value": 50,
+     "quote": "Доплата 0,50 п. п.",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text",
+      "layer"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    50
+   ],
+   "status": "found"
+  },
+  "balance": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "new_only": {
+   "evidence": [
+    {
+     "line": 5,
+     "page": 2,
+     "row": 1,
+     "box": [
+      32,
+      141,
+      342,
+      191
+     ],
+     "value": true,
+     "quote": "* Только новым клиентам",
+     "origin": "strip_text",
+     "confirmed_by": [
+      "strip_text",
+      "page_text"
+     ]
+    }
+   ],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [
+    true
+   ],
+   "status": "found"
+  },
+  "subscription": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_topup": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  },
+  "no_withdrawal": {
+   "evidence": [],
+   "reasons": [],
+   "uncertain_lines": [],
+   "values": [],
+   "status": "absent"
+  }
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    354,
+    141,
+    664,
+    191
+   ],
+   "layer": "Вклад",
+   "line": 1,
+   "page_text": "Вклад",
+   "strip_text": "Вклад"
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    354,
+    195,
+    664,
+    245
+   ],
+   "layer": "Годовая ставка 8,69%",
+   "line": 2,
+   "page_text": "Годовая ставка 8,69%",
+   "strip_text": "Годовая ставка 8,69%"
+  },
+  {
+   "page": 1,
+   "row": 3,
+   "box": [
+    354,
+    249,
+    664,
+    299
+   ],
+   "layer": "Срок 220 дней",
+   "line": 3,
+   "page_text": "Срок 220 дней",
+   "strip_text": "Срок 220 дней"
+  },
+  {
+   "page": 1,
+   "row": 4,
+   "box": [
+    354,
+    303,
+    664,
+    353
+   ],
+   "layer": "Доплата 0,50 п. п.",
+   "line": 4,
+   "page_text": "Доплата 0,50 п. п.",
+   "strip_text": "Доплата 0,50 п. п."
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    32,
+    141,
+    342,
+    191
+   ],
+   "layer": "",
+   "line": 5,
+   "page_text": "* Только новым клиентам",
+   "strip_text": "* Только новым клиентам"
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    32,
+    195,
+    342,
+    245
+   ],
+   "layer": "",
+   "line": 6,
+   "page_text": "* Ставка 9,44%",
+   "strip_text": "* Ставка 9,44%"
+  },
+  {
+   "page": 2,
+   "row": 3,
+   "box": [
+    32,
+    249,
+    342,
+    299
+   ],
+   "layer": "",
+   "line": 7,
+   "page_text": "* До 25% с учётом акций",
+   "strip_text": "* До 25% с учётом акций"
+  }
+ ],
+ "issues": []
+}
