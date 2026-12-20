@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Маршруты V5.5</title>
+<style>body{max-width:760px;margin:24px auto;background:#f3f6fa;color:#102648;font:16px/1.4 Arial;padding:0 18px}a{color:#184bcc;display:block;padding:12px 0;border-bottom:1px solid #bdcbd2}a:focus-visible{outline:3px solid #184bcc}h2{margin:24px 0 4px}</style>
+<h1>Проверка первого входа · V5.5</h1>
+<p>Все суммы и события вымышлены. Каждая ссылка открывает отдельное начальное состояние. Время продвигается только в учебных примерах. Уведомления не отправляются.</p>
+<h2>Ввод</h2>
+<a href="demo.html#home">Мои сбережения · начать с нуля</a>
+<a href="demo.html#new/A">Ручной ввод А</a>
+<a href="demo.html#new/D">Ручной ввод Д</a>
+<a href="demo.html?incomplete#new/A">Неполные даты · нажать «Проверить условия»</a>
+<a href="demo.html?unknown#watch/A">Неизвестная ставка · исправить и указать 0%</a>
+<a href="demo.html?daily#prefs/D">Счёт Д · дата цели не указана</a>
+<a href="demo.html?liquid#watch/A">Свободное снятие</a>
+<a href="demo.html?earlygoal#watch/A">Цель раньше погашения</a>
+<h2>Состояния и порог</h2>
+<a href="demo.html?first#feed">Ещё не проверяли → проверить сейчас → изменений нет</a>
+<a href="demo.html?quiet#feed">Успешная проверка · без изменений</a>
+<a href="demo.html?pause#feed">Пауза пользователя</a>
+<a href="demo.html?down#feed">Сбой источника после успеха · повторить</a>
+<a href="demo.html?blocked#compare/A">Нет права показа · прямой вход к результату</a>
+<a href="demo.html?none#feed">Пустой каталог</a>
+<a href="demo.html?threshold739#feed">Порог 739 ₽ · прирост 739,73 ₽</a>
+<a href="demo.html?threshold740#feed">Порог 740 ₽ · прирост ниже порога</a>
+<h2>Лента, пары и возврат</h2>
+<a href="demo.html?pair#feed">Ставка 17 → 18% · два договора, три события</a>
+<a href="demo.html?pair#watch/A">А · обзор на 1 апреля</a>
+<a href="demo.html?pair#compare/A">А → Г · −3 452,05 ₽</a>
+<a href="demo.html?pair#compare/D">Д → Г · +1 726,03 ₽</a>
+<a href="demo.html?idle#compare/A">15 дней без дохода после Г</a>
+<a href="demo.html?long#watch/A">12 345 678,90 ₽ · длинная сумма</a>
+<h2>Проверка срока без рынка</h2>
+<a href="demo.html?before#feed">Осталось 15 дней · напоминания нет</a>
+<a href="demo.html?due#feed">14 дней · напоминание только для А</a>
+<a href="demo.html?last#watch/A">1 день</a>
+<a href="demo.html?two#watch/A">2 дня</a>
+<a href="demo.html?five#watch/A">5 дней</a>
+<a href="demo.html?eleven#watch/A">11 дней</a>
+<a href="demo.html?twentyone#watch/A">21 день</a>
+<a href="demo.html?expired#feed">Завершение · архив без действия</a>
+<h2>Повторная приёмка V5.5</h2><a href="demo.html?pair#feed/A-rate-2">Возврат к событию</a>
+<a href="demo.html?rise#feed/D-gain-2">Рост остатка Д</a>
+<a href="demo.html?fall#feed/D-gain-2">Снижение остатка Д</a>
+<a href="demo.html?revoked#feed/D-gain-2">История скрыта</a>
+<a href="demo.html?fivepct#compare/A">Досрочно 5%</a>
+<a href="demo.html?pair#feed/D-rate-2">Прочитанное событие · отметить вручную</a>
+</html>

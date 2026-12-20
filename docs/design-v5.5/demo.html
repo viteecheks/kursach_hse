@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сбережения</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1040px;color:#192933;background:#fbfcfd;font:16px/1.48 Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;padding:0 clamp(16px,4vw,44px) 44px}
+header,nav,.bar,.line{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px}
+header{border-bottom:1px solid #bdcbd2;justify-content:space-between;padding-top:12px}
+header strong{font-size:21px}small,.note,footer{font-size:14px;color:#455863}
+a,button,summary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:44px;color:#145674;background:none;border:none;font:inherit;font-weight:600;padding:5px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation}
+nav a{color:#455863;border-bottom:3px solid transparent;text-decoration:none;padding:12px 0}
+[aria-current]{border-color:#145674;color:#143748}
+a:hover,button:hover,summary:hover{color:#092936;background:#deebf1}
+:focus-visible{outline:3px solid #1972ab;outline-offset:3px}
+h1:focus{outline:none}
+h1{margin:34px 0 10px;max-width:36ch;font-size:clamp(26px,3.45vw,36px);line-height:1.17;letter-spacing:-.023em;text-wrap:balance}
+h2{font-size:21px;line-height:1.3;margin:0 0 6px}
+p{margin:5px 0;max-width:72ch}
+.bar{justify-content:space-between}
+.primary{margin:14px 0;padding:12px 21px;color:white;background:#193c50;text-decoration:none;border-radius:7px;text-align:center}
+.primary:hover{background:#245971;color:white}
+table{width:100%;border-collapse:collapse;margin:20px 0 12px}
+th,td{text-align:right;padding:13px 14px;border-bottom:1px solid #bdcbd2}
+th:first-child{text-align:left}
+thead th{font-size:14px;color:#455863;font-weight:500;vertical-align:bottom}
+main[data-page="pick"] tbody tr:first-child{background:#e5eef2}
+td:last-child{font-weight:bold;font-size:20px}
+.money{white-space:nowrap}
+section,footer{border-top:1px solid #bdcbd2;margin-top:22px;padding-top:22px}
+aside{background:#e5eef2;padding:20px 24px;margin-top:22px}
+aside .primary{margin-bottom:0}
+summary{display:list-item;width:fit-content;padding:11px 0}
+details p{margin-bottom:10px}
+.line{gap:0 18px}
+input{width:21px;height:21px;accent-color:#193c50;margin:0 12px 0 0;flex-shrink:0}
+label{display:flex;align-items:center;min-height:46px;cursor:pointer}
+ .current{display:block;font-weight:400}
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.answers button{border:1px solid #667d89;border-radius:6px;padding:8px 14px;gap:10px;text-decoration:none}
+.answers button[aria-pressed=true]{outline-offset:4px;box-shadow:inset 0 0 0 1px currentColor;background:#e5eef2}
+.answers button[aria-pressed=true]::before{content:"";width:6px;height:12px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+@media(max-width:480px){.answers{display:grid}.answers button{justify-content:start}}
+::selection{background:#b7d9ed}
+@media(max-width:760px){
+header{display:block}nav{gap:0 16px}nav a{font-size:15px}
+h1{margin-top:24px}
+table,tbody,tr{display:block}
+thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+tbody tr{padding:12px;border-bottom:1px solid #bdcbd2}
+tbody th{display:block;border:none;padding:0 0 4px;font-size:18px}
+td{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;border:none;padding:3px 0}
+td:before{content:attr(data-label);font-size:14px;color:#455863;font-weight:400;text-align:left}
+td:last-child{font-size:18px}
+td span{margin-left:auto}
+aside{padding:16px}
+.primary{width:100%}
+}
+
+body{font-family:"Helvetica Neue",Arial,sans-serif;background:#f3f6fa;color:#101e37;padding-bottom:20px;line-height:1.42}
+header{padding:12px 0 4px}
+header a,a,button,summary{color:#184bcc}
+nav a[aria-current]{color:#184bcc;border-color:#184bcc}
+.primary{background:#184bcc;border-radius:11px;color:white;margin:10px 0 0}
+.primary:hover{background:#103691}
+h1{font-size:30px;margin:22px 0 10px}
+h2{font-size:21px}
+section,footer{padding-top:15px;margin-top:16px}
+section h2{margin-bottom:4px}
+p{margin:4px 0}
+.top,.flex{display:flex;gap:4px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top{margin:20px 0 14px}
+.top h1{margin:0;font-size:24px}
+.panel{background:#102648;color:white;border-radius:20px;padding:24px 32px}
+.panel .big{font-size:clamp(35px,5.2vw,54px);font-weight:700;line-height:1.16;letter-spacing:-.03em;display:block;margin:5px 0 10px}
+.panel .parts{display:flex;flex-wrap:wrap;gap:4px 32px;color:#d5e4f8;font-size:14px}
+.parts b{font-size:20px;color:white;display:block}
+.parts span:last-child b{color:#78f4cd}
+.term{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.ring{width:180px;height:180px;position:relative;text-align:center;display:grid;place-content:center;font-size:14px}
+.ring svg{width:100%;position:absolute;inset:0;transform:rotate(-90deg)}
+.ring strong{font-size:19px;color:#78f4cd}
+.ring small{display:block;color:white}
+.key{font-size:14px;text-align:center;margin:4px 0 0;color:#d5e4f8}
+.key:before{content:'';background:#78f4cd;display:inline-block;width:12px;height:6px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.scale{display:none}
+.mine{margin:6px 0 8px}
+.columns{display:grid;grid-template-columns:1.48fr 1fr;gap:26px;padding-top:18px;border-top:1px solid #bdcbd2}
+.columns aside{background:none;margin:0;padding:0 0 0 24px;border-radius:0;border-left:1px solid #bdcbd2}
+.columns h2{font-size:24px;letter-spacing:-.018em;text-wrap:balance}
+.columns aside h2{font-size:19px}
+.calendar{display:grid;align-items:baseline;grid-template-columns:auto 1fr;gap:8px 12px;margin:8px 0}
+.calendar b{white-space:nowrap;color:#116257}
+.mail{margin-top:10px;border-top:1px solid #ced9e3;padding-top:6px}
+table{background:white;margin:14px 0;border-radius:14px;border-spacing:0;border-collapse:separate}
+tbody tr:last-child>*{border:none}
+thead th{background:#102648;color:#fff}
+thead th:first-child{border-radius:14px 0 0}
+thead th:last-child{border-radius:0 14px 0 0}
+tbody th{font-size:18px}
+td:last-child{font-size:23px}
+main[data-page=pick] tbody tr:first-child{background:transparent}
+td,th{padding:12px 16px}
+.costs{display:flex;gap:2px 28px;flex-wrap:wrap}
+.costs summary{white-space:nowrap}
+.costs details[open]{flex-basis:100%}
+.compare h1{margin:0;font-size:21px;color:white;letter-spacing:normal;font-weight:500}
+.compare h1 .big{color:#78f4cd;margin-bottom:5px}
+.compare{margin:20px 0 12px}
+.compare p{color:#d5e4f8}
+.formula{font-size:19px;font-weight:600}
+.headline{font-size:20px;letter-spacing:-.012em}
+#result{font-weight:600}
+@media(max-width:760px){
+header{display:flex;gap:0 6px;padding:10px 0 0}
+nav{width:100%}nav a{padding:8px 0}
+h1{font-size:25px;margin-top:16px}
+.top{margin:14px 0 10px}
+.top h1{font-size:21px}
+.term,.columns{display:block}
+.panel{padding:16px 18px;border-radius:16px}
+.panel .parts{justify-content:space-between;gap:4px 10px}
+.parts b{font-size:17px}
+.parts span{font-size:14px}
+.panel .big{font-size:clamp(29px,9.7vw,40px)}
+.ring{width:100%;height:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;gap:2px 6px}
+.ring svg,.ring small{display:none}
+.ring strong{font-size:15px;color:white}
+.scale{height:6px;border-radius:4px;background:#455e80;margin-top:6px;display:block}
+.scale i{display:block;height:100%;background:#78f4cd;border-radius:4px}
+.key{text-align:left;margin-top:5px}
+.mine{font-size:15px;margin:10px 0 2px;gap:0 6px}
+.columns{padding-top:12px}
+.columns h2{font-size:22px}
+.columns aside{border:0;border-top:1px solid #bdcbd2;padding:12px 0 0;margin-top:16px}
+.columns aside h2{font-size:18px}
+.calendar{margin:4px 0;gap:5px 10px}
+.mail{margin:6px 0 0;padding:0}
+.mail .note{margin:0}
+table{margin:10px 0}
+tbody tr{padding:12px;border-bottom:1px solid #c4d1dc}
+tbody tr:last-child{border:0}
+td{padding:2px 0}
+td:last-child{font-size:18px}
+main[data-page=pick] tr{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+main[data-page=pick] tbody th{padding:0}
+main[data-page=pick] td:last-child{font-size:20px;margin-left:auto}
+main[data-page=pick] td:last-child:before{display:none}
+main[data-page=pick] td:nth-child(2),main[data-page=pick] td:nth-child(3){order:2;font-size:15px;gap:5px}
+main[data-page=pick] td:nth-child(2){flex-direction:row-reverse}
+main[data-page=pick] td:nth-child(3){margin-left:auto}
+main[data-page=pick] td:nth-child(3):before{content:"Доход"}
+.costs{gap:0 20px}
+.compare h1{font-size:18px}
+.compare{margin:14px 0 10px}
+.compare p{font-size:15px}
+.headline{font-size:18px}
+}
+@media(max-width:355px){main[data-page=pick] td:nth-child(2),main[data-page=pick] td:nth-child(3){width:100%}.parts b{font-size:16px}}
+
+.compare h1{max-width:none;text-wrap:pretty}
+.compare h1 .big{color:white}
+.ring strong{font-size:25px}
+.ring strong span{display:block;font-size:15px;font-weight:400;color:white}
+.ring>span{font-size:15px}
+@media(max-width:760px){
+.ring strong{font-size:15px}
+.ring strong span{display:inline}
+main[data-page=pick] tbody tr{display:grid;grid-template-columns:auto 1fr;gap:3px 4px}
+main[data-page=pick] td:last-child{grid-column:2;grid-row:1}
+main[data-page=pick] td:nth-child(2){justify-content:flex-end}
+main[data-page=pick] td:nth-child(2):before{content:"годовых"}
+main[data-page=pick] td:nth-child(3){justify-content:end}
+main[data-page=pick] td:nth-child(2),main[data-page=pick] td:nth-child(3){font-size:14px}
+main[data-page=pick] td{width:auto!important}
+main[data-page=pick] .bar span{font-size:15px}
+.mine{margin:8px 0 0;line-height:1.3}
+.mine>div{max-width:58%;font-size:14px}
+.mine a{font-size:15px}
+.columns{padding-top:10px}
+.columns h2{font-size:21px;margin-bottom:5px;text-wrap:initial}
+.columns p{margin:3px 0}
+.columns aside{margin-top:12px;padding-top:9px}
+.columns aside h2{font-size:17px}
+.calendar{font-size:15px;gap:4px 10px}
+.mail{margin-top:4px}.mail span{max-width:46%}
+.panel.term{padding:14px 16px}
+.ring{margin-top:10px}
+.panel.term .big{margin-bottom:6px}
+.top{margin:10px 0}
+}
+@media(max-width:360px){
+.mine>div{max-width:100%}
+main[data-page=pick] td:nth-child(2):before{content:"в год"}
+main[data-page=pick] tbody tr{grid-template-columns:minmax(64px,auto) 1fr}
+}
+@media(max-width:400px){main[data-page=pick] td:last-child{font-size:18px}}
+
+/* V5.1 */
+main[data-page=pick] table{margin-bottom:3px}
+.costs{margin:0 0 8px}
+.costs summary{font-size:16px}
+.mine{padding-bottom:8px;margin:8px 0 0;line-height:1.36}
+.mine>div,.mine a,.calendar,.mail .note,.parts span,.key,.ring,.ring strong span,.compare p,.current,.period{font-size:16px}
+.mine>div{max-width:none}
+.mail span{max-width:none}
+.mail .note{flex:1 1 130px;line-height:1.26;color:#22384a}
+.panel.compare{padding:18px 24px}
+.compare h1 .big{margin:3px 0;font-size:48px}
+.compare h1 span{font-weight:500;font-size:16px;display:block}
+.compare p{margin:5px 0 0}
+main[data-page=compare] table{margin-bottom:12px}
+main[data-page=compare] tbody th{line-height:1.28}
+.period,.current{display:block;font-weight:400}
+main[data-page=compare] th a{font-size:16px}
+.links{margin:4px 0;align-items:baseline;gap:0 10px}
+.links details[open]{flex-basis:100%}
+.explain p{max-width:none}
+nav a{font-size:16px}
+@media(max-width:760px){
+ .top{margin:10px 0 8px}
+ .panel.term{padding:12px 14px}
+ .parts span,.parts b{font-size:16px}
+ .parts span{line-height:1.32}
+ .ring,.ring strong{font-size:16px}
+ .ring{margin-top:8px}
+ .mine{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0 0}
+ .mine>div{max-width:none}
+ .mine b{display:block}
+ .columns{padding-top:8px}
+ .columns aside{margin-top:10px;padding-top:8px}
+ .calendar{gap:3px 10px;margin:2px 0}
+ .columns aside h2{margin-bottom:2px}
+ .mail{gap:0 8px}
+ .mail a{font-size:16px}
+ .panel.compare{padding:14px 16px;margin:12px 0 10px}
+ .compare h1{line-height:1.22}
+ .compare h1 .big{font-size:34px}
+ .compare p{line-height:1.32}
+ main[data-page=pick] .bar span{font-size:16px}
+ main[data-page=pick] tbody tr,main[data-page=compare] tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;padding:9px 10px;gap:3px 4px}
+ main[data-page] tbody tr td:last-child{grid-column:2;grid-row:1;justify-content:end;gap:2px 7px;font-size:18px;line-height:1.3;flex-wrap:wrap}
+ main[data-page] tbody tr td:last-child:before{display:inline;content:"К выплате";font-weight:400}
+ main[data-page] tbody tr td:nth-child(2),main[data-page] tbody tr td:nth-child(3){font-size:16px;padding:0;display:flex;align-items:baseline;gap:4px;line-height:1.3}
+ main[data-page] tbody tr td:nth-child(2){grid-column:1;grid-row:2;flex-direction:row-reverse;justify-content:end}
+ main[data-page] tbody tr td:nth-child(2) span{margin:0}
+ main[data-page] tbody tr td:nth-child(2):before{content:"в год"}
+ main[data-page] tbody tr td:nth-child(3){grid-column:2;grid-row:2;justify-content:end}
+ main[data-page] tbody tr td:nth-child(3):before{content:"Доход"}
+ main[data-page] tbody tr td:nth-child(3) span{margin:0}
+ main[data-page] tbody tr th{grid-column:1;grid-row:1;padding:0;font-size:17px}
+ main[data-page=compare] tbody tr th{display:contents}
+ main[data-page=compare] tbody tr{grid-template-rows:auto auto auto;grid-template-columns:minmax(0,1fr) auto;position:relative}
+ main[data-page=compare] .period{grid-column:1;grid-row:3}
+ main[data-page=compare] .current,main[data-page=compare] th a{grid-column:2;grid-row:3;text-align:right;justify-self:end}
+ main[data-page=compare] tbody tr:has(a){padding-bottom:1px}
+ main[data-page=compare] table{margin:8px 0}
+ .explain p{line-height:1.32}
+ .links{margin:0}
+ .links summary,.links a{font-size:16px}
+}
+@media(max-width:365px){
+ .mine{grid-template-columns:1fr;gap:0}
+ .mine b{display:inline}
+ .panel.term{padding:12px}
+ main[data-page] tbody tr td:last-child{font-size:17px;gap:3px}
+ main[data-page] tbody tr th{font-size:16px}
+ .mail .note{flex-basis:110px}
+}
+@media(max-width:345px){
+ main[data-page] tbody tr td:last-child:before{content:"Выплата"}
+ main[data-page] tbody tr td:last-child{font-size:16px}
+ main[data-page=compare] th a{font-size:16px}
+ .links{display:block}
+ .parts span{font-size:15px}
+}
+
+@media(max-width:760px){
+ main[data-page] tbody tr td:nth-child(2){justify-content:flex-end}
+ main[data-page] tbody tr td:nth-child(2) .money{margin:0}
+ .mine>div{line-height:1.3}
+ .mine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .mine b{display:block}
+ .mine a{font-size:16px}
+ .columns aside h2{display:none}
+ .calendar{margin-top:0}
+ .calendar b,.calendar span{line-height:1.32}
+ .mail{padding-top:2px}
+ .panel.term .parts{gap:4px 6px}
+ .panel.term .parts span{font-size:16px}
+}
+@media(max-width:365px){
+ .mine a{max-width:90px;text-align:center}
+ .mine{gap:6px}
+ .top h1{font-size:19px}
+ .top{gap:2px}
+ .panel.term .parts span{font-size:16px}
+ .parts span:last-child{text-align:right}
+ .panel.term .parts{gap:2px}
+ .columns aside{padding-top:6px}
+ .columns h2{font-size:20px}
+ .top .note{font-size:14px}
+}
+
+header{padding-top:10px}
+.intro{font-size:14px;color:#354b61;padding:5px 0}
+.top{margin:8px 0}
+.top .note{font-size:15px}
+main h1{margin-top:12px}
+.hint{font-size:14px;color:#d5e4f8}
+.columns aside .note{line-height:1.35;color:#304960}
+.columns .note{margin:4px 0}
+.columns .primary{margin-top:5px}
+.mine{margin:4px 0 0}
+details.info{margin-top:6px}
+.formula{margin:6px 0}
+[data-page=cabinet] p,[data-page=mail] p{margin-bottom:12px}
+label{font-weight:600}
+.compare p{line-height:1.35}
+.compare h1 .big{font-size:clamp(30px,6.2vw,48px)}
+.panel.term .big{font-size:clamp(28px,8.8vw,52px)}
+.money{max-width:100%}
+main[data-page=pick] .bar{margin:4px 0}
+nav{gap:18px}
+@media(max-width:760px){
+ header{padding-top:7px}
+ .intro{padding:5px 0 2px;line-height:1.3}
+ .panel.term .big{font-size:clamp(28px,9.2vw,38px);margin:2px 0 5px}
+ .compare h1 .big{font-size:34px}
+ .panel.term{padding:12px 14px}
+ .ring{margin-top:6px}
+ .key{margin-top:3px}
+ .columns aside{margin-top:9px}
+ .calendar span,.calendar b{line-height:1.25}
+ .columns h2{margin-bottom:4px}
+ .columns p{line-height:1.3}
+ .mail{border:0;gap:3px 8px}
+ .mail a{padding:4px 0}
+ .mine{margin-top:5px}
+ main[data-page=pick] .bar span{line-height:1.28}
+ main[data-page=pick] .bar a{min-height:44px}
+ .explain p{margin-bottom:5px}
+ .panel.compare{margin-top:9px}
+ .links summary{padding:10px 0}
+}
+@media(max-width:360px){
+ .panel.term{padding:12px}
+ .top h1{font-size:18px}
+ nav{gap:13px}
+ .columns .mail{flex-wrap:wrap}
+ .panel.compare h1 .big{font-size:30px}
+}
+
+.next{display:flex;align-items:center;gap:10px;border-top:1px solid #ccd6e1;padding-top:5px;margin-top:8px}
+.next a{flex:none}
+.next .note{margin:0}
+.panel.term .parts b{font-size:clamp(16px,2vw,20px)}
+@media(max-width:760px){
+ .top{margin:4px 0 6px;gap:2px 8px}
+ .top h1{font-size:20px}
+ .intro{padding-top:4px}
+ .next{gap:8px;margin-top:5px;padding-top:3px}
+ .next .note{font-size:14px;line-height:1.25}
+ .next a{font-size:15px}
+ .calendar span{font-size:15px}
+ .calendar{gap:3px 8px}
+ .columns h2{font-size:20px}
+ .panel.term .big{font-size:clamp(28px,9vw,36px)}
+ .panel.term .big{white-space:normal;text-wrap:balance}
+ .panel.term .parts b{font-size:16px}
+ main[data-page=pick] .note{max-width:100%}
+}
+
+header{gap:0 15px}
+nav{gap:20px}
+main{min-height:430px}
+h1{font-size:32px;margin:22px 0 8px}
+h2{font-size:21px;line-height:1.25}
+main p{max-width:66ch}
+.intro{padding:10px 0 0;font-size:14px}
+.welcome{display:grid;grid-template-columns:1fr 225px;gap:20px;align-items:center;margin:18px 0 28px;padding:32px}
+.welcome h1{color:white;margin:0 0 12px;font-size:36px;max-width:22ch}
+.welcome p{color:#d9e8f5;max-width:52ch}
+.welcome .primary{color:#102648;background:#78f4cd;margin:22px 0 0}
+.welcome .primary:hover{background:white}
+.welcome a:focus-visible{outline-color:white}
+.welcome svg{width:100%;max-width:210px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.flow div{border-top:1px solid #bccddf;padding:16px 0}
+.flow b{display:block;margin-bottom:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:32px;align-items:start;margin-top:20px}
+.sheet{background:white;border-radius:16px;padding:22px}
+.side{padding:16px 0;border-top:2px solid #9db4cb}
+.side p{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+.field label{min-height:0;display:block;font-size:16px;margin:0 0 6px}
+.field input,.field select{display:block;box-sizing:border-box;min-width:0;width:100%;max-width:100%;height:48px;margin:0;background:#fff;border:1px solid #7089a4;border-radius:8px;color:#102648;font:inherit;padding:10px}
+.field input:disabled{background:#edf1f4}
+.field .note{margin-top:5px;display:block}
+input[type=checkbox]{accent-color:#184bcc}
+.field [aria-invalid=true]{border:2px solid #99243a}
+.error{font-size:15px;color:#99243a;margin:4px 0}
+.warn{background:#fff2da;color:#623806;padding:12px 15px;border-radius:10px;margin:12px 0}
+.good{color:#096353}
+.btns{display:flex;align-items:center;gap:5px 18px;flex-wrap:wrap;margin-top:16px}
+.btns .primary,.btns button{margin:0}
+.fact{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;padding:10px 0;flex-wrap:wrap;border-bottom:1px solid #d9e3ed}
+.fact b{text-align:right;margin-left:auto}
+.facts{margin:8px 0}
+.sheet section:first-child{margin:0;padding:0;border:0}
+.setting{margin:14px 0}
+.setting .note{margin-left:33px}
+.status{padding:18px 20px;margin:16px 0;background:#e3edf9;border-radius:14px}
+.status h2{margin:0 0 5px}
+.status p{margin:4px 0}
+.event{padding:16px 0;border-bottom:1px solid #bdcbd2}
+.event h2{margin:5px 0}
+.event:first-child{padding-top:0}
+.event a{margin-right:16px}
+.tools{margin-top:16px;border-top:1px solid #bdcbd2}
+.tools button{margin-right:18px}
+.tag{font-size:14px;color:#145674;font-weight:600}
+.big{overflow-wrap:normal}
+.amount{font-size:clamp(20px,3.2vw,30px);letter-spacing:-.02em}
+.item{padding:18px 0;border-bottom:1px solid #bdcbd2}
+.item .flex{gap:8px}
+.item a{margin-right:14px}
+.items{margin:18px 0}
+.ledger{background:#fff;border-radius:14px;padding:0 20px;margin:16px 0}
+.resultrow{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:baseline;gap:6px 18px;padding:16px 0}
+.resultrow+.resultrow{border-top:1px solid #bdcbd2}
+.resultrow strong{font-size:19px}
+.resultrow>div:not(:first-child){text-align:right}
+.resultrow small{display:block;font-size:14px;margin-bottom:3px}
+.skip{position:absolute;top:-150px;left:10px;background:white;padding:10px}
+.skip:focus{top:8px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{display:flex;justify-content:space-between;gap:0 4px}
+nav{justify-content:space-between;gap:4px}
+nav a{font-size:15px}
+.welcome,.layout,.flow,.grid{grid-template-columns:minmax(0,1fr)}
+.welcome{margin:14px 0 20px;padding:20px;display:block}
+.welcome h1{font-size:27px}
+.welcome svg{display:none}
+.layout{gap:18px;margin-top:12px}
+.flow{gap:0}
+.flow div{padding:12px 0}
+.flow b{margin:0 0 3px}
+.sheet,.status{padding:14px}
+h1{font-size:26px;margin-top:15px}
+h2{font-size:20px}
+.grid{gap:12px}
+.btns{gap:0 14px;margin-top:12px}
+.btns a,.btns button{min-height:46px}
+.btns .primary{width:100%}
+.field label{font-size:16px}
+.fact b{text-align:left}
+.ledger{padding:0 12px}
+.resultrow{display:block}
+.resultrow>div:not(:first-child){display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;text-align:left;padding-top:7px}
+.resultrow strong{font-size:17px}
+.resultrow small{margin:0}
+.panel.term .big{font-size:clamp(24px,7.8vw,34px)}
+.panel.term .parts{gap:6px 14px}
+.compare h1 .big{font-size:clamp(22px,7vw,32px)}
+.note{font-size:14px}
+}
+button[aria-pressed]{border-bottom:3px solid transparent;text-decoration:none}
+button[aria-pressed=true]{border-bottom-color:#184bcc;color:#102648}
+@media(max-width:760px){form .line{gap:0 12px}form .line button{font-size:15px}}
+ .skip{position:fixed;z-index:100;top:8px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.event:focus,#missing:focus{outline:3px solid #1545ae;outline-offset:3px}
+.revision{border-left:4px solid #167660;padding:6px 12px;background:#eefaf6;margin:14px 0}
+.event,.status,.resultrow>*{min-width:0;overflow-wrap:anywhere}
+main :is(a,button,summary,input,select){height:auto;min-height:44px;white-space:normal}
+main input[type=checkbox]{min-height:0;height:20px}
+@media(max-width:560px){.resultrow>div{flex-wrap:wrap}.fact{flex-wrap:wrap}}
+ .big{white-space:normal;text-wrap:balance}
+.resultrow strong,.parts b{overflow-wrap:normal}
+</style>
+<a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('h1').focus();scrollTo(0,0)">К содержанию</a>
+<header><strong>Сбережения</strong> <small>Учебный кабинет</small>
+<nav aria-label="Разделы"><a href="#home">Сбережения</a><a href="#feed">Лента</a><a href="#prefs">Настройки</a></nav></header>
+<div class="intro">Только вымышленные данные · Банковских операций и отправок нет.</div>
+<main id="content"></main>
+<footer>Демо работает в памяти вкладки. Перезагрузка заново открывает исходный пример.<br>Расчёты до налога, без комиссий. Внешние уведомления не подключены.<br><button id="finish" onclick="go('finish')">Завершить пример</button></footer>
+<script>
+'use strict'
+const main=document.querySelector('main'),mode=location.search.slice(1)
+const initial='2026-04-01',end='2026-06-30',start='2026-01-01'
+let today=initial,seq=0,source='ok',rate=1800,version=1,events=[],products={},draft=null,editing=false,err={},formState=null
+let profile={goal:'growth',target:'',threshold:'0',liquid:false,monitor:false,reminders:false}
+const names={A:'Вклад А',D:'Счёт Д'}
+const template=k=>({kind:k,amount:'100000',rate:k==='A'?'16':'11',opened:start,maturity:k==='A'?end:'',early:k==='A'?'0':'',unknown:false})
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const num=s=>String(s).replace(/[   ]/g,'').replace(',','.')
+const units=s=>Math.round(Number(num(s))*100)
+const fmt=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})
+const cash=n=>fmt.format(Math.abs(n)/100).replaceAll(' ',' ')+' ₽'
+const pct=n=>String(n/100).replace('.',',')+'%'
+const signed=n=>(n>0?'+':n<0?'−':'')+cash(n)
+const dt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(' г.','')
+const dist=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000)
+const shift=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)
+const plural=new Intl.PluralRules('ru')
+const days=n=>n+' '+({one:'день',few:'дня',many:'дней'}[plural.select(n)]||'дней')
+const interest=(kop,bp,n)=>Number((BigInt(kop)*BigInt(bp)*BigInt(n)+1825000n)/3650000n)
+const act=(hash,label)=>`<a class="primary" href="#${hash}">${label}</a>`
+const link=(hash,label)=>`<a href="#${hash}">${label}</a>`
+const row=(label,value)=>`<div class="fact"><span>${label}</span><b>${value}</b></div>`
+const btn=(text,fn,primary=false)=>`<button type="button" class="${primary?'primary':''}" onclick="${fn}">${text}</button>`
+const note=t=>`<p class="note">${t}</p>`
+const warning=t=>`<div class="warn">${t}</div>`
+const active=p=>p.kind==='D'||p.maturity>today
+const horizon=p=>p.kind==='A'?p.maturity:profile.target
+const clock=()=>dt(today)+' · '+String(10+Math.floor(seq/60)).padStart(2,'0')+':'+String(seq%60).padStart(2,'0')
+
+let tariffDate=clock()
+function resetDraft(k){draft={kind:k,amount:'',rate:'',opened:'',maturity:'',early:'',unknown:false};editing=false;err={}}
+function go(h){err={};if(location.hash==='#'+h)render();else location.hash=h}
+const overview=k=>k==='A'?'Обзор вклада А':'Обзор счёта Д'
+function home(){
+ draft=null;editing=false
+ const keys=Object.keys(products)
+ if(!keys.length)return `<h1>Мои сбережения</h1>
+ <div class="panel welcome"><div><h2 style="font-size:clamp(25px,4vw,36px);line-height:1.14">Добавьте первое сбережение</h2>
+ <p>Сравните доход к одной дате. Узнайте, окупится ли переход с учётом потерянных процентов.</p>
+ ${act('new/A','Добавить вклад или счёт')}</div>
+ <svg viewBox="0 0 210 180" aria-hidden="true"><g transform="rotate(-10 105 90)"><rect x="21" y="32" width="154" height="125" rx="15" fill="#2a4770"/><rect x="36" y="19" width="154" height="125" rx="15" fill="#ecf6ff"/><path stroke="#7590b0" stroke-width="6" stroke-linecap="round" d="M58 45h44M58 66h105M58 81h80M58 96h50"/><circle cx="157" cy="125" r="37" fill="#78f4cd"/><path d="M157 109v32m-16-16h32" stroke="#102648" stroke-width="6" stroke-linecap="round"/></g></svg></div>
+ <div class="flow"><div><b>Внесите условия</b>Возьмите цифры из примера. Вход в банк и номер счёта не нужны.</div><div><b>Сверьте расчёт</b>Взнос, проценты и итог будут показаны отдельно.</div><div><b>Выберите уведомления</b>Проверки и напоминания выключены. Их можно включить в кабинете.</div></div>`
+ return `<div class="flex"><h1>Мои сбережения</h1>${keys.length<2?link('new/'+(products.A?'D':'A'),'Добавить ещё'):''}</div>
+ ${note('Учебная дата · '+dt(today)+' · Один вклад и один счёт в этом демо')}
+ <div class="items">${keys.map(k=>{
+ const p=products[k]
+ return `<div class="item"><div class="flex"><h2>${names[k]} · ${pct(units(p.rate))} годовых</h2><b class="amount">${cash(units(p.amount))}</b></div>
+ <p>${k==='A'?'До '+dt(p.maturity)+' · '+(p.unknown?'досрочная ставка неизвестна':'досрочно '+pct(units(p.early))):'Проценты на ежедневный остаток'}</p>
+ <p>${status(p)}</p>${link('watch/'+k,overview(k)) }${active(p)?link('edit/'+k,'Исправить условия '+(k==='A'?'вклада А':'счёта Д')):''}</div>`}).join('')}</div>
+ <div class="btns">${act('feed','Открыть ленту') }${link('prefs','Настройки для всех')}</div>`
+}
+const field=(id,label,v,type='text',help='')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${esc(v)}" ${type==='text'?'inputmode="decimal" maxlength="22"':''} aria-describedby="${id}Help ${id}Error" aria-invalid="${!!err[id]}"><small class="note" id="${id}Help">${help}</small><div class="error" id="${id}Error">${err[id]||''}</div></div>`
+const box=(id,label,v,handler='')=>`<label><input type="checkbox" id="${id}" name="${id}" ${v?'checked':''} onchange="${handler}">${label}</label>`
+const read=id=>document.getElementById(id).value.trim()
+const checked=id=>document.getElementById(id).checked
+function edit(k){
+ const a=k==='A'
+ return `<h1>${editing?'Исправить условия '+(k==='A'?'вклада А':'счёта Д'):'Добавить сбережение'}</h1>
+ <p>Дата примера — ${dt(today)}. Введите только вымышленные условия.</p>
+ <div class="layout"><form class="sheet" novalidate onsubmit="event.preventDefault();verify()">
+ ${editing?`<h2>${names[k]}</h2>`:`<div class="line" style="margin-bottom:16px">${['A','D'].filter(x=>!products[x]).map(x=>`<button type="button" aria-pressed="${x===k}" onclick="changeType('${x}')">${x==='A'?'Срочный вклад':'Накопительный счёт'}</button>`).join('')}</div>`}
+ <div class="grid">${field('amount','Сумма, ₽',draft.amount)}${field('rate','Годовая ставка, %',draft.rate)}
+ ${field('opened','Дата открытия',draft.opened,'date')}
+ ${a?field('maturity','Окончание вклада',draft.maturity,'date'):''}
+ ${a?`<div class="full">${field('early','При досрочном закрытии, %',draft.early,'text','Оставьте пустым, если ставка неизвестна.') }${box('unknown','Не знаю ставку',draft.unknown,'earlyState()')}</div>`:''}</div>
+ ${a?'':note('Для счёта считаем проценты на ежедневный остаток. Дату цели можно указать в настройках.')}
+ <div class="btns"><button class="primary">Проверить условия</button>${btn('Отменить','cancelDraft()')}</div></form>
+ <div class="side"><h2>Учебный пример · ${names[k]}</h2><p>100 000 ₽ под ${a?'16':'11'}% годовых с 1 января 2026 года.${a?' До 30 июня, досрочно 0%.':' Без срока окончания.'}</p>
+ ${btn('Заполнить по примеру','fillSample()')}${note('До подтверждения это черновик. Смена типа очищает поля. Отмена не меняет сохранённые условия.')}</div></div>`
+}
+function earlyState(){const e=document.querySelector('#early');if(e){e.disabled=checked('unknown');if(e.disabled){e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))}}}
+function fillSample(){draft=template(draft.kind);err={};render()}
+function cancelDraft(){draft=null;editing=false;go('home')}
+function changeType(k){if(k!==draft.kind){resetDraft(k);go('new/'+k)}}
+const validMoney=(s,max,min=0)=>/^\d{1,10}([.]\d{1,2})?$/.test(num(s))&&units(s)>=min&&units(s)<=max*100
+function verify(){
+ const k=draft.kind,a=k==='A'
+ draft={kind:k,amount:read('amount'),rate:read('rate'),opened:read('opened'),maturity:a?read('maturity'):'',early:a?read('early'):'',unknown:a&&checked('unknown')}
+ err={}
+ if(!validMoney(draft.amount,1e9,1))err.amount='Введите от 0,01 до 1 000 000 000 ₽, не более двух знаков после запятой.'
+ if(!validMoney(draft.rate,100))err.rate='Укажите ставку от 0 до 100%.'
+ if(!draft.opened||draft.opened>today||draft.opened.length!==10)err.opened='Нужна дата не позже '+dt(today)+'.'
+ if(a&&(!draft.maturity||draft.maturity<=today||draft.maturity.length!==10))err.maturity='Укажите дату после '+dt(today)+'.'
+ if(a&&draft.early&&!draft.unknown&&(!validMoney(draft.early,100)||units(draft.early)>units(draft.rate)))err.early='Укажите ставку от 0 до основной или отметьте «Не знаю».'
+ if(Object.keys(err).length)return render()
+ if(a&&!draft.early)draft.unknown=true
+ draft.verified=true;go('review/'+k)
+}
+function review(k){
+ const a=k==='A',p=draft
+ return `<h1>Сверьте условия</h1><p>Сохранится только в этом учебном примере до перезагрузки.</p><div class="layout"><div class="sheet"><h2>${names[k]}</h2>
+ <div class="facts">${row('Сумма',cash(units(p.amount)))}${row('Годовая ставка',pct(units(p.rate)))}${row('Открытие',dt(p.opened))}
+ ${a?row('Окончание',dt(p.maturity))+row('При закрытии',p.unknown?'Неизвестно':pct(units(p.early))):row('Начисление','На ежедневный остаток')}</div>
+ ${p.unknown?warning('Без досрочной ставки сравнение перехода недоступно. Можно сохранить вклад и настроить напоминание.'):''}
+ <div class="btns">${btn('Сохранить пример','save()',true)}${link((editing?'edit/':'new/')+k,'Исправить')}${btn('Отменить','cancelDraft()')}</div></div>
+ <div class="side"><h2>После сохранения</h2><p>${profile.monitor?'Общие проверки уже включены и распространяются на этот пример.':'Проверки рынка останутся выключенными, пока вы их не включите.'}</p><p>${a?(profile.reminders?'Напоминания профиля уже включены.':'Напоминание можно включить отдельно.'):'У счёта нет даты окончания. Для сравнения нужна дата цели.'}</p></div></div>`
+}
+function save(){
+ const k=draft.kind
+ const old=products[k]
+ const changed=!old||['amount','rate','opened','maturity','early','unknown'].some(f=>['amount','rate','early'].includes(f)?units(old[f])!==units(draft[f]):old[f]!==draft[f])
+ if(changed){
+ seq++
+ products[k]={...draft,id:(old?.id||0)+1,updated:clock(),last:old?.last||null,seen:old?.seen??null,changes:0,wait:!!old}
+ }
+ draft=null;editing=false;formState=null;go('prefs/'+k)
+}
+
+
+function prefs(k){
+ const p=formState||profile
+ return `<h1>Настройки наблюдения</h1><p>${k?names[k]+' сохранён в демо. ':''}Общие настройки для всех сбережений. Сообщения только в кабинете.</p>
+ <div class="layout"><form class="sheet" novalidate onsubmit="event.preventDefault();applyPrefs()">
+ <div class="grid"><div class="field"><label for="goal">Цель</label><select id="goal">${Object.entries({growth:'Накопление',purchase:'Покупка',reserve:'Резерв'}).map(([v,t])=>`<option value="${v}" ${p.goal===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ ${field('target','Дата цели',p.target,'date','Нужна для счёта Д.')}</div>
+ ${box('liquid','Нужен свободный доступ к деньгам',p.liquid,'prefHint()')}
+ <div class="note" id="prefHint" role="status"></div>
+ <section><h2>Рынок</h2>${box('monitor','Следить за ставками и доходом',p.monitor)}
+ ${field('threshold','Минимальный прирост, ₽',p.threshold,'text','Целые рубли. При 0 подходит любой положительный прирост. Изменение ставки видно независимо от порога.')}</section>
+ <section><h2>Срок вклада</h2>${box('reminders','Напоминать об окончании вкладов',p.reminders)}
+ ${note('При ближайшей проверке за 1–14 дней до окончания. Только для активных срочных вкладов, даже когда рынок на паузе.')}</section>
+ <div class="btns"><button class="primary">Сохранить настройки</button>${link(k?'feed':'home',k?'Оставить как есть':'Отменить')}</div></form>
+ <div class="side"><h2>Что появится в ленте</h2><p>Изменение ставки нового вклада не меняет действующий договор.</p><p>О приросте сообщим, только если после потерь доход к одной дате выше и достигает порога.</p><p>Например, при разнице +739,73 ₽ и пороге 740 ₽ сообщения о приросте нет.</p>${note('В демо проверку запускаете вы. Перезагрузка сбрасывает ввод. Реальных рассылок нет.')}</div></div>`
+}
+function prefHint(){
+ const t=read('target')
+ document.querySelector('#prefHint').textContent=checked('liquid')?'Для этой цели нельзя сравнить переход во вклад без снятия.':products.D&&!t?'Без даты цели сравнение для Д приостановлено.':products.A&&t&&t<products.A.maturity?'Цель раньше окончания А. Сравнение для А приостановлено.':''
+}
+function applyPrefs(){
+ const p={goal:read('goal'),target:read('target'),threshold:num(read('threshold')),monitor:checked('monitor'),liquid:checked('liquid'),reminders:checked('reminders')}
+ err={};formState=p
+ if(p.target&&(p.target<=today||p.target.length!==10))err.target='Укажите будущую дату или очистите поле.'
+ if(!/^\d+$/.test(p.threshold)||+p.threshold>2147483647)err.threshold='Введите целое число от 0 до 2 147 483 647.'
+ if(Object.keys(err).length)return render()
+ if(profile.target!==p.target||profile.liquid!==p.liquid||profile.monitor!==p.monitor||profile.threshold!==p.threshold)for(const x of Object.values(products))x.wait=true
+ profile=p;formState=null;go('feed')
+}
+function issue(p){
+ if(!active(p))return 'Срок завершён. Продление не подтверждено.'
+ if(source==='blocked')return 'Источник недоступен. Сведения скрыты.'
+ if(source==='empty')return 'В каталоге пока нет доступных предложений.'
+ if(source==='down')return 'Источник недоступен. Актуальный расчёт приостановлен.'
+ if(p.kind==='A'&&p.unknown)return 'Досрочная ставка неизвестна. Сверьте учебные условия.'
+ if(profile.liquid)return 'Нужно свободное снятие. Вклад Г его не допускает.'
+ if(profile.target&&profile.target<=today)return 'Дата цели прошла. Выберите новую дату.'
+ if(p.kind==='D'&&!profile.target)return 'Для счёта нужна дата цели.'
+ if(p.kind==='A'&&p.opened===today)return 'Вклад открыт сегодня. Сравнение доступно со следующего дня.'
+ if(p.kind==='A'&&profile.target&&profile.target<p.maturity)return 'Дата цели раньше окончания вклада.'
+ if(dist(today,horizon(p))<90)return 'Г на 90 дней заканчивается позже общей даты. Сравнение недоступно.'
+ return ''
+}
+function repair(p){
+ if(!active(p))return ''
+ if(source!=='ok')return link('feed','К проверкам')
+ if(p.unknown)return link('edit/'+p.kind,'Уточнить ставку')
+ return link('prefs','Проверить дату и доступ')
+}
+function calc(p){
+ const a=p.kind==='A',sum=units(p.amount),span=dist(today,horizon(p)),full=a?dist(p.opened,p.maturity):span
+ const keep=interest(sum,units(p.rate),full)
+ const early=a?interest(sum,units(p.early),dist(p.opened,today)):0
+ const lost=a?interest(sum,units(p.rate),dist(p.opened,today))-early:0
+ const gain=interest(sum+early,rate,90)
+ return {a,sum,keep,early,lost,gain,full,idle:span-90,delta:early+gain-keep}
+}
+function status(p){
+ if(!active(p))return 'Срок завершён'
+ if(!profile.monitor)return p.last?'На паузе по выбору пользователя':'Проверки рынка выключены'
+ if(source!=='ok')return source==='empty'?'Каталог пуст':'Источник недоступен'
+ if(!p.last)return 'Ещё не проверяли'
+ if(p.wait)return 'Ожидается новая проверка'
+ if(issue(p))return 'Сравнение приостановлено'
+ return p.changes?'Новые события рынка':p.id>1?'Пересчитано · новых событий нет':'Изменений нет'
+}
+function pushEvent(p,type,extra={}){
+ const key=[p.kind,type,type==='due'?p.maturity:version].join('-')
+ if(events.some(x=>x.key===key))return 0
+ events.unshift({key,type,k:p.kind,stamp:clock(),read:false,rate,id:p.id,amount:units(p.amount),version,...extra})
+ return 1
+}
+let lastRun=''
+function scan(){
+ seq++
+ for(const p of Object.values(products)){
+ if(!active(p))continue
+ const n=p.kind==='A'?dist(today,p.maturity):0
+ if(profile.reminders&&n>=1&&n<=14)pushEvent(p,'due',{until:p.maturity})
+ if(!profile.monitor||source!=='ok')continue
+ p.changes=0
+ if(p.seen!==null&&p.seen!==rate)p.changes+=pushEvent(p,'rate',{from:p.seen})
+ p.seen=rate;p.last=clock();p.wait=false
+ if(!issue(p)){
+ const c=calc(p)
+ if(c.delta>0&&c.delta>=Number(profile.threshold)*100)p.changes+=pushEvent(p,'gain',{delta:c.delta,until:horizon(p)})
+ }
+ }
+ lastRun=clock()
+}
+function demoCheck(action){
+ if(source==='blocked'&&action==='ok')tariffDate=clock()
+ if(action==='new'){source='ok';rate=rate===1800?3500:1800;version++;tariffDate=clock()}
+ else if(action==='block'){source='blocked';events=events.filter(x=>x.type==='due');for(const p of Object.values(products))p.seen=null;version++;tariffDate=clock()}
+ else source=action
+ scan();render()
+}
+function visible(){return events.filter(e=>products[e.k]&&(e.type==='due'?e.until===products[e.k].maturity:source!=='blocked'))}
+function restore(id){
+ const card=document.getElementById(visible().some(e=>e.key===id)?id:'missing')
+ if(card){card.focus({preventScroll:true});card.scrollIntoView({block:'center',behavior:'instant'})}
+}
+function mark(id){const e=visible().find(x=>x.key===id);if(e)e.read=true;render();restore(id)}
+function revision(e,p){
+ if(!e||e.type==='due'||source==='blocked')return ''
+ const changed=e.id!==p.id,other=version!==e.version
+ const archive=`Архив · редакция ${e.id} · ${cash(e.amount)} · Г, версия ${e.version}`
+ if(!changed&&!other)return note(archive)
+ const reason=changed?(units(p.amount)!==e.amount?'Сумма изменилась. ':'Условия сбережения изменились. '):''
+ const now=issue(p)?'Сейчас сравнение недоступно.':'Разница к '+dt(horizon(p))+' теперь '+signed(calc(p).delta)+' до налога, без комиссий.'
+ return `<div class="revision">${archive}<p><b>${reason}${other?'Изменилась версия Г. ':''}</b>Сейчас · редакция ${p.id} от ${p.updated||dt(today)} · ${cash(units(p.amount))}. ${now}</p>${changed&&e.type==='gain'&&!other?'В демо для этой версии Г сигнал о приросте не повторяется.':''}</div>`
+}
+function eventCard(e){
+ const p=products[e.k],due=e.type==='due'
+ const label=due?'Срок вклада':e.type==='rate'?'Ставка изменилась':'Прирост дохода'
+ const description=due?(active(p)?'По примеру срок заканчивается '+dt(e.until)+'.':'Срок закончился '+dt(e.until)+'. Продление не подтверждено.'):e.type==='rate'?`На дату проверки ставка нового вклада Г изменилась с ${pct(e.from)} до ${pct(e.rate)}. Действующие условия не менялись.`:`На дату проверки разница к ${dt(e.until)} составляла +${cash(e.delta)} до налога, без комиссий.${e.k==='A'?' Потеря учтена.':''}`
+ const title=overview(e.k)+' · '+label
+ return `<article aria-label="${title} · ${e.stamp}" class="event" tabindex="-1" id="${e.key}"><div class="tag">${e.read?'Просмотрено':'Новое'} · ${names[e.k]} · ${e.stamp}</div><h2>${label}</h2><p>${description}</p>
+ ${revision(e,p)}
+ ${active(p)?`<a href="#watch/${e.k}/${e.key}" aria-label="${title} · ${e.stamp}">${title}</a>`:''}
+ ${e.read?'':`<button aria-label="Отметить прочитанным · ${names[e.k]} · ${label} · ${e.stamp}" onclick="mark('${e.key}')">Отметить прочитанным</button>`}</article>`
+}
+function feed(){
+ const all=Object.values(products)
+ if(!all.length)return `<h1>Лента</h1><p>Для первой проверки понадобится учебный вклад или счёт.</p>${act('new/A','Добавить вклад или счёт')}`
+ const list=visible(),hasActive=all.some(active)
+ return `<div class="flex"><h1>Лента</h1>${link('prefs','Общие настройки')}</div>
+ <p>Рынок ${profile.monitor?'включён · порог '+Number(profile.threshold).toLocaleString('ru-RU')+' ₽':'выключен'} · Напоминания о сроке ${profile.reminders?'включены':'выключены'}</p>
+ <div class="layout"><div>
+ ${all.map(p=>`<div class="status"><h2>${names[p.kind]} · ${status(p)}</h2>
+ ${p.last?note('Последняя успешная проверка рынка · '+p.last):note('Успешных проверок рынка ещё не было.')}
+ ${issue(p)?`<p>${issue(p)}</p>`:''}
+ ${active(p)?link('watch/'+p.kind,overview(p.kind)):note('Новый договор не создан.')}</div>`).join('')}
+ <h2>События · ${list.length}</h2>${list.map(eventCard).join('')||'<p>Сообщений пока нет. Состояние проверки указано выше.</p>'}</div>
+ <div class="side"><h2>Учебная проверка</h2><p>${dt(today)}. В демо нет фонового запуска. Кнопка воспроизводит один цикл проверки.</p>
+ ${lastRun?note('Последняя попытка проверки · '+lastRun):''}
+ ${hasActive&&(profile.monitor||profile.reminders)?btn(source==='ok'?'Проверить сейчас':'Повторить с доступным источником',"demoCheck('ok')",true):link('prefs','Настроить наблюдение')}
+ ${mode?`<details class="tools"><summary>Сценарии проверки</summary>
+ ${btn('Изменить ставку и проверить',"demoCheck('new')")}
+ ${btn('Источник недоступен',"demoCheck('down')")}
+ ${btn('Запретить показ истории',"demoCheck('block')")}
+ ${btn('Пустой каталог',"demoCheck('empty')")}
+ </details>`:''}<p class="note">Новых сообщений о приросте нет при нуле, снижении или разнице ниже порога. Прошлые события при паузе остаются в ленте.</p></div></div>`
+}
+
+
+function watch(p,origin){
+ const k=p.kind,a=k==='A',h=horizon(p),sum=units(p.amount),n=h?dist(today,h):0
+ const total=a?dist(p.opened,h):n,passed=total-n,progress=total?Math.min(100,100*passed/total):0
+ const keep=interest(sum,units(p.rate),Math.max(total,0)),bad=issue(p)
+ const e=visible().find(x=>x.key===origin&&x.k===k)
+ const route=origin?'/'+origin:''
+ if(!active(p))return `<h1>${names[k]} · срок завершён</h1><p>Указанная дата окончания — ${dt(h)}. Продление не подтверждено. Новый договор не создан.</p>${link('feed'+route,'К ленте')}`
+ const c=bad?null:calc(p)
+ const moneyPanel=n>0?`<div class="panel term"><div>Расчётная сумма к ${dt(h)}<strong class="big">${cash(sum+keep)}</strong>
+ <div class="parts"><span>${a?'Взнос':'Остаток'}<b>${cash(sum)}</b></span><span>Доход<b>${cash(keep)}</b></span></div><div class="hint">До налога, без комиссий</div></div>
+ ${a?`<div><div class="ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="82" fill="none" stroke="#455e80" stroke-width="9"/><circle cx="90" cy="90" r="82" fill="none" stroke="#78f4cd" stroke-width="9" pathLength="100" stroke-dasharray="${progress} 100"/></svg><span>Срок вклада</span><strong><span>До конца </span>${days(n)}</strong></div><div class="scale" aria-hidden="true"><i style="width:${progress}%"></i></div><div class="key">С начала срока — ${passed} из ${total} дн.</div></div>`:`<div class="hint">До цели<br><b style="font-size:22px">${days(n)}</b></div>`}</div>`:`<div class="panel">Остаток<strong class="big">${cash(sum)}</strong>Нет будущей даты для расчёта.</div>`
+ return `<div class="top"><h1>${names[k]} · ${pct(units(p.rate))} годовых</h1><span class="note">Расчёт на ${dt(today)}</span></div>
+ ${e?note('Из события от '+e.stamp+' · Обзор на '+clock()):''}
+ ${revision(e,p)}${moneyPanel}<div class="flex mine"><div>${a?'Досрочная ставка '+(p.unknown?'неизвестна':pct(units(p.early)))+'. Договор с '+dt(p.opened):'Расчёт со следующего дня при неизменных ставке и остатке.'}</div>${link('edit/'+k,'Сверить условия')}</div>
+ <div class="columns"><div>
+ ${bad?`<h2>Сравнение недоступно</h2><p>${bad}</p>${repair(p)}`:`<h2>${!c.delta?'Расчётный доход одинаков':'При переходе в Г на '+cash(c.delta)+(c.delta>0?' больше':' меньше')}</h2>
+ <p>Вклад Г · ${pct(rate)} годовых на 90 дней.</p>
+ ${a?`<p>Проценты при закрытии ${dt(today)} — ${cash(c.early)}. Потеря ${cash(c.lost)} уже учтена.</p>`:''}
+ ${c.idle?note('После Г ещё '+days(c.idle)+' без дохода.'):''}
+ ${act('compare/'+k+route,'Посмотреть расчёт')}`}</div>
+ <aside aria-label="Состояние"><h2>Наблюдение</h2><p>${status(p)}</p>${p.last?note('Последняя успешная проверка рынка · '+p.last):''}
+ ${a?`<p>Срок до ${dt(h)}. ${profile.reminders?'Напоминание в кабинете при проверке за 1–14 дней до окончания.':'Напоминание выключено.'}</p>`:'<p>Для счёта нет напоминания об окончании.</p>'}
+ ${link('prefs','Общие настройки')}</aside></div><div class="line">${link('feed'+route,'К ленте') }${link('home','К сбережениям')}</div>`
+}
+function compare(p,origin){
+ if(issue(p))return watch(p,origin)
+ const c=calc(p),h=horizon(p),k=p.kind,route=origin?'/'+origin:''
+ const part=(name,condition,prize)=>`<div class="resultrow"><div><strong>${name}</strong><small>${condition}</small></div><div><small>Доход</small>${cash(prize)}</div><div><small>К выплате</small><strong>${cash(c.sum+prize)}</strong></div></div>`
+ return `<div class="panel compare"><h1>Разница в доходе к ${dt(h)} при переходе в Г<strong class="big">${signed(c.delta)}</strong><span>${c.delta>0?'Доход больше':c.delta<0?'Доход меньше':'Расчётный доход одинаков'}. Списания нет.</span></h1>
+ <p>${dt(today)} · ${cash(c.sum)} · До налога, без комиссий</p></div>
+ ${origin?note('Событие от '+visible().find(e=>e.key===origin).stamp)+revision(visible().find(e=>e.key===origin),p):''}
+ ${note('Г · версия '+version+' от '+tariffDate+' · расчёт на '+clock())}
+ <div class="ledger">${part(names[k],pct(units(p.rate))+' годовых · '+days(c.full),c.keep)}${part('Итого при переходе',`Вклад Г · ${pct(rate)} годовых · 90 дней<br>По Г ${cash(c.gain)}${c.a?' + по А при закрытии '+cash(c.early):''}`,c.gain+c.early)}
+ <details><summary>Проверить условия Г</summary><p>Учебная версия ${version}. Без снятий, выплата в конце ${dt(shift(today,90))}. Досрочно 0% годовых. Ставка фиксирована.</p></details></div>
+ <p>${c.a?'Проценты А при закрытии уже входят в итог. Потеря '+cash(c.lost)+' уже учтена. Вклад считается с '+dt(p.opened)+'.':'Для счёта считаем с '+dt(shift(today,1))+' при постоянных ставке и остатке.'}</p>
+ <p>Вся сумма с пересчитанными процентами размещается в Г в тот же день по условиям примера.${c.idle?' После окончания Г '+days(c.idle)+' без дохода.':''}</p>
+ <details class="info"><summary>Формула расчёта</summary><p>Простые проценты, фактические дни, база 365. Округление при выплате.</p>
+ <div class="formula">${cash(c.gain)} + ${cash(c.early)} − ${cash(c.keep)} = ${signed(c.delta)}</div></details>
+ <div class="line">${link('watch/'+k+route,'К обзору '+(k==='A'?'вклада А':'счёта Д'))}${link('feed'+route,'К ленте')}</div>`
+}
+function finish(){
+ return `<h1>Завершить учебный пример?</h1><p>Черновик, сбережения, события и настройки этой вкладки сбросятся. Повторное открытие контрольной ссылки создаст вымышленный пример заново. Это не выход из настоящего банковского кабинета.</p><div class="btns">${btn('Завершить и очистить','clearExample()',true)}${link('home','Отменить')}</div>`
+}
+function clearExample(){
+ products={};draft=null;editing=false;formState=null;err={};events=[];seq=0;lastRun='';today=initial
+ source='ok';rate=1800;version=1;tariffDate=clock()
+ profile={goal:'growth',target:'',liquid:false,threshold:'0',monitor:false,reminders:false}
+ history.replaceState(null,'','demo.html#closed')
+ render()
+}
+function closed(){return '<h1>Пример завершён</h1><p>Учебные данные сброшены.</p>'+act('home','Начать заново')}
+main.addEventListener('input',e=>{
+ const el=e.target
+ if(draft&&['new','edit'].includes(main.dataset.page)&&Object.hasOwn(draft,el.id)){
+ draft.verified=false;draft[el.id]=el.type==='checkbox'?el.checked:el.value
+ if(el.id==='unknown'&&el.checked)draft.early=''
+ }
+ if(el.getAttribute('aria-invalid')==='true'){
+  delete err[el.id]
+  el.setAttribute('aria-invalid','false')
+  document.getElementById(el.id+'Error').textContent=''
+ }
+})
+function seed(mode=location.search.slice(1)){
+ if(!mode)return
+ if(['rise','fall','revoked','fivepct'].includes(mode)){
+ seed('pair')
+ if(mode==='revoked'){source='blocked';events=[];version++;for(const p of Object.values(products))p.seen=null;return}
+ if(mode==='fivepct'){products.A.early='5';products.A.id++;seq++;products.A.updated=clock()}
+ else{products.D.amount=mode==='rise'?'200000':'50000';products.D.id++;seq++;products.D.updated=clock()}
+ scan();return
+ }
+ function add(k,fields={}){products[k]={...template(k),...fields,id:1,last:null,seen:null,changes:0}}
+ if(mode==='incomplete'){resetDraft('A');draft.rate='16';draft.amount='100000';return}
+ if(mode==='daily'){add('D');return}
+ add('A')
+ profile.monitor=true;profile.reminders=true;profile.target=end;profile.threshold='500'
+ if(mode==='unknown'){products.A.early='';products.A.unknown=true}
+ if(mode==='liquid')profile.liquid=true
+ if(mode==='earlygoal')profile.target='2026-05-20'
+ if(mode==='idle'){products.A.maturity='2026-07-15';profile.target=''}
+ if(mode==='long')products.A.amount='12345678.90'
+ if(mode==='none')source='empty'
+ if(mode==='first')return
+ if(mode==='pair'){rate=1700;profile.threshold='1600'}
+ if(mode==='pair'||mode==='blocked'||mode==='due'||mode==='expired'||mode==='down')add('D')
+ if(mode==='threshold739'||mode==='threshold740'){rate=3500;profile.threshold=mode.slice(9)}
+ if(['due','expired','last','two','five','eleven','twentyone','before'].includes(mode)){
+  today=shift(end,-({due:14,expired:14,last:1,two:2,five:5,eleven:11,twentyone:21,before:15})[mode])
+  profile.monitor=false
+ }
+ scan()
+ if(mode==='expired')today=end
+ if(mode==='pair'){rate=1800;version++;tariffDate=clock();scan()}
+ if(mode==='pause')profile.monitor=false
+ if(mode==='down')source='down',scan()
+ if(mode==='blocked'){source='blocked';events=[];version++;for(const p of Object.values(products))p.seen=null}
+}
+function render(){
+ let [page,k,origin]=location.hash.slice(1).split('/')
+ const target=page==='feed'?k:''
+ if(!['A','D'].includes(k))k=''
+ if(origin&&!visible().some(e=>e.key===origin&&e.k===k)){page='feed';k='';origin='missing'}
+ if(!page)page='home'
+ document.getElementById('finish').hidden=['closed','finish'].includes(page)
+ const p=products[k]
+ if((page==='new'&&(!k||p))||(['watch','edit','compare'].includes(page)&&!p))page='home'
+ if(page==='review'&&(!draft||draft.kind!==k||!draft.verified))page=draft&&draft.kind===k?(editing?'edit':'new'):'home'
+ if(page==='new'&&(!draft||draft.kind!==k||editing))resetDraft(k)
+ if(page==='edit'&&(!draft||draft.kind!==k||!editing)){draft={...p};editing=true}
+ const pages={home,feed,finish,closed,prefs:()=>prefs(p?k:''),new:()=>edit(k),edit:()=>edit(k),review:()=>review(k),watch:()=>watch(p,origin),compare:()=>compare(p,origin)}
+ if(!Object.hasOwn(pages,page))page='home'
+ main.dataset.page=page
+ main.innerHTML=pages[page]()
+ if(page==='feed'&&(target||origin)&&!visible().some(e=>e.key===target)){
+ main.querySelector('h1').parentElement.insertAdjacentHTML(main.querySelector('h1').parentElement===main?'afterbegin':'afterend','<div class="warn" id="missing" tabindex="-1">Событие недоступно. История скрыта или пример изменён. Сведения не показаны.</div>')
+ }
+ if(page==='prefs'){
+  prefHint()
+  document.querySelector('#target').onchange=prefHint
+ }
+ if(page==='new'||page==='edit')earlyState()
+ const nav=page==='prefs'?'prefs':page==='feed'||origin?'feed':'home'
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ const title=main.querySelector('h1')
+ document.title=title.textContent+' · Учебный пример'
+ title.tabIndex=-1
+ const error=main.querySelector('[aria-invalid=true]')
+ if(page==='feed'&&(target||origin))restore(target||origin)
+ else if(error)error.focus()
+ else{title.focus({preventScroll:true});scrollTo(0,0)}
+}
+history.scrollRestoration='manual'
+seed()
+onhashchange=()=>{err={};formState=null;render()}
+render()
+</script></html>
