@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+{% block after_field_sets %}
+<h2>Изменения относительно предыдущего наблюдения</h2>
+<table><tr><th>Поле</th><th>Было</th><th>Стало</th></tr>
+{% for key,before,after in changes %}<tr><td>{{ key }}</td><td>{{ before }}</td><td>{{ after }}</td></tr>{% endfor %}</table>
+<p>{{ status }}</p>
+{% if pending and perms.catalog.review_tariff %}
+<input type="hidden" name="digest" value="{{ original.digest }}">
+<label>Обоснование <input required name="reason"></label>
+<button name="action" value="approve">Подтвердить</button>
+<button name="action" value="reject">Отклонить</button>
+{% endif %}
+{% endblock %}

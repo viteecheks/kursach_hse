@@ -1,0 +1,122 @@
+from datetime import date, timedelta
+from hashlib import sha256
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.utils import timezone
+
+from domain.finance.fixed import FixedOffer, SignedDeposit, compare
+
+from .adapters import ADAPTERS, Candidate, LocalFixed
+from .models import Contract, Decision, MaturityEvent, Observation, Product, Source, Version
+
+
+def check_source(source, now, *, display=False):
+    if not source.basis.strip() or source.expires_at <= now:
+        raise ValidationError("Основание источника отсутствует или истекло.")
+    if not source.allow_import or (display and not source.allow_display):
+        raise ValidationError("Источник не разрешён для этого действия.")
+
+
+def validate(observation, now):
+    check_source(observation.source, now, display=True)
+    adapter = ADAPTERS.get(observation.terms.get("adapter"))
+    if adapter is None:
+        raise ValidationError("Неизвестная версия адаптера.")
+    parsed = Candidate(observation.terms, observation.evidence)
+    adapter.validate(parsed, observation.raw)
+    if (sha256(observation.raw.encode()).hexdigest() != observation.digest
+            or parsed.terms["product"] != str(observation.product)):
+        raise ValidationError("Поля или подтверждения не совпадают с документом.")
+    if not timedelta(0) <= now - observation.observed_at < timedelta(hours=36):
+        raise ValidationError("Требуется свежая проверка источника.")
+    terms = parsed.terms
+    if terms["rules"] != "RUB_FIXED_ACT365_END" or terms["note"] != "Без бонусов и комиссий":
+        raise ValidationError("Не поддерживается правило или сноска о бонусах и комиссиях.")
+    if date.fromisoformat(terms["until"]) <= timezone.localdate(now):
+        raise ValidationError("Срок предложения истёк.")
+
+
+@transaction.atomic
+def observe(product, source, raw, adapter_id=LocalFixed.key):
+    product = Product.objects.select_for_update().get(pk=product.pk)
+    source = Source.objects.select_for_update().get(pk=source.pk)
+    now = timezone.now()
+    check_source(source, now)
+    adapter = ADAPTERS[adapter_id]
+    raw = adapter.fetch(adapter.discover(raw))
+    parsed = adapter.normalize(raw)
+    adapter.validate(parsed, raw)
+    if parsed.terms["product"] != str(product):
+        raise ValidationError("Документ относится к другому продукту.")
+    digest = sha256(raw.encode()).hexdigest()
+    last = product.observation_set.order_by("-pk").first()
+    if (last and last.source_id == source.pk and last.digest == digest
+            and last.terms["adapter"] == adapter_id
+            and now - last.observed_at < timedelta(hours=36)):
+        return last
+    return Observation.objects.create(product=product, source=source, raw=raw,
+                                      observed_at=now, digest=digest,
+                                      terms=parsed.terms, evidence=parsed.evidence)
+
+
+@transaction.atomic
+def review(editor, observation, accepted, reason):
+    if not editor.has_perm("catalog.review_tariff"):
+        raise PermissionDenied
+    if type(accepted) is not bool or not reason.strip():
+        raise ValidationError("Требуется решение и обоснование.")
+    product = Product.objects.select_for_update().get(pk=observation.product_id)
+    current = product.observation_set.order_by("-pk").first()
+    if current != observation or current.digest != observation.digest:
+        raise ValidationError("Появилась новая редакция. Обновите страницу.")
+    if hasattr(current, "decision"):
+        raise ValidationError("Решение уже принято.")
+    if accepted:
+        current.source = Source.objects.select_for_update().get(pk=current.source_id)
+        validate(current, timezone.now())
+    decision = Decision.objects.create(observation=current, editor=editor,
+                                       accepted=accepted, reason=reason)
+    if accepted:
+        terms = current.terms
+        Version.objects.create(decision=decision, effective=terms["effective"],
+                               until=terms["until"], days=terms["days"], rate_bp=terms["rate_bp"])
+    return decision
+
+
+def calculate(contract, product):
+    now = timezone.now()
+    today = timezone.localdate(now)
+    # Будущая редакция не должна скрыть спорную текущую или попасть в расчёт раньше срока.
+    doc = product.observation_set.filter(
+        terms__effective__lte=today.isoformat()
+    ).select_related("source", "decision__version").order_by("-pk").first()
+    if not doc:
+        raise ValidationError("Нет действующего подтверждённого тарифа.")
+    validate(doc, now)
+    if (not hasattr(doc, "decision") or not doc.decision.accepted
+            or not hasattr(doc.decision, "version")):
+        raise ValidationError("Последняя редакция не подтверждена.")
+    version = doc.decision.version
+    if (version.rate_bp, version.days, version.effective, version.until) != (
+        doc.terms["rate_bp"], doc.terms["days"], date.fromisoformat(doc.terms["effective"]),
+        date.fromisoformat(doc.terms["until"])
+    ):
+        raise ValidationError("Версия расходится с подтверждённым документом.")
+    if not contract.active:
+        raise ValidationError("Договор закрыт.")
+    signed = SignedDeposit(contract.opened, contract.maturity, contract.principal_kop,
+                           contract.rate_bp, contract.early_rate_bp)
+    offer = FixedOffer(today + timedelta(days=version.days), version.rate_bp)
+    try:
+        return version, compare(signed, offer, today)
+    except ValueError as exc:
+        raise ValidationError(str(exc)) from exc
+
+
+@transaction.atomic
+def remind(contract_id, today):
+    contract = Contract.objects.select_for_update().get(pk=contract_id)
+    if not contract.active or not 1 <= (contract.maturity - today).days <= 14:
+        return False
+    return MaturityEvent.objects.get_or_create(contract=contract, maturity=contract.maturity)[1]

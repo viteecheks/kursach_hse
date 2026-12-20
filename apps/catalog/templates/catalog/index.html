@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение вкладов</title>
+<style>
+body{background:#f2f6f5;color:#173433;font:1rem/1.55 system-ui;margin:6vh auto;max-width:820px;padding:0 5vw}
+article{background:white;border:1px solid #dae6e2;padding:1.5rem;border-radius:18px;margin-bottom:1rem}
+dl{display:flex;flex-wrap:wrap;gap:2rem}dd{margin:0;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
+small,dt{color:#466860}h1,h2{line-height:1.2}a{color:#126651}
+</style>
+<main><small>УЧЕБНЫЙ СТЕНД · ДО НАЛОГОВ</small><h1>Сравнение вкладов</h1>
+{% for row in rows %}
+<article><small>Договор № {{ row.contract.pk }} · доход к {{ row.contract.maturity|date:"d.m.Y" }}</small>
+<h2>{{ row.product }}</h2>
+{% if row.error %}<p>Расчёт недоступен. {{ row.error }}</p>{% else %}
+<p>Версия № {{ row.version.pk }} · {{ row.version.days }} дней · ставка {{ row.version.rate_bp }} б.п. годовых</p>
+<dl><div><dt>Сохранить договор</dt><dd>{{ row.keep|floatformat:"2g" }} ₽</dd></div>
+<div><dt>Перейти сегодня</dt><dd>{{ row.switch|floatformat:"2g" }} ₽</dd></div>
+<div><dt>Разница при переходе</dt><dd>{{ row.delta|floatformat:"2g" }} ₽</dd></div></dl>
+<small>Вся выплата переносится в день закрытия. Проценты выплачиваются в конце срока. Без комиссий и бонусов.</small>
+{% endif %}</article>
+{% empty %}<p>Для сравнения нужны действующий учебный договор и продукт.</p>{% endfor %}
+{% if user.is_staff %}<a href="{% url 'admin:catalog_observation_changelist' %}">Редакции тарифов</a>{% endif %}</main></html>
