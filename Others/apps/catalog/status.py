@@ -1,7 +1,7 @@
 """Состояние проверок владельца. Чтение страницы не меняет результат монитора."""
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db.models import OuterRef, Q, Subquery
+from django.db.models import OuterRef, Q
 from django.utils import timezone
 
 from .models import Contract, Observation, PairCheck, Product
@@ -11,16 +11,14 @@ from .services import _confirmed, _validate_contents
 
 def _available(now):
     """Сначала последняя редакция, затем права. Запрет не открывает старую."""
-    latest = (Observation.objects.filter(
-        product_id=OuterRef("product_id"),
-        terms__effective__lte=timezone.localdate(now).isoformat(),
-    ).order_by("-pk").values("pk")[:1])
+    latest = (Observation.objects.filter(terms__effective__lte=timezone.localdate(now).isoformat())
+              .order_by("product_id", "-pk").distinct("product_id").values("pk"))
     scope = (*STORAGE, *HISTORY, Op.LOCAL, Op.COMPARE)
     needs_result = Q(evidence__has_key="reply") & ~Q(evidence__reply=None)
     docs = (Observation.objects.filter(
         Q(source_id__in=permitted_ids(now, scope, OuterRef("observed_at"))),
         ~needs_result | Q(source_id__in=permitted_ids(now, [Op.RESULT], OuterRef("observed_at"))),
-        pk=Subquery(latest),
+        pk__in=latest,
     ).select_related("product", "decision__version"))
     available = {}
     for doc in docs:

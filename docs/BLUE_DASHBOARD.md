@@ -4,7 +4,7 @@
 
 ## Быстрый локальный запуск
 
-После создания `.venv` и установки зависимостей (`python3.12 -m venv .venv` и `.venv/bin/python -m pip install -e .`) из папки `server`:
+После создания `.venv` и установки зависимостей (`python3.12 -m venv .venv` и `.venv/bin/python -m pip install -e .`) из корня репозитория:
 
 ```sh
 mkdir -p private

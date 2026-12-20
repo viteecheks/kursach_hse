@@ -9,7 +9,7 @@ from django.urls import path
 from .access import editor_observations
 from .ai01.adapter import AI01
 from .ai01.forms import DocumentForm, SourceForm, comparison
-from .models import Article, Decision, Observation, Product, Source, SourcePermission, Version
+from .models import Decision, Observation, Product, Source, SourcePermission, Version
 from .permissions import grants, register
 from django.utils import timezone
 from .services import observe, review
@@ -172,10 +172,3 @@ class PermissionAdmin(AuditAdmin):
 
 admin.site.register(Source)
 admin.site.register(Product)
-
-
-@admin.register(Article)
-class ArticleAdmin(admin.ModelAdmin):
-    list_display = ('title', 'published', 'published_at')
-    list_filter = ('published',)
-    search_fields = ('title', 'summary')

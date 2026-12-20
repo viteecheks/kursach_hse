@@ -51,6 +51,31 @@ FOR EACH ROW EXECUTE FUNCTION catalog_protect_source_permission();
 """
 
 
+def install_immutable_trigger(apps, schema_editor):
+    if schema_editor.connection.vendor == "postgresql":
+        schema_editor.execute(IMMUTABLE)
+    elif schema_editor.connection.vendor == "sqlite":
+        schema_editor.execute("""
+            CREATE TRIGGER immutable_source_permission_update
+            BEFORE UPDATE ON catalog_sourcepermission
+            BEGIN SELECT RAISE(ABORT, 'Permission register is append-only'); END;
+        """)
+        schema_editor.execute("""
+            CREATE TRIGGER immutable_source_permission_delete
+            BEFORE DELETE ON catalog_sourcepermission
+            BEGIN SELECT RAISE(ABORT, 'Permission register is append-only'); END;
+        """)
+
+
+def remove_immutable_trigger(apps, schema_editor):
+    if schema_editor.connection.vendor == "postgresql":
+        schema_editor.execute("DROP TRIGGER immutable_source_permission ON catalog_sourcepermission")
+        schema_editor.execute("DROP FUNCTION catalog_protect_source_permission()")
+    elif schema_editor.connection.vendor == "sqlite":
+        schema_editor.execute("DROP TRIGGER immutable_source_permission_update")
+        schema_editor.execute("DROP TRIGGER immutable_source_permission_delete")
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -111,5 +136,5 @@ class Migration(migrations.Migration):
             model_name='source',
             name='expires_at',
         ),
-        migrations.RunSQL(IMMUTABLE),
+        migrations.RunPython(install_immutable_trigger, remove_immutable_trigger),
     ]
