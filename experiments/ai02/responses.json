@@ -1,0 +1,1311 @@
+{
+ "inputs": "b3bc35634989c40fe9d52f8fb754074a16f02738e74bb6cacecfb89bd32f69c8",
+ "model": "Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+ "hashes": {
+  "llama-server": "48847b69eca8cc5a5cb331e1d6376f2d7263c8d7bdc8cd052e14a61fcedf3503",
+  "Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf": "4c001f29d4edbd9327a6df8e16e2b7907a64e0e31b0a7abe9c779a96773f304e"
+ },
+ "answers": {
+  "T101": {
+   "ms": 5059.845791955013,
+   "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"days\", \"ignore\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 313,
+    "total_tokens": 340,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T102": {
+   "ms": 6573.999000014737,
+   "raw": "[\"savings\", \"bonus_bp\", \"cap_kop\", \"rate_bp\", \"new_only\", \"rate_bp\", \"new_only\", \"cap_kop\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 339,
+    "total_tokens": 378,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T103": {
+   "ms": 5737.3009999864735,
+   "raw": "[\"savings\", \"rate_bp\", \"bonus_bp\", \"daily\", \"cap_kop\", \"no_topup\", \"new_only\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 328,
+    "total_tokens": 361,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T104": {
+   "ms": 5721.204457979184,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"no_topup\", \"daily\", \"new_only\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 324,
+    "total_tokens": 357,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T105": {
+   "ms": 6179.247457999736,
+   "raw": "[\"savings\", \"cap_kop\", \"daily\", \"rate_bp\", \"bonus_bp\", \"ignore\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 327,
+    "total_tokens": 360,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T106": {
+   "ms": 5894.33308300795,
+   "raw": "[\"savings\", \"minimum\", \"rate_bp\", \"cap_kop\", \"ignore\", \"daily\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 323,
+    "total_tokens": 352,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T107": {
+   "ms": 5498.95124998875,
+   "raw": "[\"deposit\", \"rate_bp\", \"bonus_bp\", \"days\", \"ignore\", \"ignore\", \"no_topup\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 318,
+    "total_tokens": 347,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T108": {
+   "ms": 5755.901458032895,
+   "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"subscription\", \"bonus_bp\", \"rate_bp\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 329,
+    "total_tokens": 360,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T109": {
+   "ms": 5771.056167024653,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"ignore\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 311,
+    "total_tokens": 335,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T110": {
+   "ms": 5427.725707995705,
+   "raw": "[\"deposit\", \"bonus_bp\", \"days\", \"rate_bp\", \"subscription\", \"rate_bp\", \"no_topup\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 320,
+    "total_tokens": 351,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T111": {
+   "ms": 6054.325165983755,
+   "raw": "[\"savings\", \"bonus_bp\", \"daily\", \"rate_bp\", \"cap_kop\", \"no_withdrawal\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 338,
+    "total_tokens": 372,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T112": {
+   "ms": 5642.661459045485,
+   "raw": "[\"savings\", \"cap_kop\", \"minimum\", \"rate_bp\", \"new_only\", \"no_topup\", \"daily\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 323,
+    "total_tokens": 356,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T113": {
+   "ms": 5936.984958010726,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"ignore\", \"days\", \"subscription\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 322,
+    "total_tokens": 351,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T114": {
+   "ms": 4964.749875012785,
+   "raw": "[\"savings\", \"minimum\", \"cap_kop\", \"rate_bp\", \"rate_bp\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 315,
+    "total_tokens": 339,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T115": {
+   "ms": 5543.0167079903185,
+   "raw": "[\"savings\", \"daily\", \"bonus_bp\", \"cap_kop\", \"new_only\", \"no_topup\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 314,
+    "total_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T116": {
+   "ms": 5785.75662500225,
+   "raw": "[\"savings\", \"rate_bp\", \"daily\", \"cap_kop\", \"bonus_bp\", \"new_only\", \"bonus_bp\", \"savings\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 319,
+    "total_tokens": 352,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T117": {
+   "ms": 5328.875166014768,
+   "raw": "[\"savings\", \"minimum\", \"rate_bp\", \"cap_kop\", \"daily\", \"ignore\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 318,
+    "total_tokens": 347,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T118": {
+   "ms": 6023.628583003301,
+   "raw": "[\"savings\", \"cap_kop\", \"minimum\", \"rate_bp\", \"no_topup\", \"new_only\", \"bonus_bp\", \"daily\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 328,
+    "total_tokens": 361,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T119": {
+   "ms": 5400.65979200881,
+   "raw": "[\"savings\", \"bonus_bp\", \"cap_kop\", \"daily\", \"rate_bp\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 319,
+    "total_tokens": 349,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T120": {
+   "ms": 5294.009208038915,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"no_withdrawal\", \"ignore\", \"daily\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 319,
+    "total_tokens": 348,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T121": {
+   "ms": 6175.664541951846,
+   "raw": "[\"savings\", \"minimum\", \"cap_kop\", \"rate_bp\", \"no_topup\", \"new_only\", \"cap_kop\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 323,
+    "total_tokens": 358,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T122": {
+   "ms": 6418.013832997531,
+   "raw": "[\"savings\", \"cap_kop\", \"rate_bp\", \"daily\", \"bonus_bp\", \"ignore\", \"no_withdrawal\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 332,
+    "total_tokens": 366,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T123": {
+   "ms": 5551.167082972825,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"no_topup\", \"subscription\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 314,
+    "total_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T124": {
+   "ms": 5620.375583996065,
+   "raw": "[\"deposit\", \"rate_bp\", \"bonus_bp\", \"days\", \"bonus_bp\", \"subscription\", \"no_topup\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 326,
+    "total_tokens": 357,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T125": {
+   "ms": 5755.8767079608515,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"new_only\", \"subscription\", \"no_topup\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 327,
+    "total_tokens": 358,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T126": {
+   "ms": 4598.811915959232,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"subscription\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 301,
+    "total_tokens": 322,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T127": {
+   "ms": 6402.917250001337,
+   "raw": "[\"savings\", \"daily\", \"rate_bp\", \"bonus_bp\", \"cap_kop\", \"ignore\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 325,
+    "total_tokens": 358,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T128": {
+   "ms": 6282.719791983254,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"daily\", \"bonus_bp\", \"ignore\", \"ignore\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 334,
+    "total_tokens": 367,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T129": {
+   "ms": 4927.3297089966945,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 312,
+    "total_tokens": 336,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T130": {
+   "ms": 5192.829708044883,
+   "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"new_only\", \"subscription\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 309,
+    "total_tokens": 336,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T131": {
+   "ms": 5808.011457964312,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"minimum\", \"cap_kop\", \"bonus_bp\", \"no_topup\", \"new_only\"]",
+   "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 319,
+    "total_tokens": 354,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T132": {
+   "ms": 5826.5600420418195,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"new_only\", \"bonus_bp\", \"no_topup\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 321,
+    "total_tokens": 353,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T133": {
+   "ms": 5319.620332971681,
+   "raw": "[\"savings\", \"cap_kop\", \"daily\", \"bonus_bp\", \"no_topup\", \"new_only\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 317,
+    "total_tokens": 347,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T134": {
+   "ms": 5585.070542001631,
+   "raw": "[\"deposit\", \"bonus_bp\", \"days\", \"rate_bp\", \"subscription\", \"no_topup\", \"bonus_bp\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 321,
+    "total_tokens": 352,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T135": {
+   "ms": 4786.845707974862,
+   "raw": "[\"savings\", \"cap_kop\", \"minimum\", \"rate_bp\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 315,
+    "total_tokens": 339,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T136": {
+   "ms": 5378.279249998741,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"ignore\", \"no_topup\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 326,
+    "total_tokens": 355,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T137": {
+   "ms": 5346.381666953675,
+   "raw": "[\"savings\", \"cap_kop\", \"rate_bp\", \"bonus_bp\", \"daily\", \"ignore\", \"new_only\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 320,
+    "total_tokens": 351,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T138": {
+   "ms": 6041.1500000045635,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"new_only\", \"no_topup\", \"bonus_bp\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 321,
+    "total_tokens": 352,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T139": {
+   "ms": 4825.1520420308225,
+   "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"ignore\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 305,
+    "total_tokens": 326,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T140": {
+   "ms": 6417.601249995641,
+   "raw": "[\"savings\", \"cap_kop\", \"daily\", \"rate_bp\", \"bonus_bp\", \"rate_bp\", \"cap_kop\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 343,
+    "total_tokens": 382,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T141": {
+   "ms": 5877.203667012509,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"daily\", \"bonus_bp\", \"ignore\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 331,
+    "total_tokens": 364,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T142": {
+   "ms": 6006.737082963809,
+   "raw": "[\"savings\", \"minimum\", \"cap_kop\", \"rate_bp\", \"cap_kop\", \"bonus_bp\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 326,
+    "total_tokens": 361,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T143": {
+   "ms": 5437.370875035413,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"minimum\", \"no_withdrawal\", \"daily\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 322,
+    "total_tokens": 351,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T144": {
+   "ms": 5985.4436670430005,
+   "raw": "[\"savings\", \"daily\", \"bonus_bp\", \"rate_bp\", \"cap_kop\", \"no_withdrawal\", \"rate_bp\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 332,
+    "total_tokens": 366,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T145": {
+   "ms": 5186.392374977004,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"subscription\", \"no_topup\", \"cap_kop\"]",
+   "usage": {
+    "completion_tokens": 28,
+    "prompt_tokens": 314,
+    "total_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T146": {
+   "ms": 6227.269958006218,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"no_topup\", \"bonus_bp\", \"rate_bp\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 327,
+    "total_tokens": 358,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T147": {
+   "ms": 6784.056624979712,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"minimum\", \"bonus_bp\", \"no_topup\", \"new_only\", \"daily\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 320,
+    "total_tokens": 353,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T148": {
+   "ms": 5836.85395802604,
+   "raw": "[\"savings\", \"bonus_bp\", \"cap_kop\", \"daily\", \"new_only\", \"rate_bp\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 316,
+    "total_tokens": 346,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T149": {
+   "ms": 5972.307541989721,
+   "raw": "[\"deposit\", \"rate_bp\", \"bonus_bp\", \"days\", \"subscription\", \"no_topup\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 314,
+    "total_tokens": 343,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T150": {
+   "ms": 5153.96495803725,
+   "raw": "[\"savings\", \"minimum\", \"rate_bp\", \"cap_kop\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 319,
+    "total_tokens": 343,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T151": {
+   "ms": 5420.979957969394,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"ignore\", \"subscription\", \"ignore\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 317,
+    "total_tokens": 346,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T152": {
+   "ms": 7092.132332967594,
+   "raw": "[\"savings\", \"bonus_bp\", \"cap_kop\", \"daily\", \"rate_bp\", \"ignore\", \"no_topup\", \"new_only\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 37,
+    "prompt_tokens": 337,
+    "total_tokens": 374,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T153": {
+   "ms": 4577.9744170140475,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"ignore\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 313,
+    "total_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T154": {
+   "ms": 4682.575625018217,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 310,
+    "total_tokens": 332,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T155": {
+   "ms": 6373.128500010353,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"minimum\", \"new_only\", \"no_topup\", \"bonus_bp\", \"cap_kop\"]",
+   "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 321,
+    "total_tokens": 356,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T156": {
+   "ms": 6162.1623749961145,
+   "raw": "[\"deposit\", \"rate_bp\", \"bonus_bp\", \"days\", \"days\", \"subscription\", \"rate_bp\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 325,
+    "total_tokens": 355,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T157": {
+   "ms": 4767.934083007276,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"subscription\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 299,
+    "total_tokens": 321,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T158": {
+   "ms": 5615.359875024296,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"days\", \"subscription\", \"ignore\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 312,
+    "total_tokens": 341,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T159": {
+   "ms": 6409.378166019451,
+   "raw": "[\"savings\", \"cap_kop\", \"rate_bp\", \"daily\", \"bonus_bp\", \"ignore\", \"bonus_bp\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 329,
+    "total_tokens": 361,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T160": {
+   "ms": 5233.683291007765,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"ignore\", \"rate_bp\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 25,
+    "prompt_tokens": 317,
+    "total_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T161": {
+   "ms": 5105.074000020977,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"no_withdrawal\", \"ignore\", \"days\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 315,
+    "total_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T162": {
+   "ms": 5420.548250025604,
+   "raw": "[\"savings\", \"cap_kop\", \"daily\", \"bonus_bp\", \"no_topup\", \"rate_bp\", \"new_only\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 314,
+    "total_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T163": {
+   "ms": 4570.644874998834,
+   "raw": "[\"deposit\", \"bonus_bp\", \"days\", \"rate_bp\", \"ignore\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 305,
+    "total_tokens": 326,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T164": {
+   "ms": 5880.163207999431,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"bonus_bp\", \"daily\", \"ignore\", \"no_withdrawal\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 330,
+    "total_tokens": 364,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T165": {
+   "ms": 5935.670375009067,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"bonus_bp\", \"subscription\", \"no_topup\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 329,
+    "total_tokens": 360,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T166": {
+   "ms": 6621.412249980494,
+   "raw": "[\"savings\", \"daily\", \"rate_bp\", \"cap_kop\", \"bonus_bp\", \"new_only\", \"no_topup\", \"rate_bp\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 337,
+    "total_tokens": 375,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T167": {
+   "ms": 4749.9830420129,
+   "raw": "[\"savings\", \"cap_kop\", \"minimum\", \"rate_bp\", \"rate_bp\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 320,
+    "total_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T168": {
+   "ms": 4704.664374992717,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"ignore\", \"days\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 312,
+    "total_tokens": 336,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T169": {
+   "ms": 4528.667167003732,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 313,
+    "total_tokens": 335,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T170": {
+   "ms": 5126.7561669810675,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"no_withdrawal\", \"rate_bp\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 299,
+    "total_tokens": 328,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T171": {
+   "ms": 5745.049040997401,
+   "raw": "[\"savings\", \"daily\", \"rate_bp\", \"cap_kop\", \"bonus_bp\", \"ignore\", \"no_withdrawal\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 332,
+    "total_tokens": 365,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T172": {
+   "ms": 5698.74391698977,
+   "raw": "[\"savings\", \"cap_kop\", \"daily\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"new_only\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 324,
+    "total_tokens": 357,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T173": {
+   "ms": 5650.3714169957675,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"new_only\", \"no_topup\", \"cap_kop\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 320,
+    "total_tokens": 355,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T174": {
+   "ms": 4954.275832977146,
+   "raw": "[\"deposit\", \"bonus_bp\", \"days\", \"rate_bp\", \"no_withdrawal\", \"days\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 317,
+    "total_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T175": {
+   "ms": 5725.675833004061,
+   "raw": "[\"savings\", \"cap_kop\", \"bonus_bp\", \"daily\", \"rate_bp\", \"new_only\", \"no_topup\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 326,
+    "total_tokens": 359,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T176": {
+   "ms": 5014.966833987273,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"ignore\", \"rate_bp\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 28,
+    "prompt_tokens": 306,
+    "total_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T177": {
+   "ms": 4508.957708952948,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"new_only\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 308,
+    "total_tokens": 330,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T178": {
+   "ms": 5174.910042027477,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"no_withdrawal\", \"ignore\", \"days\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 322,
+    "total_tokens": 349,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T179": {
+   "ms": 5447.587833972648,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"no_topup\", \"ignore\", \"bonus_bp\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 321,
+    "total_tokens": 351,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T180": {
+   "ms": 5324.555124971084,
+   "raw": "[\"savings\", \"daily\", \"rate_bp\", \"bonus_bp\", \"cap_kop\", \"ignore\", \"new_only\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 320,
+    "total_tokens": 351,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T181": {
+   "ms": 5637.507624982391,
+   "raw": "[\"savings\", \"rate_bp\", \"daily\", \"cap_kop\", \"bonus_bp\", \"ignore\", \"bonus_bp\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 324,
+    "total_tokens": 356,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T182": {
+   "ms": 5132.517082965933,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"no_withdrawal\", \"ignore\", \"daily\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 319,
+    "total_tokens": 348,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T183": {
+   "ms": 5135.1287080324255,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"subscription\", \"no_topup\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 317,
+    "total_tokens": 346,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T184": {
+   "ms": 4708.968000020832,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"ignore\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 318,
+    "total_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T185": {
+   "ms": 5537.829749984667,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"no_topup\", \"subscription\", \"rate_bp\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 325,
+    "total_tokens": 356,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T186": {
+   "ms": 5993.170167028438,
+   "raw": "[\"savings\", \"daily\", \"rate_bp\", \"bonus_bp\", \"cap_kop\", \"ignore\", \"ignore\", \"no_topup\", \"new_only\"]",
+   "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 338,
+    "total_tokens": 374,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T187": {
+   "ms": 4542.97641699668,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 315,
+    "total_tokens": 337,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T188": {
+   "ms": 5231.63262498565,
+   "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"no_topup\", \"subscription\", \"ignore\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 317,
+    "total_tokens": 347,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T189": {
+   "ms": 4502.239791036118,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"new_only\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 303,
+    "total_tokens": 325,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T190": {
+   "ms": 4433.314332971349,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 308,
+    "total_tokens": 329,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T191": {
+   "ms": 5127.515374973882,
+   "raw": "[\"deposit\", \"rate_bp\", \"bonus_bp\", \"days\", \"subscription\", \"no_topup\", \"ignore\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 316,
+    "total_tokens": 345,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T192": {
+   "ms": 5571.544332953636,
+   "raw": "[\"deposit\", \"rate_bp\", \"days\", \"bonus_bp\", \"subscription\", \"rate_bp\", \"no_topup\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 326,
+    "total_tokens": 357,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T193": {
+   "ms": 5696.376584004611,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"no_topup\", \"bonus_bp\", \"new_only\", \"daily\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 321,
+    "total_tokens": 354,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T194": {
+   "ms": 4429.005790967494,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"ignore\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 306,
+    "total_tokens": 327,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T195": {
+   "ms": 5326.037250051741,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"subscription\", \"no_topup\", \"days\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 315,
+    "total_tokens": 346,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T196": {
+   "ms": 5631.452291971073,
+   "raw": "[\"deposit\", \"days\", \"bonus_bp\", \"rate_bp\", \"no_topup\", \"subscription\", \"rate_bp\", \"cap_kop\"]",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 329,
+    "total_tokens": 361,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T197": {
+   "ms": 5354.229541961104,
+   "raw": "[\"deposit\", \"bonus_bp\", \"days\", \"rate_bp\", \"ignore\", \"ignore\", \"no_topup\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 323,
+    "total_tokens": 352,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T198": {
+   "ms": 6191.266249981709,
+   "raw": "[\"savings\", \"daily\", \"bonus_bp\", \"rate_bp\", \"cap_kop\", \"no_topup\", \"new_only\", \"rate_bp\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 333,
+    "total_tokens": 371,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T199": {
+   "ms": 5229.8888330115005,
+   "raw": "[\"savings\", \"cap_kop\", \"bonus_bp\", \"daily\", \"no_topup\", \"new_only\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 318,
+    "total_tokens": 348,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T200": {
+   "ms": 4931.08204100281,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"no_topup\", \"bonus_bp\", \"subscription\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 305,
+    "total_tokens": 332,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T201": {
+   "ms": 5070.08879201021,
+   "raw": "[\"deposit\", \"days\", \"rate_bp\", \"bonus_bp\", \"days\", \"ignore\", \"no_withdrawal\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 318,
+    "total_tokens": 345,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T202": {
+   "ms": 5798.125083034392,
+   "raw": "[\"savings\", \"cap_kop\", \"minimum\", \"rate_bp\", \"no_topup\", \"new_only\", \"daily\", \"bonus_bp\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 322,
+    "total_tokens": 355,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T203": {
+   "ms": 4994.976209010929,
+   "raw": "[\"deposit\", \"bonus_bp\", \"days\", \"rate_bp\", \"ignore\", \"no_withdrawal\", \"ignore\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 307,
+    "total_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T204": {
+   "ms": 5730.151040945202,
+   "raw": "[\"savings\", \"daily\", \"bonus_bp\", \"cap_kop\", \"rate_bp\", \"new_only\", \"subscription\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 321,
+    "total_tokens": 354,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T205": {
+   "ms": 5927.920582995284,
+   "raw": "[\"savings\", \"minimum\", \"rate_bp\", \"cap_kop\", \"no_topup\", \"cap_kop\", \"new_only\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 331,
+    "total_tokens": 366,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T206": {
+   "ms": 5126.230292022228,
+   "raw": "[\"savings\", \"rate_bp\", \"minimum\", \"cap_kop\", \"no_withdrawal\", \"ignore\", \"daily\"]",
+   "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 319,
+    "total_tokens": 348,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T207": {
+   "ms": 4688.5025830124505,
+   "raw": "[\"savings\", \"rate_bp\", \"cap_kop\", \"minimum\", \"ignore\", \"rate_bp\"]",
+   "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 310,
+    "total_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  },
+  "T208": {
+   "ms": 4937.76387500111,
+   "raw": "[\"deposit\", \"bonus_bp\", \"rate_bp\", \"days\", \"new_only\", \"subscription\", \"no_topup\"]",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 309,
+    "total_tokens": 336,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "startup_s": 6.619456957967486,
+ "wall_s": 599.9172486659954,
+ "server_cpu_s": 19.604636,
+ "server_peak_rss_bytes_macos": 3989454848,
+ "exit_code": 0
+}
