@@ -1,0 +1,23 @@
+{% extends "catalog/base.html" %}
+{% block title %}Сверка условий{% endblock %}
+{% block content %}
+<h1>Сверьте условия</h1>
+<p>Это черновик. Исправить условия можно до сохранения.</p>
+<section class="hero editor">
+<h2>{% if draft.kind == 'fixed' %}Срочный вклад{% else %}Накопительный счёт{% endif %}</h2>
+<strong class="figure">{{ draft.amount|floatformat:"2g" }} ₽</strong>
+<p>Ставка {{ draft.rate|floatformat:"-2" }}% годовых</p>
+<p>Открытие — {{ draft.opened|date:"j E Y" }}</p>
+{% if draft.kind == 'fixed' %}
+<p>Окончание — {{ draft.maturity|date:"j E Y" }}</p>
+<p>Досрочная ставка — {% if draft.early == None %}неизвестна. Напоминание доступно, сравнение перехода пока невозможно.{% else %}{{ draft.early|floatformat:"-2" }}%{% endif %}</p>
+{% else %}<p>Для сравнения понадобится дата цели в профиле.</p>{% endif %}
+</section>
+<p>Сохранение добавит запись в учебный кабинет. Общие настройки не изменятся.</p>
+<form method="post" class="pair">{% csrf_token %}
+<input type="hidden" name="token" value="{{ token }}">
+<button name="action" value="save">Сохранить в кабинете</button>
+<button class="link" name="action" value="edit">Исправить</button>
+<button class="link" name="action" value="cancel">Отменить</button>
+</form>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "admin/change_list.html" %}
+{% block object-tools-items %}
+{% if perms.catalog.add_observation %}<li><a href="{% url 'admin:catalog_import' %}">Ввести текст</a></li><li><a href="{% url 'admin:catalog_document' %}">Загрузить документ ИИ 01</a></li>{% endif %}
+{% endblock %}

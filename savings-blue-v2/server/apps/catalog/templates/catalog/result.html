@@ -1,0 +1,36 @@
+{% extends "catalog/base.html" %}
+{% load units %}
+{% block title %}Расчёт по договору № {{ contract.pk }}{% endblock %}
+{% block content %}
+{% if ended %}<h1>Договор завершён</h1><p>Для нового расчёта выберите действующий договор.</p>
+{% elif error %}<h1>Договор № {{ contract.pk }}</h1>{% include "catalog/unavailable.html" %}
+{% else %}
+<section class="hero">
+<h1>Разница в доходе к {{ r.horizon|date:"j E Y" }} при переходе на «{{ product }}»</h1>
+<strong class="figure">{% if r.delta_kop < 0 %}−{% elif r.delta_kop > 0 %}+{% endif %}{{ r.delta_kop|magnitude|units|floatformat:"2g" }} ₽</strong>
+<p><strong>Доход {% if r.delta_kop < 0 %}ниже{% elif r.delta_kop > 0 %}выше{% else %}одинаковый{% endif %}. Списания нет.</strong></p>
+<p>Расчёт и переход {{ today|date:"j E Y" }} · Взнос {{ contract.principal_kop|units|floatformat:"2g" }} ₽. До налога, без комиссий.</p>
+</section>
+<div class="outcomes">
+<section><div><h2>{{ contract.get_kind_display }} № {{ contract.pk }}</h2>{{ contract.rate_bp|units|floatformat:"-2" }}% годовых <br>Без перехода</div>
+<p>Доход <strong>{{ r.keep_interest_kop|units|floatformat:"2g" }} ₽</strong></p>
+<p>Итого к {{ r.horizon|date:"j E" }} <strong>{{ keep|units|floatformat:"2g" }} ₽</strong></p></section>
+<section><div><h2>{{ product.bank }} · {{ product.name }}</h2>{{ version.rate_bp|units|floatformat:"-2" }}% годовых <br>{{ version.days|duration }}</div>
+<p>Итого доход при переходе <strong>{{ r.switch_interest_kop|units|floatformat:"2g" }} ₽</strong>
+{% if contract.maturity %}<small>{{ r.early_interest_kop|units|floatformat:"2g" }} ₽ при закрытии + {{ r.new_interest_kop|units|floatformat:"2g" }} ₽ на новом вкладе</small>{% endif %}</p>
+<p>Итого к {{ r.horizon|date:"j E" }} <strong>{{ switch|units|floatformat:"2g" }} ₽</strong></p></section>
+</div>
+{% if contract.maturity %}
+<p>При закрытии сегодня под {{ contract.early_rate_bp|units|floatformat:"-2" }}% выплачиваются проценты {{ r.early_interest_kop|units|floatformat:"2g" }} ₽. Потеря <strong>{{ case.lost_kop|units|floatformat:"2g" }} ₽</strong> уже учтена.</p>
+<p>Предполагаем, что вся сумма с пересчитанными процентами размещена в тот же день.</p>
+{% else %}<p>Доход по счёту считаем с завтрашнего дня при неизменных ставке и остатке.</p>{% endif %}
+{% if case.idle_days %}<p>После окончания нового вклада ещё {{ case.idle_days|duration }} без процентов.</p>{% endif %}
+<details><summary>Условия и формула расчёта</summary>
+<p>Новый вклад в рублях, без бонусов и комиссий. Выплата в конце срока. Проценты на сумму размещения по годовой ставке за {{ version.days|duration }} / 365 с округлением при выплате.</p>
+<p>Проценты при закрытии {{ r.early_interest_kop|units|floatformat:"2g" }} ₽ + доход нового вклада {{ r.new_interest_kop|units|floatformat:"2g" }} ₽ − доход без перехода {{ r.keep_interest_kop|units|floatformat:"2g" }} ₽.</p></details>
+{% if event %}<p>Событие от {{ event.created_at|date:"d.m.Y H:i:s" }}{% if event.version_id %} · архивная версия № {{ event.version_id }}{% endif %}.</p>{% endif %}
+{% include "catalog/version.html" %}
+{% endif %}
+<div class="pair spread"><a class="back" href="{{ card_url }}">{% if contract.maturity %}К моему вкладу{% else %}К моему счёту{% endif %}</a>
+<a class="back" href="{{ back }}">{% if event %}К уведомлению{% else %}К выбору предложения{% endif %}</a></div>
+{% endblock %}

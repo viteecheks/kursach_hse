@@ -1,0 +1,23 @@
+{% extends "catalog/base.html" %}
+{% load units %}
+{% block title %}Уведомления{% endblock %}
+{% block content %}
+<h1>Уведомления</h1>
+{% include "catalog/checks.html" %}
+<h2 class="feed-title">События</h2>
+<p class="muted">Сообщения доступны только здесь. Оценки в ленте относятся к дате события.</p>
+{% for n in notices %}
+<article id="event-{{ n.pk }}" tabindex="-1" aria-labelledby="heading-{{ n.pk }}">
+<small>{% if not n.read %}Новое · {% endif %}{{ n.created_at|date:"d.m.Y H:i" }} · {{ n.contract.get_kind_display }} № {{ n.contract_id }}</small>
+{% if n.kind == 'due' %}{% if n.horizon > today %}<h2 id="heading-{{ n.pk }}">Вклад заканчивается {{ n.horizon|date:"d.m.Y" }}</h2><p>Срок указан по данным учебного договора.</p>
+{% else %}<h2 id="heading-{{ n.pk }}">Указанный срок закончился {{ n.horizon|date:"d.m.Y" }}</h2><p>Продление в примере не подтверждено.</p>{% endif %}
+{% else %}<h2 id="heading-{{ n.pk }}">{{ n.get_kind_display }} · {{ n.version.decision.observation.product }}</h2>
+{% if n.kind == 'rate' %}<p>Ставка нового вклада изменилась с {{ n.previous_bp|units|floatformat:"-2" }}% до {{ n.version.rate_bp|units|floatformat:"-2" }}%. Условия вашего договора сохранены.</p>
+{% else %}<p>На момент проверки доход при переходе к {{ n.horizon|date:"d.m.Y" }} был выше на <strong>{{ n.delta_kop|units|floatformat:"2g" }} ₽</strong> после пересчёта процентов, до налога и без комиссий.</p>{% endif %}<small>Архив · Учебная версия № {{ n.version_id }}</small>{% endif %}
+<div class="pair">{% if not n.contract.active or n.contract.maturity and n.contract.maturity <= today or n.kind == 'due' and n.horizon <= today %}
+<a href="{% url 'add' %}">Добавить новый учебный договор</a>
+{% elif n.kind == "due" %}<a href="{% url 'due_choices' n.pk %}">Выбрать предложение для договора № {{ n.contract_id }}</a>
+{% else %}<a href="{% url 'event_card' n.pk %}" aria-describedby="heading-{{ n.pk }}">Обзор {% if n.contract.kind == "daily" %}счёта{% else %}вклада{% endif %} № {{ n.contract_id }}<span class="sr-only"> · {{ n.get_kind_display }} · {{ n.version.decision.observation.product }} · {{ n.created_at|date:"d.m.Y H:i:s" }}</span></a>{% endif %}
+{% if not n.read %}<form method="post" action="{% url 'mark_read' n.pk %}">{% csrf_token %}<button class="link" aria-describedby="heading-{{ n.pk }}">Отметить прочитанным</button></form>{% endif %}</div>
+</article>{% empty %}<p>Пока событий нет. Сообщения появятся здесь после фоновой проверки при включённых настройках.</p>{% endfor %}
+{% endblock %}

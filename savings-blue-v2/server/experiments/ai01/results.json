@@ -1,0 +1,2662 @@
+{
+  "dev": {
+    "rules": {
+      "counts": {
+        "product": [
+          4,
+          4
+        ],
+        "balance": [
+          4,
+          4
+        ],
+        "rate_bp": [
+          4,
+          4
+        ],
+        "bonus_bp": [
+          4,
+          4
+        ],
+        "days": [
+          4,
+          4
+        ],
+        "cap_kop": [
+          4,
+          4
+        ],
+        "new_only": [
+          4,
+          4
+        ],
+        "subscription": [
+          4,
+          4
+        ],
+        "no_topup": [
+          4,
+          4
+        ],
+        "no_withdrawal": [
+          4,
+          4
+        ],
+        "all": [
+          40,
+          40
+        ],
+        "present": [
+          18,
+          18
+        ],
+        "missing": [
+          22,
+          22
+        ],
+        "conflict": [
+          1,
+          1
+        ],
+        "documents": [
+          4,
+          4
+        ]
+      },
+      "errors": [],
+      "predictions": {
+        "d1": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1150,
+                  "line": 2,
+                  "quote": "Ставка 11,5%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 100,
+                  "line": 4,
+                  "quote": "Надбавка 1 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 90,
+                  "line": 3,
+                  "quote": "Срок 90 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "Только новым клиентам"
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "Пополнение запрещено"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "d2": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "daily",
+                  "line": 3,
+                  "quote": "На ежедневный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 800,
+                  "line": 2,
+                  "quote": "Базовая ставка 8%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 10000000,
+                  "line": 4,
+                  "quote": "Лимит 100 000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "* При подписке"
+                }
+              ]
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "d3": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 900,
+                  "line": 2,
+                  "quote": "Ставка 9%"
+                },
+                {
+                  "value": 1000,
+                  "line": 3,
+                  "quote": "Ставка 10%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 0,
+                  "line": 4,
+                  "quote": "Надбавка 0 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 30,
+                  "line": 5,
+                  "quote": "Срок 30 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "d4": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 2,
+                  "quote": "На минимальный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 3,
+                  "quote": "Снятие запрещено"
+                }
+              ]
+            }
+          },
+          "rejected": []
+        }
+      }
+    },
+    "dolphin": {
+      "counts": {
+        "product": [
+          4,
+          4
+        ],
+        "balance": [
+          4,
+          4
+        ],
+        "rate_bp": [
+          4,
+          4
+        ],
+        "bonus_bp": [
+          4,
+          4
+        ],
+        "days": [
+          4,
+          4
+        ],
+        "cap_kop": [
+          4,
+          4
+        ],
+        "new_only": [
+          4,
+          4
+        ],
+        "subscription": [
+          4,
+          4
+        ],
+        "no_topup": [
+          4,
+          4
+        ],
+        "no_withdrawal": [
+          4,
+          4
+        ],
+        "all": [
+          40,
+          40
+        ],
+        "present": [
+          18,
+          18
+        ],
+        "missing": [
+          22,
+          22
+        ],
+        "conflict": [
+          1,
+          1
+        ],
+        "documents": [
+          4,
+          4
+        ]
+      },
+      "errors": [],
+      "predictions": {
+        "d1": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1150,
+                  "line": 2,
+                  "quote": "Ставка 11,5%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 100,
+                  "line": 4,
+                  "quote": "Надбавка 1 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 90,
+                  "line": 3,
+                  "quote": "Срок 90 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "Только новым клиентам"
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "Пополнение запрещено"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "d2": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "daily",
+                  "line": 3,
+                  "quote": "На ежедневный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 800,
+                  "line": 2,
+                  "quote": "Базовая ставка 8%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 10000000,
+                  "line": 4,
+                  "quote": "Лимит 100 000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "* При подписке"
+                }
+              ]
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "d3": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 900,
+                  "line": 2,
+                  "quote": "Ставка 9%"
+                },
+                {
+                  "value": 1000,
+                  "line": 3,
+                  "quote": "Ставка 10%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 0,
+                  "line": 4,
+                  "quote": "Надбавка 0 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 30,
+                  "line": 5,
+                  "quote": "Срок 30 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "d4": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 2,
+                  "quote": "На минимальный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 3,
+                  "quote": "Снятие запрещено"
+                }
+              ]
+            }
+          },
+          "rejected": []
+        }
+      }
+    }
+  },
+  "check": {
+    "rules": {
+      "counts": {
+        "product": [
+          10,
+          10
+        ],
+        "balance": [
+          8,
+          10
+        ],
+        "rate_bp": [
+          8,
+          10
+        ],
+        "bonus_bp": [
+          9,
+          10
+        ],
+        "days": [
+          9,
+          10
+        ],
+        "cap_kop": [
+          9,
+          10
+        ],
+        "new_only": [
+          9,
+          10
+        ],
+        "subscription": [
+          9,
+          10
+        ],
+        "no_topup": [
+          9,
+          10
+        ],
+        "no_withdrawal": [
+          10,
+          10
+        ],
+        "all": [
+          90,
+          100
+        ],
+        "present": [
+          36,
+          46
+        ],
+        "missing": [
+          54,
+          54
+        ],
+        "conflict": [
+          5,
+          5
+        ],
+        "documents": [
+          5,
+          10
+        ]
+      },
+      "errors": [
+        [
+          "c3",
+          "rate_bp",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 1050,
+                "line": 3,
+                "quote": "Базовая доходность 10,5% годовых"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c3",
+          "days",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 365,
+                "line": 2,
+                "quote": "На 365 дней"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c3",
+          "no_topup",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 4,
+                "quote": "* Вносить дополнительные средства нельзя"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c4",
+          "balance",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": "daily",
+                "line": 2,
+                "quote": "Проценты на ежедневный остаток"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c6",
+          "cap_kop",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 7500000,
+                "line": 5,
+                "quote": "Не более 75 000 рублей"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c6",
+          "new_only",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 6,
+                "quote": "* Лишь для новых клиентов"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c8",
+          "rate_bp",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 600,
+                "line": 2,
+                "quote": "Годовая ставка 6%"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c8",
+          "bonus_bp",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 125,
+                "line": 3,
+                "quote": "Бонус +1,25 п.п."
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c8",
+          "subscription",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 4,
+                "quote": "* Нужна активная подписка"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c10",
+          "balance",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": "minimum",
+                "line": 3,
+                "quote": "* Проценты на наименьший за месяц остаток"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ]
+      ],
+      "predictions": {
+        "c1": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1225,
+                  "line": 3,
+                  "quote": "Ставка 12,25% годовых"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 75,
+                  "line": 5,
+                  "quote": "Надбавка 0,75 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 180,
+                  "line": 4,
+                  "quote": "Срок 180 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "* Только новым клиентам"
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 7,
+                  "quote": "Пополнение запрещено"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c2": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 3,
+                  "quote": "На минимальный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 700,
+                  "line": 2,
+                  "quote": "Базовая ставка 7%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 200,
+                  "line": 5,
+                  "quote": "Надбавка 2 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 50000000,
+                  "line": 4,
+                  "quote": "Лимит 500 000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "* При подписке"
+                }
+              ]
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c3": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c4": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счет"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 0,
+                  "line": 3,
+                  "quote": "Ставка 0%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c5": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 800,
+                  "line": 2,
+                  "quote": "Ставка 8%"
+                },
+                {
+                  "value": 850,
+                  "line": 3,
+                  "quote": "* Ставка 8,5%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 0,
+                  "line": 5,
+                  "quote": "Надбавка 0 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 60,
+                  "line": 4,
+                  "quote": "Срок 60 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c6": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 3,
+                  "quote": "На минимальный остаток"
+                },
+                {
+                  "value": "daily",
+                  "line": 4,
+                  "quote": "* На ежедневный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 975,
+                  "line": 2,
+                  "quote": "Ставка 9,75%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c7": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 120,
+                  "line": 2,
+                  "quote": "Срок 120 дней"
+                },
+                {
+                  "value": 150,
+                  "line": 3,
+                  "quote": "* Срок 150 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "Пополнение запрещено"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 4,
+                  "quote": "Снятие запрещено"
+                }
+              ]
+            }
+          },
+          "rejected": []
+        },
+        "c8": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "daily",
+                  "line": 5,
+                  "quote": "На ежедневный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 25000000,
+                  "line": 6,
+                  "quote": "Лимит 250000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c9": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1000,
+                  "line": 3,
+                  "quote": "Ставка 10%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 100,
+                  "line": 5,
+                  "quote": "Надбавка 1 п.п."
+                },
+                {
+                  "value": 200,
+                  "line": 6,
+                  "quote": "* Надбавка 2 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 45,
+                  "line": 2,
+                  "quote": "Срок 45 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 7,
+                  "quote": "Только новым клиентам"
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c10": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 4000000,
+                  "line": 4,
+                  "quote": "Лимит 40 000 руб."
+                },
+                {
+                  "value": 5000000,
+                  "line": 5,
+                  "quote": "* Лимит 50 000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        }
+      }
+    },
+    "dolphin": {
+      "counts": {
+        "product": [
+          10,
+          10
+        ],
+        "balance": [
+          9,
+          10
+        ],
+        "rate_bp": [
+          10,
+          10
+        ],
+        "bonus_bp": [
+          8,
+          10
+        ],
+        "days": [
+          10,
+          10
+        ],
+        "cap_kop": [
+          9,
+          10
+        ],
+        "new_only": [
+          8,
+          10
+        ],
+        "subscription": [
+          10,
+          10
+        ],
+        "no_topup": [
+          9,
+          10
+        ],
+        "no_withdrawal": [
+          10,
+          10
+        ],
+        "all": [
+          93,
+          100
+        ],
+        "present": [
+          39,
+          46
+        ],
+        "missing": [
+          54,
+          54
+        ],
+        "conflict": [
+          3,
+          5
+        ],
+        "documents": [
+          6,
+          10
+        ]
+      },
+      "errors": [
+        [
+          "c1",
+          "bonus_bp",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 75,
+                "line": 5,
+                "quote": "Надбавка 0,75 п.п."
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c1",
+          "new_only",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 6,
+                "quote": "* Только новым клиентам"
+              }
+            ]
+          },
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 5,
+                "quote": "Надбавка 0,75 п.п."
+              }
+            ]
+          }
+        ],
+        [
+          "c1",
+          "no_topup",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 7,
+                "quote": "Пополнение запрещено"
+              }
+            ]
+          },
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 6,
+                "quote": "* Только новым клиентам"
+              }
+            ]
+          }
+        ],
+        [
+          "c4",
+          "balance",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": "daily",
+                "line": 2,
+                "quote": "Проценты на ежедневный остаток"
+              }
+            ]
+          },
+          {
+            "status": "missing",
+            "evidence": []
+          }
+        ],
+        [
+          "c9",
+          "bonus_bp",
+          {
+            "status": "conflict",
+            "evidence": [
+              {
+                "value": 100,
+                "line": 5,
+                "quote": "Надбавка 1 п.п."
+              },
+              {
+                "value": 200,
+                "line": 6,
+                "quote": "* Надбавка 2 п.п."
+              }
+            ]
+          },
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 100,
+                "line": 5,
+                "quote": "Надбавка 1 п.п."
+              }
+            ]
+          }
+        ],
+        [
+          "c9",
+          "new_only",
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 7,
+                "quote": "Только новым клиентам"
+              }
+            ]
+          },
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": true,
+                "line": 6,
+                "quote": "* Надбавка 2 п.п."
+              }
+            ]
+          }
+        ],
+        [
+          "c10",
+          "cap_kop",
+          {
+            "status": "conflict",
+            "evidence": [
+              {
+                "value": 4000000,
+                "line": 4,
+                "quote": "Лимит 40 000 руб."
+              },
+              {
+                "value": 5000000,
+                "line": 5,
+                "quote": "* Лимит 50 000 руб."
+              }
+            ]
+          },
+          {
+            "status": "found",
+            "evidence": [
+              {
+                "value": 4000000,
+                "line": 4,
+                "quote": "Лимит 40 000 руб."
+              }
+            ]
+          }
+        ]
+      ],
+      "predictions": {
+        "c1": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1225,
+                  "line": 3,
+                  "quote": "Ставка 12,25% годовых"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 180,
+                  "line": 4,
+                  "quote": "Срок 180 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "Надбавка 0,75 п.п."
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "* Только новым клиентам"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": [
+            [
+              2,
+              "bonus_bp",
+              "number/unit"
+            ]
+          ]
+        },
+        "c2": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 3,
+                  "quote": "На минимальный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 700,
+                  "line": 2,
+                  "quote": "Базовая ставка 7%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 200,
+                  "line": 5,
+                  "quote": "Надбавка 2 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 50000000,
+                  "line": 4,
+                  "quote": "Лимит 500 000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "* При подписке"
+                }
+              ]
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c3": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1050,
+                  "line": 3,
+                  "quote": "Базовая доходность 10,5% годовых"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 365,
+                  "line": 2,
+                  "quote": "На 365 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 4,
+                  "quote": "* Вносить дополнительные средства нельзя"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c4": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счет"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 0,
+                  "line": 3,
+                  "quote": "Ставка 0%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": [
+            [
+              2,
+              "bonus_bp",
+              "number/unit"
+            ],
+            [
+              5,
+              "bonus_bp",
+              "number/unit"
+            ]
+          ]
+        },
+        "c5": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 800,
+                  "line": 2,
+                  "quote": "Ставка 8%"
+                },
+                {
+                  "value": 850,
+                  "line": 3,
+                  "quote": "* Ставка 8,5%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 0,
+                  "line": 5,
+                  "quote": "Надбавка 0 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 60,
+                  "line": 4,
+                  "quote": "Срок 60 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c6": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 3,
+                  "quote": "На минимальный остаток"
+                },
+                {
+                  "value": "daily",
+                  "line": 4,
+                  "quote": "* На ежедневный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 975,
+                  "line": 2,
+                  "quote": "Ставка 9,75%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 7500000,
+                  "line": 5,
+                  "quote": "Не более 75 000 рублей"
+                }
+              ]
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "* Лишь для новых клиентов"
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c7": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "conflict",
+              "evidence": [
+                {
+                  "value": 120,
+                  "line": 2,
+                  "quote": "Срок 120 дней"
+                },
+                {
+                  "value": 150,
+                  "line": 3,
+                  "quote": "* Срок 150 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 5,
+                  "quote": "Пополнение запрещено"
+                }
+              ]
+            },
+            "no_withdrawal": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 4,
+                  "quote": "Снятие запрещено"
+                }
+              ]
+            }
+          },
+          "rejected": []
+        },
+        "c8": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "daily",
+                  "line": 5,
+                  "quote": "На ежедневный остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 600,
+                  "line": 2,
+                  "quote": "Годовая ставка 6%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 125,
+                  "line": 3,
+                  "quote": "Бонус +1,25 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 25000000,
+                  "line": 6,
+                  "quote": "Лимит 250000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 4,
+                  "quote": "* Нужна активная подписка"
+                }
+              ]
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": []
+        },
+        "c9": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "deposit",
+                  "line": 1,
+                  "quote": "Вклад"
+                }
+              ]
+            },
+            "balance": {
+              "status": "missing",
+              "evidence": []
+            },
+            "rate_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 1000,
+                  "line": 3,
+                  "quote": "Ставка 10%"
+                }
+              ]
+            },
+            "bonus_bp": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 100,
+                  "line": 5,
+                  "quote": "Надбавка 1 п.п."
+                }
+              ]
+            },
+            "days": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 45,
+                  "line": 2,
+                  "quote": "Срок 45 дней"
+                }
+              ]
+            },
+            "cap_kop": {
+              "status": "missing",
+              "evidence": []
+            },
+            "new_only": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": true,
+                  "line": 6,
+                  "quote": "* Надбавка 2 п.п."
+                }
+              ]
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": [
+            [
+              4,
+              "bonus_bp",
+              "number/unit"
+            ]
+          ]
+        },
+        "c10": {
+          "candidate": {
+            "product": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "savings",
+                  "line": 1,
+                  "quote": "Накопительный счёт"
+                }
+              ]
+            },
+            "balance": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": "minimum",
+                  "line": 3,
+                  "quote": "* Проценты на наименьший за месяц остаток"
+                }
+              ]
+            },
+            "rate_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "bonus_bp": {
+              "status": "missing",
+              "evidence": []
+            },
+            "days": {
+              "status": "missing",
+              "evidence": []
+            },
+            "cap_kop": {
+              "status": "found",
+              "evidence": [
+                {
+                  "value": 4000000,
+                  "line": 4,
+                  "quote": "Лимит 40 000 руб."
+                }
+              ]
+            },
+            "new_only": {
+              "status": "missing",
+              "evidence": []
+            },
+            "subscription": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_topup": {
+              "status": "missing",
+              "evidence": []
+            },
+            "no_withdrawal": {
+              "status": "missing",
+              "evidence": []
+            }
+          },
+          "rejected": [
+            [
+              2,
+              "bonus_bp",
+              "number/unit"
+            ],
+            [
+              5,
+              "bonus_bp",
+              "number/unit"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

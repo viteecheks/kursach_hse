@@ -1,0 +1,53 @@
+{% extends "catalog/base.html" %}
+{% load units %}
+{% block title %}{{ contract.get_kind_display }} № {{ contract.pk }}{% endblock %}
+{% block content %}
+<div class="pair spread heading"><h1>{{ contract.get_kind_display }} № {{ contract.pk }} · {{ contract.rate_bp|units|floatformat:"-2" }}% годовых</h1><span>Расчёт на {{ today|date:"j E Y" }}</span></div>
+{% if event %}<p>Событие {{ event.created_at|date:"d.m.Y H:i" }}{% if event.version_id %} · версия № {{ event.version_id }}{% endif %}</p>{% endif %}
+{% if ended %}<p>Договор завершён. Новых напоминаний по нему не будет.</p>
+{% else %}
+
+{% if r %}
+<section class="hero balance">
+<div>
+<h2>Без перехода к {{ r.horizon|date:"j E Y" }}</h2>
+<strong class="figure">{{ keep|units|floatformat:"2g" }} ₽</strong>
+<div class="metrics">
+<div>Взнос <strong>{{ contract.principal_kop|units|floatformat:"2g" }} ₽</strong></div>
+<div>Доход{% if not left %} с завтрашнего дня{% endif %} <strong class="interest">{{ r.keep_interest_kop|units|floatformat:"2g" }} ₽</strong></div>
+</div>
+<p>До налога, без комиссий</p>
+{% if not left %}<p>При постоянном остатке и неизменной ставке</p>{% endif %}
+</div>
+{% if left %}<div class="term">
+<div class="clock" style="--elapsed:{% widthratio elapsed days 100 %}%">
+<span>До окончания <strong>{{ left|duration }}</strong></span>
+</div>
+<progress aria-label="Прошедшая часть срока" max="{{ days }}" value="{{ elapsed }}"></progress>
+<span>Прошло {{ elapsed }} из {{ days }}</span>
+</div>{% endif %}
+</section>
+{% endif %}
+<details><summary>Сверить договор № {{ contract.pk }}</summary>
+<p>С {{ contract.opened|date:"d.m.Y" }} · {{ contract.principal_kop|units|floatformat:"2g" }} ₽{% if contract.maturity %} · до {{ contract.maturity|date:"d.m.Y" }}. Досрочная ставка {% if contract.early_rate_bp == None %}неизвестна{% else %}{{ contract.early_rate_bp|units|floatformat:"-2" }}%{% endif %}{% endif %}</p></details>
+<div class="decision{% if left %} fixed{% endif %}"><div>
+{% if left and error %}<p>До окончания — {{ left|duration }}</p>{% endif %}
+{% if error %}{% include "catalog/unavailable.html" %}
+{% else %}
+<section class="offer">
+<h2>Доход при переходе {% if not r.delta_kop %}не изменится{% else %}на {{ r.delta_kop|magnitude|units|floatformat:"2g" }} ₽ {% if r.delta_kop < 0 %}меньше{% else %}больше{% endif %}{% endif %}</h2>
+<p>{{ product }} · новый вклад под {{ version.rate_bp|units|floatformat:"-2" }}% на {{ version.days|duration }}. </p>
+{% if left %}<p>При закрытии сегодня проценты составят {{ r.early_interest_kop|units|floatformat:"2g" }} ₽. Потеря уже учтена.</p>{% endif %}
+<a class="button" href="{{ result_url }}">Посмотреть расчёт</a>
+</section>
+{% include "catalog/version.html" %}
+{% endif %}
+</div>
+{% if left %}<aside><h2>Календарь вклада</h2>
+<p><strong>{{ today|date:"j E" }}</strong> · расчёт на сегодня</p>
+<p><strong>{{ contract.maturity|date:"j E Y" }}</strong> · окончание договора</p>
+<p>Напоминания в кабинете {% if profile.reminders %}включены. Проверка за 1–14 дней до окончания{% else %}выключены{% endif %}. <a href="{% url 'profile' %}">Настройки всех вкладов</a></p></aside>{% endif %}
+</div>
+{% endif %}
+<a class="back" href="{{ back }}">{% if event %}К уведомлению{% else %}К выбору предложения{% endif %}</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+ "d1":{"deposit":[1],"rate_bp":[2,1150],"days":[3,90],"bonus_bp":[4,100],"new_only":[5],"no_topup":[6]},
+ "d2":{"savings":[1],"rate_bp":[2,800],"daily":[3],"cap_kop":[4,10000000],"subscription":[5]},
+ "d3":{"deposit":[1],"rate_bp":[[2,900],[3,1000]],"bonus_bp":[4,0],"days":[5,30]},
+ "d4":{"savings":[1],"minimum":[2],"no_withdrawal":[3]},
+ "c1":{"deposit":[1],"rate_bp":[3,1225],"days":[4,180],"bonus_bp":[5,75],"new_only":[6],"no_topup":[7]},
+ "c2":{"savings":[1],"rate_bp":[2,700],"minimum":[3],"cap_kop":[4,50000000],"bonus_bp":[5,200],"subscription":[6]},
+ "c3":{"deposit":[1],"days":[2,365],"rate_bp":[3,1050],"no_topup":[4]},
+ "c4":{"savings":[1],"daily":[2],"rate_bp":[3,0]},
+ "c5":{"deposit":[1],"rate_bp":[[2,800],[3,850]],"days":[4,60],"bonus_bp":[5,0]},
+ "c6":{"savings":[1],"rate_bp":[2,975],"minimum":[3],"daily":[4],"cap_kop":[5,7500000],"new_only":[6]},
+ "c7":{"deposit":[1],"days":[[2,120],[3,150]],"no_withdrawal":[4],"no_topup":[5]},
+ "c8":{"savings":[1],"rate_bp":[2,600],"bonus_bp":[3,125],"subscription":[4],"daily":[5],"cap_kop":[6,25000000]},
+ "c9":{"deposit":[1],"days":[2,45],"rate_bp":[3,1000],"bonus_bp":[[5,100],[6,200]],"new_only":[7]},
+ "c10":{"savings":[1],"minimum":[3],"cap_kop":[[4,4000000],[5,5000000]]}
+}

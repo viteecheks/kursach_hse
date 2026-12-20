@@ -1,0 +1,6 @@
+{% if not item %}Нет ответа{% elif item.status == "missing" %}Не найдено{% else %}
+{% if item.status == "conflict" %}<strong>Противоречие</strong>{% endif %}
+{% for e in item.evidence %}
+<div><strong>{% if e.value == "deposit" %}Вклад{% elif e.value == "savings" %}Накопительный счёт{% elif e.value == "daily" %}Ежедневный{% elif e.value == "minimum" %}Минимальный{% elif e.value is True %}Да{% else %}{{ e.value }}{% endif %}</strong> · строка {{ e.line }}<br>«{{ e.quote }}»</div>
+{% endfor %}
+{% endif %}

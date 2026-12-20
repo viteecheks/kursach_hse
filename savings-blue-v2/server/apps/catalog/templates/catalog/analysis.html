@@ -1,0 +1,29 @@
+<section class="extraction">
+<style>
+.extraction{max-width:100%;overflow-wrap:anywhere}
+.extraction table{width:100%;table-layout:fixed}
+.extraction td,.extraction th{vertical-align:top;white-space:normal}
+.extraction .diff{border-left:4px solid var(--link-fg)}
+.extraction li{white-space:pre-wrap;list-style:decimal}
+.extraction .fingerprint{font-family:monospace;user-select:all}
+@media(max-width:700px){.extraction table,.extraction tbody,.extraction tr,.extraction td,.extraction th{display:block;width:auto}.extraction thead{display:none}.extraction td:before{content:attr(data-label);display:block;font-weight:bold}}
+</style>
+<h2>Проверка документа · ИИ 01</h2>
+<p>{% if ai.reply %}{% if ai.reply.origin|slice:":7" == "Dolphin" %}Повтор ранее сохранённого ответа{% else %}Результат из файла{% endif %} · {{ ai.reply.origin }}.{% else %}<strong>Ответа модели нет.</strong> Доступен только разбор правилами.{% endif %} При этой загрузке модель не запускалась.</p>
+<p>Продукт и период указаны при загрузке. Условия действуют с {{ original.terms.effective }} до {{ original.terms.until }}, не включая последний день.</p>
+<h3>Исходные строки</h3>
+<ol>{% for line in ai.lines %}<li>{{ line }}</li>{% endfor %}</ol>
+<p>SHA-256 документа для импорта результата<br><span class="fingerprint">{{ ai.document_sha256 }}</span></p>
+{% if not ai.reply and perms.catalog.add_observation %}<p><a href="{% url 'admin:catalog_document' %}">Загрузить тот же документ с JSON результата как новую редакцию</a></p>{% endif %}
+{% if ai.issues %}<h3>Публикация заблокирована</h3>
+{% for message in ai.issues %}<p>{{ message }}</p>{% endfor %}{% endif %}
+{% for line,key,reason in ai.rejected %}<p>Правила отклонили строку {{ line }} · {{ key }} · {{ reason }}</p>{% endfor %}
+{% for line,key,reason in ai.reply.rejected %}<p>Модель предложила неподходящую строку {{ line }} · {{ key }} · {{ reason }}</p>{% endfor %}
+<table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Правила</th><th scope="col">Модель</th></tr></thead>
+<tbody>{% for row in rows %}
+<tr {% if row.different %}class="diff"{% endif %}><th scope="row">{{ row.title }}{% if row.different %}<br>Расхождение{% endif %}</th>
+<td data-label="Правила">{% include "catalog/field.html" with item=row.rules %}</td>
+<td data-label="Модель">{% include "catalog/field.html" with item=row.model %}</td></tr>
+{% endfor %}</tbody></table>
+</section>

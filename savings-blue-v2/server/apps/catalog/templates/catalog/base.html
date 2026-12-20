@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Сбережения{% endblock %} · Учебный пример</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'catalog/site.css' %}">
+{% if user.is_authenticated %}<script defer src="{% static 'catalog/history.js' %}"></script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header><div><strong>Сбережения</strong><small>Учебный пример</small>
+{% if user.is_authenticated %}<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="link">Выйти</button></form>{% endif %}</div>
+{% if user.is_authenticated %}
+{% with route=request.resolver_match.url_name %}
+<nav aria-label="Разделы">
+<a href="{% url 'savings' %}" {% if route == "savings" or route == "add" %}aria-current="page"{% endif %}>Мои сбережения</a>
+<a href="{% url 'choose_pair' %}" {% if route == "choose_pair" or route == "pair_card" or route == "pair_result" %}aria-current="page"{% endif %}>Выбор пары</a>
+<a href="/" {% if route == "index" or route == "compare" %}aria-current="page"{% endif %}>Все сравнения</a>
+<a href="{% url 'inbox' %}" {% if route == "inbox" or event %}aria-current="page"{% endif %}>Уведомления{% if unread %} ({{ unread }}){% endif %}</a>
+<a href="{% url 'profile' %}" {% if route == "profile" %}aria-current="page"{% endif %}>Профиль</a>
+</nav>{% endwith %}{% endif %}</header>
+<main id="content" tabindex="-1">
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer>Учебный расчёт по вашим параметрам. Используйте вымышленные данные. Сервис не открывает вклады и не переводит деньги.
+{% if user.is_staff %}<p><a href="{% url 'admin:catalog_observation_changelist' %}">Редакции тарифов</a></p>{% endif %}</footer>
+</body></html>
