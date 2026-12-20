@@ -1,0 +1,86 @@
+{
+ "document_sha256": "ddae046a5f669ee41b38b035d15bd87663cbfc09aa41088b123d1ad1784a30ae",
+ "candidate": {
+  "product": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": "savings",
+     "line": 1,
+     "quote": "Накопительный счёт"
+    }
+   ]
+  },
+  "balance": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": "daily",
+     "line": 2,
+     "quote": "База за каждый день"
+    }
+   ]
+  },
+  "rate_bp": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": 935,
+     "line": 5,
+     "quote": "Доходность 9,35% в год"
+    }
+   ]
+  },
+  "bonus_bp": {
+   "status": "conflict",
+   "evidence": [
+    {
+     "value": 150,
+     "line": 3,
+     "quote": "Доплата 1,50 п.п."
+    },
+    {
+     "value": 175,
+     "line": 6,
+     "quote": "* Доплата 1,75 п.п."
+    }
+   ]
+  },
+  "days": {
+   "status": "missing",
+   "evidence": []
+  },
+  "cap_kop": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": 9100000,
+     "line": 4,
+     "quote": "Потолок 91 000 рублей"
+    }
+   ]
+  },
+  "new_only": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": true,
+     "line": 7,
+     "quote": "* Только при первом обращении"
+    }
+   ]
+  },
+  "subscription": {
+   "status": "missing",
+   "evidence": []
+  },
+  "no_topup": {
+   "status": "missing",
+   "evidence": []
+  },
+  "no_withdrawal": {
+   "status": "missing",
+   "evidence": []
+  }
+ }
+}

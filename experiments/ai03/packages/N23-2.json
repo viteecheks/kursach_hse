@@ -1,0 +1,534 @@
+{
+ "schema": "ai03.review/1.0",
+ "id": "N23-2",
+ "synthetic": true,
+ "review_required": true,
+ "publishable": false,
+ "source": {
+  "sha256": "e9080de33ea83cb728ae997084a0ee5128537824fe199ba0fe858e88d7cd376a",
+  "file": "pdf/N23-2.pdf",
+  "pages": 2,
+  "ocr": "Vision ru-RU accurate",
+  "parser": "ai03/1"
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    322,
+    158,
+    616,
+    203
+   ],
+   "layer": "Вклад",
+   "vision": "Вклад",
+   "confidence": 0.5,
+   "proposed": "Вклад",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "deposit",
+    "vision": "deposit",
+    "proposed": "deposit"
+   }
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    322,
+    206,
+    616,
+    251
+   ],
+   "layer": "Ставка 99%",
+   "vision": "Базовая ставка 7,59%",
+   "confidence": 0.5,
+   "proposed": "Базовая ставка 7,59%",
+   "origin": "vision",
+   "errors": [
+    "different_text"
+   ],
+   "labels": {
+    "layer": "rate_bp",
+    "vision": "rate_bp",
+    "proposed": "rate_bp"
+   }
+  },
+  {
+   "page": 1,
+   "row": 3,
+   "box": [
+    322,
+    254,
+    616,
+    299
+   ],
+   "layer": "Срок 121 дней",
+   "vision": "Срок 121 дней",
+   "confidence": 0.5,
+   "proposed": "Срок 121 дней",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "days",
+    "vision": "days",
+    "proposed": "days"
+   }
+  },
+  {
+   "page": 1,
+   "row": 4,
+   "box": [
+    322,
+    302,
+    616,
+    347
+   ],
+   "layer": "Бонус 1,00 п.п.",
+   "vision": "Бонус 1,00 г.п.",
+   "confidence": 0.5,
+   "proposed": "Бонус 1,00 п.п.",
+   "origin": "layer",
+   "errors": [
+    "different_text",
+    "ocr_unit_unreadable"
+   ],
+   "labels": {
+    "layer": "bonus_bp",
+    "vision": "ignore",
+    "proposed": "bonus_bp"
+   }
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    24,
+    158,
+    318,
+    203
+   ],
+   "layer": "* Пополнение запрещено",
+   "vision": "* Пополнение запрещено",
+   "confidence": 0.5,
+   "proposed": "* Пополнение запрещено",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "no_topup",
+    "vision": "no_topup",
+    "proposed": "no_topup"
+   }
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    24,
+    206,
+    318,
+    251
+   ],
+   "layer": "* При подписке",
+   "vision": "* При подписке",
+   "confidence": 1,
+   "proposed": "* При подписке",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "subscription",
+    "vision": "subscription",
+    "proposed": "subscription"
+   }
+  },
+  {
+   "page": 2,
+   "row": 3,
+   "box": [
+    24,
+    254,
+    318,
+    299
+   ],
+   "layer": "* Надбавка 1,25 п.п.",
+   "vision": "* Надбавка 1,25 п.п.",
+   "confidence": 0.5,
+   "proposed": "* Надбавка 1,25 п.п.",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "bonus_bp",
+    "vision": "bonus_bp",
+    "proposed": "bonus_bp"
+   }
+  },
+  {
+   "page": 2,
+   "row": 4,
+   "box": [
+    24,
+    302,
+    318,
+    347
+   ],
+   "layer": "* До 29% с учётом акций",
+   "vision": "* До 29% с учётом акций",
+   "confidence": 0.5,
+   "proposed": "* До 29% с учётом акций",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "ignore",
+    "vision": "ignore",
+    "proposed": "ignore"
+   }
+  }
+ ],
+ "fields": {
+  "product": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    }
+   }
+  },
+  "balance": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  },
+  "rate_bp": {
+   "state": "conflict",
+   "reasons": [
+    "different_text",
+    "source_values_differ"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 9900,
+       "line": 2,
+       "quote": "Ставка 99%"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 759,
+       "line": 2,
+       "quote": "Базовая ставка 7,59%"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 759,
+       "line": 2,
+       "quote": "Базовая ставка 7,59%"
+      }
+     ]
+    }
+   }
+  },
+  "bonus_bp": {
+   "state": "conflict",
+   "reasons": [
+    "different_text",
+    "ocr_unit_unreadable",
+    "multiple_values"
+   ],
+   "methods": {
+    "layer": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Бонус 1,00 п.п."
+      },
+      {
+       "value": 125,
+       "line": 7,
+       "quote": "* Надбавка 1,25 п.п."
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 7,
+       "quote": "* Надбавка 1,25 п.п."
+      }
+     ]
+    },
+    "proposed": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Бонус 1,00 п.п."
+      },
+      {
+       "value": 125,
+       "line": 7,
+       "quote": "* Надбавка 1,25 п.п."
+      }
+     ]
+    }
+   }
+  },
+  "days": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 121,
+       "line": 3,
+       "quote": "Срок 121 дней"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 121,
+       "line": 3,
+       "quote": "Срок 121 дней"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 121,
+       "line": 3,
+       "quote": "Срок 121 дней"
+      }
+     ]
+    }
+   }
+  },
+  "cap_kop": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  },
+  "new_only": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  },
+  "subscription": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    }
+   }
+  },
+  "no_topup": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    }
+   }
+  },
+  "no_withdrawal": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  }
+ },
+ "errors": [
+  {
+   "method": "layer",
+   "line": 8,
+   "reason": "not_classified"
+  },
+  {
+   "method": "vision",
+   "line": 4,
+   "reason": "not_classified"
+  },
+  {
+   "method": "vision",
+   "line": 8,
+   "reason": "not_classified"
+  },
+  {
+   "method": "proposed",
+   "line": 8,
+   "reason": "not_classified"
+  }
+ ]
+}

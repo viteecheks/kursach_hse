@@ -1,0 +1,122 @@
+{
+ "N11-1": [
+  "dev",
+  "card",
+  "scan"
+ ],
+ "N11-2": [
+  "dev",
+  "card",
+  "scan"
+ ],
+ "N12-1": [
+  "dev",
+  "card",
+  "raster"
+ ],
+ "N12-2": [
+  "dev",
+  "card",
+  "raster"
+ ],
+ "N13-1": [
+  "dev",
+  "card",
+  "damaged"
+ ],
+ "N13-2": [
+  "dev",
+  "card",
+  "damaged"
+ ],
+ "N14-1": [
+  "dev",
+  "card",
+  "mixed"
+ ],
+ "N14-2": [
+  "dev",
+  "card",
+  "mixed"
+ ],
+ "N21-1": [
+  "check",
+  "mirror",
+  "scan"
+ ],
+ "N21-2": [
+  "check",
+  "mirror",
+  "scan"
+ ],
+ "N22-1": [
+  "check",
+  "mirror",
+  "raster"
+ ],
+ "N22-2": [
+  "check",
+  "mirror",
+  "raster"
+ ],
+ "N23-1": [
+  "check",
+  "mirror",
+  "damaged"
+ ],
+ "N23-2": [
+  "check",
+  "mirror",
+  "damaged"
+ ],
+ "N24-1": [
+  "check",
+  "mirror",
+  "mixed"
+ ],
+ "N24-2": [
+  "check",
+  "mirror",
+  "mixed"
+ ],
+ "N31-1": [
+  "check",
+  "ledger",
+  "scan"
+ ],
+ "N31-2": [
+  "check",
+  "ledger",
+  "scan"
+ ],
+ "N32-1": [
+  "check",
+  "ledger",
+  "raster"
+ ],
+ "N32-2": [
+  "check",
+  "ledger",
+  "raster"
+ ],
+ "N33-1": [
+  "check",
+  "ledger",
+  "damaged"
+ ],
+ "N33-2": [
+  "check",
+  "ledger",
+  "damaged"
+ ],
+ "N34-1": [
+  "check",
+  "ledger",
+  "mixed"
+ ],
+ "N34-2": [
+  "check",
+  "ledger",
+  "mixed"
+ ]
+}

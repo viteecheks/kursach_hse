@@ -1,0 +1,523 @@
+{
+ "schema": "ai03.review/1.0",
+ "id": "T159",
+ "synthetic": true,
+ "review_required": true,
+ "publishable": false,
+ "source": {
+  "sha256": "eba4d4d96e367702d5c3bdae3a0cba65bb2c7b2889fffe923105c6be9bc09625",
+  "file": "../ai02/pdf/T159.pdf",
+  "pages": 2,
+  "ocr": "Vision ru-RU accurate",
+  "parser": "ai03/1"
+ },
+ "rows": [
+  {
+   "page": 1,
+   "row": 1,
+   "box": [
+    300,
+    180.0,
+    569,
+    225.0
+   ],
+   "layer": "Накопительный счёт",
+   "vision": "Накопительный счёт",
+   "confidence": 0.5,
+   "proposed": "Накопительный счёт",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "savings",
+    "vision": "savings",
+    "proposed": "savings"
+   }
+  },
+  {
+   "page": 1,
+   "row": 2,
+   "box": [
+    300,
+    226.0,
+    569,
+    271.0
+   ],
+   "layer": "До 82 000 руб.",
+   "vision": "До 82 000 руб.",
+   "confidence": 0.5,
+   "proposed": "До 82 000 руб.",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "cap_kop",
+    "vision": "cap_kop",
+    "proposed": "cap_kop"
+   }
+  },
+  {
+   "page": 1,
+   "row": 3,
+   "box": [
+    300,
+    272.0,
+    569,
+    317.0
+   ],
+   "layer": "Годовая ставка 8,35%",
+   "vision": "Годовая ставка 8,35%",
+   "confidence": 1,
+   "proposed": "Годовая ставка 8,35%",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "rate_bp",
+    "vision": "rate_bp",
+    "proposed": "rate_bp"
+   }
+  },
+  {
+   "page": 1,
+   "row": 4,
+   "box": [
+    300,
+    318.0,
+    569,
+    363.0
+   ],
+   "layer": "Проценты на ежедневный остаток",
+   "vision": "Проценты на ежедневный остаток",
+   "confidence": 0.5,
+   "proposed": "Проценты на ежедневный остаток",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "daily",
+    "vision": "daily",
+    "proposed": "daily"
+   }
+  },
+  {
+   "page": 1,
+   "row": 5,
+   "box": [
+    300,
+    364.0,
+    569,
+    409.0
+   ],
+   "layer": "Повышение на 1,50 п.п.",
+   "vision": "Повышение на 1,50 п.п.",
+   "confidence": 0.5,
+   "proposed": "Повышение на 1,50 п.п.",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "bonus_bp",
+    "vision": "bonus_bp",
+    "proposed": "bonus_bp"
+   }
+  },
+  {
+   "page": 2,
+   "row": 1,
+   "box": [
+    30,
+    180.0,
+    299,
+    225.0
+   ],
+   "layer": "",
+   "vision": "* Только для новых клиентов",
+   "confidence": 0.5,
+   "proposed": "* Только для новых клиентов",
+   "origin": "vision",
+   "errors": [
+    "empty_layer"
+   ],
+   "labels": {
+    "layer": "ignore",
+    "vision": "new_only",
+    "proposed": "new_only"
+   }
+  },
+  {
+   "page": 2,
+   "row": 2,
+   "box": [
+    30,
+    226.0,
+    299,
+    271.0
+   ],
+   "layer": "* Повышение на 1,75 п.п.",
+   "vision": "* Повышение на 1,75 п.п.",
+   "confidence": 0.5,
+   "proposed": "* Повышение на 1,75 п.п.",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "bonus_bp",
+    "vision": "bonus_bp",
+    "proposed": "bonus_bp"
+   }
+  },
+  {
+   "page": 2,
+   "row": 3,
+   "box": [
+    30,
+    272.0,
+    299,
+    317.0
+   ],
+   "layer": "* До 22% с учётом акций",
+   "vision": "* До 22% с учётом акций",
+   "confidence": 0.5,
+   "proposed": "* До 22% с учётом акций",
+   "origin": "both",
+   "errors": [],
+   "labels": {
+    "layer": "ignore",
+    "vision": "ignore",
+    "proposed": "ignore"
+   }
+  }
+ ],
+ "fields": {
+  "product": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    }
+   }
+  },
+  "balance": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 4,
+       "quote": "Проценты на ежедневный остаток"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 4,
+       "quote": "Проценты на ежедневный остаток"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 4,
+       "quote": "Проценты на ежедневный остаток"
+      }
+     ]
+    }
+   }
+  },
+  "rate_bp": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 835,
+       "line": 3,
+       "quote": "Годовая ставка 8,35%"
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 835,
+       "line": 3,
+       "quote": "Годовая ставка 8,35%"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 835,
+       "line": 3,
+       "quote": "Годовая ставка 8,35%"
+      }
+     ]
+    }
+   }
+  },
+  "bonus_bp": {
+   "state": "conflict",
+   "reasons": [
+    "multiple_values"
+   ],
+   "methods": {
+    "layer": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 150,
+       "line": 5,
+       "quote": "Повышение на 1,50 п.п."
+      },
+      {
+       "value": 175,
+       "line": 7,
+       "quote": "* Повышение на 1,75 п.п."
+      }
+     ]
+    },
+    "vision": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 150,
+       "line": 5,
+       "quote": "Повышение на 1,50 п.п."
+      },
+      {
+       "value": 175,
+       "line": 7,
+       "quote": "* Повышение на 1,75 п.п."
+      }
+     ]
+    },
+    "proposed": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 150,
+       "line": 5,
+       "quote": "Повышение на 1,50 п.п."
+      },
+      {
+       "value": 175,
+       "line": 7,
+       "quote": "* Повышение на 1,75 п.п."
+      }
+     ]
+    }
+   }
+  },
+  "days": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  },
+  "cap_kop": {
+   "state": "agree",
+   "reasons": [
+    "same_value_and_quote"
+   ],
+   "methods": {
+    "layer": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 8200000,
+       "line": 2,
+       "quote": "До 82 000 руб."
+      }
+     ]
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 8200000,
+       "line": 2,
+       "quote": "До 82 000 руб."
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 8200000,
+       "line": 2,
+       "quote": "До 82 000 руб."
+      }
+     ]
+    }
+   }
+  },
+  "new_only": {
+   "state": "review",
+   "reasons": [
+    "empty_layer",
+    "check_image"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только для новых клиентов"
+      }
+     ]
+    },
+    "proposed": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только для новых клиентов"
+      }
+     ]
+    }
+   }
+  },
+  "subscription": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  },
+  "no_topup": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  },
+  "no_withdrawal": {
+   "state": "unrecognized",
+   "reasons": [
+    "no_evidence"
+   ],
+   "methods": {
+    "layer": {
+     "status": "missing",
+     "evidence": []
+    },
+    "vision": {
+     "status": "missing",
+     "evidence": []
+    },
+    "proposed": {
+     "status": "missing",
+     "evidence": []
+    }
+   }
+  }
+ },
+ "errors": [
+  {
+   "method": "layer",
+   "line": 8,
+   "reason": "not_classified"
+  },
+  {
+   "method": "vision",
+   "line": 8,
+   "reason": "not_classified"
+  },
+  {
+   "method": "proposed",
+   "line": 8,
+   "reason": "not_classified"
+  }
+ ]
+}

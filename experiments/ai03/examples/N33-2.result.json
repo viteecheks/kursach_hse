@@ -1,0 +1,86 @@
+{
+ "document_sha256": "506ce551ca10c9b52dc038dc612fed4400e2588fe2c62b4e817beb8cf8f0366d",
+ "candidate": {
+  "product": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": "deposit",
+     "line": 1,
+     "quote": "Вклад"
+    }
+   ]
+  },
+  "balance": {
+   "status": "missing",
+   "evidence": []
+  },
+  "rate_bp": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": 859,
+     "line": 2,
+     "quote": "Годовая ставка 8,59%"
+    }
+   ]
+  },
+  "bonus_bp": {
+   "status": "conflict",
+   "evidence": [
+    {
+     "value": 100,
+     "line": 4,
+     "quote": "Доплата 1,00 п.п."
+    },
+    {
+     "value": 125,
+     "line": 7,
+     "quote": "* Надбавка 1,25 п.п."
+    }
+   ]
+  },
+  "days": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": 122,
+     "line": 3,
+     "quote": "Срок 122 дней"
+    }
+   ]
+  },
+  "cap_kop": {
+   "status": "missing",
+   "evidence": []
+  },
+  "new_only": {
+   "status": "missing",
+   "evidence": []
+  },
+  "subscription": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": true,
+     "line": 6,
+     "quote": "* При подписке"
+    }
+   ]
+  },
+  "no_topup": {
+   "status": "found",
+   "evidence": [
+    {
+     "value": true,
+     "line": 5,
+     "quote": "* Пополнение запрещено"
+    }
+   ]
+  },
+  "no_withdrawal": {
+   "status": "missing",
+   "evidence": []
+  }
+ }
+}

@@ -1,0 +1,3099 @@
+{
+ "N11-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N11-1",
+  "current": "N11-2",
+  "sources": [
+   {
+    "sha256": "9b6e6d6fd0ed233c64ea62cc72aa862cab7a06bcee600e60d4a53c5a514ef918",
+    "file": "pdf/N11-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "94aa0baed53e07c3deefbe7087fb8606b7d8c0c07b9e17ddcf504aa5c1c38949",
+    "file": "pdf/N11-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "balance": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 600,
+       "line": 2,
+       "quote": "Ставка 6,00%"
+      },
+      {
+       "value": 650,
+       "line": 7,
+       "quote": "* Ставка 6,50%"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 625,
+       "line": 2,
+       "quote": "Ставка 6,25%"
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "review"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 50,
+       "line": 4,
+       "quote": "Надбавка 0,50 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 50,
+       "line": 4,
+       "quote": "Надбавка 0,50 п.п."
+      },
+      {
+       "value": 75,
+       "line": 7,
+       "quote": "* Надбавка 0,75 п.п."
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "conflict"
+    ]
+   },
+   "days": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 60,
+       "line": 3,
+       "quote": "Срок 60 дней"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 60,
+       "line": 3,
+       "quote": "Срок 60 дней"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "cap_kop": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "new_only": {
+    "change": "disappeared",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "review",
+     "unrecognized"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "review"
+    ]
+   },
+   "no_topup": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N12-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N12-1",
+  "current": "N12-2",
+  "sources": [
+   {
+    "sha256": "8d1152ec57d83eaaaf1b043bab93e0454b1b9a182bc4f4ce1f15afd932e9684e",
+    "file": "pdf/N12-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "054aa8201b4f6c61b825fc699931364e78668c2319bb0d0a18e8ad65708ce5e9",
+    "file": "pdf/N12-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "balance": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 617,
+       "line": 2,
+       "quote": "Ставка 6,17%"
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 642,
+       "line": 2,
+       "quote": "Ставка 6,42%"
+      },
+      {
+       "value": 692,
+       "line": 8,
+       "quote": "* Ставка 6,92%"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 5,
+       "quote": "Надбавка 0,75 п.п."
+      },
+      {
+       "value": 100,
+       "line": 7,
+       "quote": "* Надбавка 1,00 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 5,
+       "quote": "Надбавка 0,75 п.п."
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "agree"
+    ]
+   },
+   "days": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "cap_kop": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5100000,
+       "line": 4,
+       "quote": "Лимит 51 000 руб."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5100000,
+       "line": 4,
+       "quote": "Лимит 51 000 руб."
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "new_only": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 7,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N13-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N13-1",
+  "current": "N13-2",
+  "sources": [
+   {
+    "sha256": "e210336efa98aead8d043c21471c97764ef014d4cb2c374b2b4ed1f515795049",
+    "file": "pdf/N13-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "e7876c45db22825d91392aa298906d0b0fdc19ce76542e434336675dbac36d05",
+    "file": "pdf/N13-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "balance": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 634,
+       "line": 2,
+       "quote": "Ставка 6,34%"
+      },
+      {
+       "value": 684,
+       "line": 7,
+       "quote": "* Ставка 6,84%"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 659,
+       "line": 2,
+       "quote": "Ставка 6,59%"
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Надбавка 1,00 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Надбавка 1,00 п.п."
+      },
+      {
+       "value": 125,
+       "line": 7,
+       "quote": "* Надбавка 1,25 п.п."
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "conflict"
+    ]
+   },
+   "days": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 120,
+       "line": 3,
+       "quote": "Срок 120 дней"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 120,
+       "line": 3,
+       "quote": "Срок 120 дней"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "cap_kop": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "new_only": {
+    "change": "disappeared",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "agree",
+     "unrecognized"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N14-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N14-1",
+  "current": "N14-2",
+  "sources": [
+   {
+    "sha256": "d2de5a246e4cdf90107a3a11573a1199ec73f2d17e3a32a627ba90960f1f2f5b",
+    "file": "pdf/N14-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "674f191f9509461bf80526e8eb4faeb41daf2fd02f93df22b0eb3e6e967c782e",
+    "file": "pdf/N14-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "balance": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 651,
+       "line": 2,
+       "quote": "Ставка 6,51%"
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 676,
+       "line": 2,
+       "quote": "Ставка 6,76%"
+      },
+      {
+       "value": 726,
+       "line": 8,
+       "quote": "* Ставка 7,26%"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 5,
+       "quote": "Надбавка 1,25 п.п."
+      },
+      {
+       "value": 150,
+       "line": 7,
+       "quote": "* Надбавка 1,50 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 5,
+       "quote": "Надбавка 1,25 п.п."
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "review"
+    ]
+   },
+   "days": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "cap_kop": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5300000,
+       "line": 4,
+       "quote": "Лимит 53 000 руб."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5300000,
+       "line": 4,
+       "quote": "Лимит 53 000 руб."
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "new_only": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 7,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N21-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N21-1",
+  "current": "N21-2",
+  "sources": [
+   {
+    "sha256": "ba7569f007d90a7eda9719d7575117dd9794efc7ec91d5f6f55340603a30c556",
+    "file": "pdf/N21-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "0ee015994bf8ba846ed908ec58d218d97a845ffe4470ba6952d6112c417b2ae8",
+    "file": "pdf/N21-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "balance": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 700,
+       "line": 2,
+       "quote": "Базовая ставка 7,00%"
+      },
+      {
+       "value": 750,
+       "line": 7,
+       "quote": "* Ставка 7,50%"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 725,
+       "line": 2,
+       "quote": "Базовая ставка 7,25%"
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "review"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 50,
+       "line": 4,
+       "quote": "Бонус 0,50 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 50,
+       "line": 4,
+       "quote": "Бонус 0,50 п.п."
+      },
+      {
+       "value": 75,
+       "line": 7,
+       "quote": "* Надбавка 0,75 п.п."
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "conflict"
+    ]
+   },
+   "days": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 61,
+       "line": 3,
+       "quote": "Срок 61 дней"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 61,
+       "line": 3,
+       "quote": "Срок 61 дней"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "cap_kop": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "new_only": {
+    "change": "disappeared",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "review",
+     "unrecognized"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "review"
+    ]
+   },
+   "no_topup": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N22-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N22-1",
+  "current": "N22-2",
+  "sources": [
+   {
+    "sha256": "d51d0062aa68bd8f3f113b848715c43c84c61d7233eb5273c43e3cef0ee6f277",
+    "file": "pdf/N22-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "a43b36afbd91e41f9fab40d9d4b87bb9f3805cf735f98eca8c458010f5671ee4",
+    "file": "pdf/N22-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "balance": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 717,
+       "line": 2,
+       "quote": "Базовая ставка 7,17%"
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 742,
+       "line": 2,
+       "quote": "Базовая ставка 7,42%"
+      },
+      {
+       "value": 792,
+       "line": 8,
+       "quote": "* Ставка 7,92%"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 5,
+       "quote": "Бонус 0,75 п.п."
+      },
+      {
+       "value": 100,
+       "line": 7,
+       "quote": "* Надбавка 1,00 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 5,
+       "quote": "Бонус 0,75 п.п."
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "agree"
+    ]
+   },
+   "days": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "cap_kop": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5100000,
+       "line": 4,
+       "quote": "Лимит 51 000 руб."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5100000,
+       "line": 4,
+       "quote": "Лимит 51 000 руб."
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "new_only": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 7,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N23-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N23-1",
+  "current": "N23-2",
+  "sources": [
+   {
+    "sha256": "4cb441d88712cfe25caf9b3ebaf899bb820c7bce54a2d088a9b0419b6689e908",
+    "file": "pdf/N23-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "e9080de33ea83cb728ae997084a0ee5128537824fe199ba0fe858e88d7cd376a",
+    "file": "pdf/N23-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "balance": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 734,
+       "line": 2,
+       "quote": "Базовая ставка 7,34%"
+      },
+      {
+       "value": 784,
+       "line": 7,
+       "quote": "* Ставка 7,84%"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 759,
+       "line": 2,
+       "quote": "Базовая ставка 7,59%"
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Бонус 1,00 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Бонус 1,00 п.п."
+      },
+      {
+       "value": 125,
+       "line": 7,
+       "quote": "* Надбавка 1,25 п.п."
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "conflict"
+    ]
+   },
+   "days": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 121,
+       "line": 3,
+       "quote": "Срок 121 дней"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 121,
+       "line": 3,
+       "quote": "Срок 121 дней"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "cap_kop": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "new_only": {
+    "change": "disappeared",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "agree",
+     "unrecognized"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N24-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N24-1",
+  "current": "N24-2",
+  "sources": [
+   {
+    "sha256": "eb3652d068a45ad15d81b5caaa1e76d8e66fcc52373b2838ac0ae97bba766167",
+    "file": "pdf/N24-1.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "6d1b67ce26a360875cc7d00432c9e029e643b801978cca992e8ed81b214951e4",
+    "file": "pdf/N24-2.pdf",
+    "pages": 2,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "balance": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 751,
+       "line": 2,
+       "quote": "Базовая ставка 7,51%"
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 776,
+       "line": 2,
+       "quote": "Базовая ставка 7,76%"
+      },
+      {
+       "value": 826,
+       "line": 8,
+       "quote": "* Ставка 8,26%"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 5,
+       "quote": "Бонус 1,25 п.п."
+      },
+      {
+       "value": 150,
+       "line": 7,
+       "quote": "* Надбавка 1,50 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 5,
+       "quote": "Бонус 1,25 п.п."
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "review"
+    ]
+   },
+   "days": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "cap_kop": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5300000,
+       "line": 4,
+       "quote": "Лимит 53 000 руб."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5300000,
+       "line": 4,
+       "quote": "Лимит 53 000 руб."
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "new_only": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 7,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N31-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N31-1",
+  "current": "N31-2",
+  "sources": [
+   {
+    "sha256": "804fcb97ebc89a431dbe44c52a88614c544e962e201138fe6f804b2648fe1d6f",
+    "file": "pdf/N31-1.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "8e68b7b1fb4277fc321af1abe175c6a48a1a8b2d928fec837a7fad3900ce4b9a",
+    "file": "pdf/N31-2.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "balance": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 800,
+       "line": 2,
+       "quote": "Годовая ставка 8,00%"
+      },
+      {
+       "value": 850,
+       "line": 7,
+       "quote": "* Ставка 8,50%"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 825,
+       "line": 2,
+       "quote": "Годовая ставка 8,25%"
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "review"
+    ]
+   },
+   "bonus_bp": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 7,
+       "quote": "* Надбавка 0,75 п.п."
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "review"
+    ]
+   },
+   "days": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 62,
+       "line": 3,
+       "quote": "Срок 62 дней"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 62,
+       "line": 3,
+       "quote": "Срок 62 дней"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "cap_kop": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "new_only": {
+    "change": "disappeared",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "review",
+     "unrecognized"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "review"
+    ]
+   },
+   "no_topup": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N32-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N32-1",
+  "current": "N32-2",
+  "sources": [
+   {
+    "sha256": "fd3c3fc1210a2a973e12d89055589c553254e094477d8d84f11b88f3e8d37f8d",
+    "file": "pdf/N32-1.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "b06aaf6764806d2e13ece0781ac0540ff8f2fc4e5df36c114ddd8143582a8af1",
+    "file": "pdf/N32-2.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "balance": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 817,
+       "line": 2,
+       "quote": "Годовая ставка 8,17%"
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 842,
+       "line": 2,
+       "quote": "Годовая ставка 8,42%"
+      },
+      {
+       "value": 892,
+       "line": 8,
+       "quote": "* Ставка 8,92%"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 5,
+       "quote": "Доплата 0,75 п.п."
+      },
+      {
+       "value": 100,
+       "line": 7,
+       "quote": "* Надбавка 1,00 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 75,
+       "line": 5,
+       "quote": "Доплата 0,75 п.п."
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "agree"
+    ]
+   },
+   "days": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "cap_kop": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5100000,
+       "line": 4,
+       "quote": "Лимит 51 000 руб."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5100000,
+       "line": 4,
+       "quote": "Лимит 51 000 руб."
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "new_only": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 7,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N33-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N33-1",
+  "current": "N33-2",
+  "sources": [
+   {
+    "sha256": "0076e17d56249491e34844cdfa9e6a03e23508984397b004676c0b6886f17c9d",
+    "file": "pdf/N33-1.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "445a66136aba31ce1ee1c02c0279bfac6ae987573d8f49a0cf5b182676599d36",
+    "file": "pdf/N33-2.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "deposit",
+       "line": 1,
+       "quote": "Вклад"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "balance": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 834,
+       "line": 2,
+       "quote": "Годовая ставка 8,34%"
+      },
+      {
+       "value": 884,
+       "line": 7,
+       "quote": "* Ставка 8,84%"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 859,
+       "line": 2,
+       "quote": "Годовая ставка 8,59%"
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Доплата 1,00 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 100,
+       "line": 4,
+       "quote": "Доплата 1,00 п.п."
+      },
+      {
+       "value": 125,
+       "line": 7,
+       "quote": "* Надбавка 1,25 п.п."
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "conflict"
+    ]
+   },
+   "days": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 122,
+       "line": 3,
+       "quote": "Срок 122 дней"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 122,
+       "line": 3,
+       "quote": "Срок 122 дней"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "cap_kop": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "new_only": {
+    "change": "disappeared",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "agree",
+     "unrecognized"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 5,
+       "quote": "* Пополнение запрещено"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ },
+ "N34-2": {
+  "schema": "ai03.diff/1.0",
+  "previous": "N34-1",
+  "current": "N34-2",
+  "sources": [
+   {
+    "sha256": "edfa220d2ba8d8314d502a28f9f0ded38a0c661e17b30a44cd2e40d5f98cefe6",
+    "file": "pdf/N34-1.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   },
+   {
+    "sha256": "9b594ed5138d848a26e4354d75700cb80dada0718dd156eee322988f880b0b5c",
+    "file": "pdf/N34-2.pdf",
+    "pages": 3,
+    "ocr": "Vision ru-RU accurate",
+    "parser": "ai03/1"
+   }
+  ],
+  "fields": {
+   "product": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "savings",
+       "line": 1,
+       "quote": "Накопительный счёт"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "review"
+    ]
+   },
+   "balance": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": "daily",
+       "line": 3,
+       "quote": "На ежедневный остаток"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "rate_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 851,
+       "line": 2,
+       "quote": "Годовая ставка 8,51%"
+      }
+     ]
+    },
+    "current": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 876,
+       "line": 2,
+       "quote": "Годовая ставка 8,76%"
+      },
+      {
+       "value": 926,
+       "line": 8,
+       "quote": "* Ставка 9,26%"
+      }
+     ]
+    },
+    "states": [
+     "review",
+     "conflict"
+    ]
+   },
+   "bonus_bp": {
+    "change": "changed",
+    "previous": {
+     "status": "conflict",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 5,
+       "quote": "Доплата 1,25 п.п."
+      },
+      {
+       "value": 150,
+       "line": 7,
+       "quote": "* Надбавка 1,50 п.п."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 125,
+       "line": 5,
+       "quote": "Доплата 1,25 п.п."
+      }
+     ]
+    },
+    "states": [
+     "conflict",
+     "agree"
+    ]
+   },
+   "days": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "cap_kop": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5300000,
+       "line": 4,
+       "quote": "Лимит 53 000 руб."
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": 5300000,
+       "line": 4,
+       "quote": "Лимит 53 000 руб."
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "new_only": {
+    "change": "unchanged",
+    "previous": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 6,
+       "quote": "* Только новым клиентам"
+      }
+     ]
+    },
+    "states": [
+     "agree",
+     "agree"
+    ]
+   },
+   "subscription": {
+    "change": "appeared",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "found",
+     "evidence": [
+      {
+       "value": true,
+       "line": 7,
+       "quote": "* При подписке"
+      }
+     ]
+    },
+    "states": [
+     "unrecognized",
+     "agree"
+    ]
+   },
+   "no_topup": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   },
+   "no_withdrawal": {
+    "change": "unknown_both",
+    "previous": {
+     "status": "missing",
+     "evidence": []
+    },
+    "current": {
+     "status": "missing",
+     "evidence": []
+    },
+    "states": [
+     "unrecognized",
+     "unrecognized"
+    ]
+   }
+  },
+  "review_required": true
+ }
+}
