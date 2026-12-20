@@ -122,6 +122,7 @@ class Version(models.Model):
 
 
 class Profile(models.Model):
+    settings_changed_at = models.DateTimeField(null=True, editable=False)
     owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     goal = models.CharField(max_length=20, choices=[
         ("reserve", "Резерв"), ("purchase", "Покупка"), ("growth", "Накопление"),
@@ -134,6 +135,8 @@ class Profile(models.Model):
 
 
 class Contract(models.Model):
+    submission = models.UUIDField(null=True, unique=True, editable=False)
+    term_checked_at = models.DateTimeField(null=True, editable=False)
     kind = models.CharField(max_length=10, choices=[
         ("fixed", "Вклад"), ("daily", "Накопительный счёт"),
     ], default="fixed")
@@ -185,3 +188,30 @@ class Notice(models.Model):
     horizon = models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
     read = models.BooleanField(default=False)
+
+
+class PairCheck(models.Model):
+    """Только результат последней попытки, без сумм и текста ошибки."""
+    class Outcome(models.TextChoices):
+        QUIET = "quiet", "Новых уведомлений нет"
+        BELOW = "below", "Прирост ниже порога"
+        EVENT = "event", "Создано уведомление"
+        SOURCE = "source", "Предложение недоступно"
+        STALE = "stale", "Нет свежей подтверждённой версии"
+        EARLY = "early", "Неизвестна ставка при досрочном закрытии"
+        TARGET = "target", "Нужна будущая дата цели"
+        LIQUID = "liquid", "Выбран свободный доступ к деньгам"
+        HORIZON = "horizon", "Срок предложения не подходит"
+        TERMS = "terms", "Условия не позволяют сравнить"
+        ERROR = "error", "Проверка не завершена"
+
+    contract = models.ForeignKey(Contract, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.PROTECT)
+    attempted_at = models.DateTimeField()
+    succeeded_at = models.DateTimeField(null=True)
+    outcome = models.CharField(max_length=12, choices=Outcome.choices)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["contract", "product"], name="one_check_per_pair")
+        ]

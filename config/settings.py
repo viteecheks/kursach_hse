@@ -92,6 +92,8 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'ru-ru'
 
 TIME_ZONE = 'Europe/Moscow'
+# Ноль для ручных запусков. Для расписания указывается интервал команды monitor.
+MONITOR_INTERVAL_SECONDS = int(os.environ.get('MONITOR_INTERVAL_SECONDS', '0'))
 
 USE_I18N = True
 

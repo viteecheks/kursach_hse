@@ -1,0 +1,7 @@
+{% extends "catalog/base.html" %}
+{% block title %}Уведомление недоступно{% endblock %}
+{% block content %}
+<h1>Уведомление недоступно</h1>
+<p>Проверьте доступные события в своём кабинете.</p>
+<a href="{% url 'inbox' %}">К уведомлениям</a>
+{% endblock %}

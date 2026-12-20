@@ -23,6 +23,10 @@ def observation_rights(observation, now, *actions):
 def validate(observation, now, *, publishing=False):
     operation = Op.PUBLISH if publishing else Op.COMPARE
     observation_rights(observation, now, Op.LOCAL, Op.DISPLAY, operation)
+    _validate_contents(observation, now)
+
+
+def _validate_contents(observation, now):
     adapter = ADAPTERS.get(observation.terms.get("adapter"))
     if adapter is None:
         raise ValidationError("Неизвестная версия адаптера.")
@@ -107,7 +111,7 @@ def review(editor, observation, accepted, reason):
     if accepted:
         validate(current, timezone.now(), publishing=True)
     decision = Decision.objects.create(observation=current, editor=editor,
-                                       accepted=accepted, reason=reason)
+                                       accepted=accepted, reason=reason, decided_at=timezone.now())
     if accepted:
         terms = current.terms
         Version.objects.create(decision=decision, effective=terms["effective"],
@@ -124,6 +128,10 @@ def current_version(product, now):
     if not doc:
         raise ValidationError("Нет действующего подтверждённого тарифа.")
     validate(doc, now)
+    return _confirmed(doc)
+
+
+def _confirmed(doc):
     if (not hasattr(doc, "decision") or not doc.decision.accepted
             or not hasattr(doc.decision, "version")):
         raise ValidationError("Последняя редакция не подтверждена.")

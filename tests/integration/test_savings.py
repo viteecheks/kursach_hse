@@ -126,6 +126,7 @@ class SavingsTests(TransactionTestCase):
             "kind": "daily", "amount": "100000", "rate": "10", "opened": self.today,
         }, follow=True)
         self.assertContains(response, "Накопительный счёт")
+        self.client.post("/savings/add/", {"action": "save", "token": response.context["token"]})
         c = Contract.objects.get(kind="daily")
         with self.assertRaisesRegex(ValidationError, "дату цели"):
             calculate(c, self.doc.product)
@@ -142,7 +143,8 @@ class SavingsTests(TransactionTestCase):
     def test_fixed_unknown_and_invalid(self):
         data = dict(kind="fixed", amount="12345.67", rate="12.34", opened=self.today - timedelta(days=3))
         self.assertContains(self.client.post("/savings/add/", data), "будущую дату")
-        self.client.post("/savings/add/", {**data, "maturity": self.today + timedelta(days=90)})
+        preview = self.client.post("/savings/add/", {**data, "maturity": self.today + timedelta(days=90)})
+        self.client.post("/savings/add/", {"action": "save", "token": preview.context["token"]})
         c = Contract.objects.get(rate_bp=1234)
         self.assertEqual(c.principal_kop, 1234567)
         self.assertContains(self.client.get(f"/compare/{c.pk}/"), "Неизвестны")

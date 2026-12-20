@@ -3,12 +3,24 @@
 {% block title %}Мои сбережения{% endblock %}
 {% block content %}
 <h1>Мои сбережения</h1>
+{% if not contracts %}
+<section class="hero welcome">
+<h2>Добавьте первое сбережение</h2>
+<p>Сравните доход к одной дате и проверьте, окупится ли потеря процентов при переходе.</p>
+<a class="button" href="{% url 'add' %}">Добавить вклад или счёт</a>
+</section>
+<h2>Только учебные данные</h2>
+<p>Введите вымышленную сумму и ставку. Реквизиты и доступ к банку не нужны.</p>
+<p>Перед сохранением вы сможете исправить условия. Проверка рынка и напоминания настраиваются отдельно в профиле.</p>
+{% else %}
 <p><a class="button" href="{% url 'add' %}">Добавить вклад или счёт</a></p>
 {% for c in contracts %}
 <article><h2>{{ c.get_kind_display }} № {{ c.pk }}{% if c.product %} · {{ c.product }}{% endif %}</h2>
-<p><strong>{{ c.principal_kop|units|floatformat:"2g" }} ₽</strong> под {{ c.rate_bp|units|floatformat:"-2" }}% годовых</p>
+<p><strong>{{ c.principal_kop|units|floatformat:"2g" }} ₽</strong> под {{ c.rate_bp|units|floatformat:"-2" }}% годовых</p>
 <p>Открыт {{ c.opened|date:"d.m.Y" }}{% if c.maturity %} · до {{ c.maturity|date:"d.m.Y" }}{% else %} · проценты на ежедневный остаток{% endif %}</p>
 {% if c.maturity %}<p>При досрочном закрытии {% if c.early_rate_bp != None %}{{ c.early_rate_bp|units|floatformat:"-2" }}% годовых{% else %}ставка неизвестна{% endif %}.</p>{% endif %}
 {% if c.maturity and c.maturity <= today %}Срок завершён{% else %}<a href="{% url 'compare' c.pk %}">Сравнить доход</a>{% endif %}</article>
-{% empty %}<p>Пока нет сбережений. Добавьте учебный пример, чтобы сравнить доход.</p>{% endfor %}
+{% endfor %}
+<div class="pair"><a href="{% url 'profile' %}">Общие настройки</a><a href="{% url 'inbox' %}">Проверки и события</a></div>
+{% endif %}
 {% endblock %}

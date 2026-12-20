@@ -1,3 +1,4 @@
+import re
 from decimal import Decimal
 
 from django import forms
@@ -23,12 +24,12 @@ class ProfileForm(forms.ModelForm):
             "liquid": "Нужен свободный доступ к деньгам",
             "threshold_rub": "Минимальный прирост дохода для уведомления, ₽",
             "monitor": "Следить за ставками и приростом дохода в кабинете",
-            "reminders": "Напомнить за 14 дней до окончания вклада",
+            "reminders": "Напоминать об окончании всех моих вкладов",
         }
         help_texts = {
             "target": "Для накопительного счёта это дата сравнения.",
             "monitor": "Для всех моих сбережений. Порог относится только к приросту дохода.",
-            "reminders": "Если осталось меньше 14 дней, напомним при ближайшей проверке.",
+            "reminders": "При ближайшей проверке за 1–14 дней до окончания. Для завершённых вкладов напоминаний нет.",
         }
 
     def clean_target(self):
@@ -40,17 +41,33 @@ class ProfileForm(forms.ModelForm):
 
 def percent(label, required=True):
     return forms.DecimalField(label=label, decimal_places=2, min_value=0,
-                              max_value=100, required=required)
+                              max_value=100, required=required,
+                              widget=forms.TextInput(attrs={"inputmode": "decimal"}))
 
 
 class SavingForm(forms.Form):
     kind = forms.ChoiceField(label="Вид сбережения", choices=Contract._meta.get_field("kind").choices)
     amount = forms.DecimalField(label="Сумма, ₽", decimal_places=2, min_value=Decimal("0.01"),
-                                max_value=1000000000)
+                                max_value=1000000000, widget=forms.TextInput(attrs={"inputmode": "decimal"}))
     rate = percent("Годовая ставка, %")
     opened = forms.DateField(label="Дата открытия", widget=calendar())
-    maturity = forms.DateField(label="Окончание вклада", required=False, widget=calendar())
-    early = percent("Ставка при досрочном закрытии, %", False)
+    maturity = forms.DateField(label="Окончание вклада · только для вклада", required=False, widget=calendar())
+    early = percent("Ставка при досрочном закрытии, % · только для вклада", False)
+
+    def __init__(self, data=None, **kwargs):
+        if data is not None:
+            data = data.copy()
+            if data.get("kind") == "daily":
+                for name in ("maturity", "early"):
+                    data.pop(name, None)
+            for name in ("amount", "rate", "early"):
+                if name in data:
+                    value = str(data[name]).strip().replace(",", ".")
+                    if name == "amount":
+                        if re.fullmatch(r"[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+(?:[.][0-9]{1,2})?", value):
+                            value = "".join(value.split())
+                    data[name] = value
+        super().__init__(data, **kwargs)
 
     def clean(self):
         data = super().clean()
@@ -64,12 +81,14 @@ class SavingForm(forms.Form):
                 self.add_error("early", "В учебном примере досрочная ставка не выше основной.")
         return data
 
-    def create(self, owner):
+    def create(self, owner, submission):
         d = self.cleaned_data
         fixed = d["kind"] == "fixed"
-        return Contract.objects.create(
-            owner=owner, kind=d["kind"], opened=d["opened"],
-            principal_kop=int(d["amount"] * 100), rate_bp=int(d["rate"] * 100),
-            maturity=d["maturity"] if fixed else None,
-            early_rate_bp=int(d["early"] * 100) if fixed and d["early"] is not None else None,
-        )
+        return Contract.objects.get_or_create(
+            owner=owner, submission=submission,
+            defaults=dict(
+                kind=d["kind"], opened=d["opened"], principal_kop=int(d["amount"] * 100),
+                rate_bp=int(d["rate"] * 100), maturity=d["maturity"] if fixed else None,
+                early_rate_bp=int(d["early"] * 100) if fixed and d["early"] is not None else None,
+            ),
+        )[0]

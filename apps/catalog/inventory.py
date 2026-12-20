@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from .models import (
-    Contract, Decision, MaturityEvent, Notice, Observation, Operation, Product,
+    Contract, Decision, MaturityEvent, Notice, Observation, Operation, PairCheck, Product,
     Profile, Source, SourcePermission, Version, Watch,
 )
 
@@ -112,6 +112,10 @@ def _inventory(source_id, observation_id):
                  | Q(kind="rate", previous_version__in=other_versions)).count(),
          "Другие редакции тех же продуктов без ссылок на выбранные версии.")
     skip("Contract", contracts.count(), "Договор принадлежит владельцу и имеет отдельное основание.")
+    skip("PairCheck", PairCheck.objects.filter(product__in=products).count(),
+         "Последняя попытка и успех для договора и продукта, без ссылки на редакцию.")
+    skip("Contract.term_checked_at", contracts.filter(term_checked_at__isnull=False).count(),
+         "Время проверки срока собственного договора.")
     skip("Profile", Profile.objects.filter(owner_id__in=contracts.values("owner_id")).count(),
          "Настройки владельцев связанных договоров.")
     skip("MaturityEvent", MaturityEvent.objects.filter(contract__in=contracts).count(),

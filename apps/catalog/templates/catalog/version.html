@@ -1,0 +1,1 @@
+<p class="muted">Версия № {{ version.pk }} · подтверждена {{ version.decision.decided_at|date:"d.m.Y H:i:s" }}{% if event.version_id and event.version_id != version.pk %}. Условия обновились после уведомления{% endif %}. Расчёт на {{ calculated_at|date:"d.m.Y H:i:s" }} мск.</p>

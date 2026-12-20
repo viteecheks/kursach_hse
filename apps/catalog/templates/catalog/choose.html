@@ -1,0 +1,20 @@
+{% extends "catalog/base.html" %}
+{% load units %}
+{% block title %}Выбор договора и предложения{% endblock %}
+{% block content %}
+<h1>С чем сравнить сбережение</h1>
+<p>Выберите предложение для своего учебного договора. Расчёт на {{ today|date:"j E Y" }}. Деньги останутся на месте.</p>
+{% for c in contracts %}
+<article>
+<h2>{{ c.get_kind_display }} № {{ c.pk }} · {{ c.rate_bp|units|floatformat:"-2" }}% годовых</h2>
+<p>{{ c.principal_kop|units|floatformat:"2g" }} ₽ · с {{ c.opened|date:"d.m.Y" }}{% if c.maturity %} до {{ c.maturity|date:"d.m.Y" }}{% endif %}</p>
+{% if c.maturity and c.maturity <= today %}Срок завершён
+{% else %}
+{% for p in products %}
+<p><a href="{% if event %}{% url 'due_card' event.pk p.pk %}{% else %}{% url 'pair_card' c.pk p.pk %}{% endif %}">Сравнить договор № {{ c.pk }} с предложением «{{ p }}»</a></p>
+{% empty %}Нет доступных подтверждённых предложений.{% endfor %}
+{% endif %}
+</article>
+{% empty %}<p>Действующих договоров нет. <a href="{% url 'add' %}">Добавить сбережение</a></p>{% endfor %}
+{% if event %}<a class="back" href="{% url 'inbox' %}#event-{{ event.pk }}">К уведомлению</a>{% endif %}
+{% endblock %}
