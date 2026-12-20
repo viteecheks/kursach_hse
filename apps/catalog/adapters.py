@@ -6,6 +6,8 @@ from typing import Protocol
 
 from django.core.exceptions import ValidationError
 
+from .ai01.adapter import AI01
+
 
 @dataclass(frozen=True)
 class Candidate:
@@ -66,4 +68,4 @@ class LocalFixed:
         return Candidate(terms, evidence)
 
 
-ADAPTERS: dict[str, Adapter] = {LocalFixed.key: LocalFixed()}
+ADAPTERS: dict[str, Adapter] = {LocalFixed.key: LocalFixed(), AI01.key: AI01()}

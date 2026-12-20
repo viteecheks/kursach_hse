@@ -1,0 +1,63 @@
+{
+  "document_sha256": "f6dff14380a286b9f4312435b942d6bd0882bd3f6575b383972d6f5e8cce2fd3",
+  "candidate": {
+    "product": {
+      "status": "found",
+      "evidence": [
+        {
+          "value": "deposit",
+          "line": 1,
+          "quote": "Вклад"
+        }
+      ]
+    },
+    "balance": {
+      "status": "missing",
+      "evidence": []
+    },
+    "rate_bp": {
+      "status": "found",
+      "evidence": [
+        {
+          "value": 3500,
+          "line": 2,
+          "quote": "Ставка 35%"
+        }
+      ]
+    },
+    "bonus_bp": {
+      "status": "missing",
+      "evidence": []
+    },
+    "days": {
+      "status": "found",
+      "evidence": [
+        {
+          "value": 90,
+          "line": 3,
+          "quote": "Срок 90 дней"
+        }
+      ]
+    },
+    "cap_kop": {
+      "status": "missing",
+      "evidence": []
+    },
+    "new_only": {
+      "status": "missing",
+      "evidence": []
+    },
+    "subscription": {
+      "status": "missing",
+      "evidence": []
+    },
+    "no_topup": {
+      "status": "missing",
+      "evidence": []
+    },
+    "no_withdrawal": {
+      "status": "missing",
+      "evidence": []
+    }
+  }
+}
